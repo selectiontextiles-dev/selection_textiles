@@ -8,7 +8,6 @@ import {
   Phone,
   MapPin,
   CheckCircle2,
-  Sparkles,
   ArrowUpRight,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
@@ -154,10 +153,6 @@ export function EnquiryModal({
           <div>
             {/* Header info */}
             <div className="mb-5 pb-4 border-b border-border/70 pr-8">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-forest/10 border border-forest/20 text-forest text-[10px] uppercase tracking-wider font-semibold mb-2">
-                <Sparkles className="w-3 h-3" />
-                <span>Showroom &amp; Bespoke Consultation</span>
-              </div>
               <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal tracking-tight">
                 Direct Selection Enquiry
               </h2>

@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import {
   Layers,
   Scissors,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
   Clock,

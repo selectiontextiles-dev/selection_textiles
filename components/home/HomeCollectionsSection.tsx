@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/layout/container';
 import { Badge } from '@/components/ui/badge';
-import { ArrowUpRight, Sparkles, Scissors, Layers, Check } from 'lucide-react';
+import { ArrowUpRight, Scissors, Layers, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { HERO_COLLECTIONS, HeroCollectionSlide } from '@/lib/data/hero-collections';
 

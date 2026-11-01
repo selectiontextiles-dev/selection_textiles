@@ -303,7 +303,7 @@ The Hero slideshow uses a specialized dual-presentation architecture. Rather tha
    - Compact 45vh viewport height: `h-[45vh] min-h-[280px] max-h-[380px] sm:h-[48vh] rounded-2xl sm:rounded-3xl`.
    - Subtle vertical contrast gradients `from-black/55 to-black/25`.
    - Centered circular chevron buttons (`w-9 h-9 backdrop-blur-md bg-black/45`) positioned on the lateral edges for one-handed thumb navigation.
-   - Pinned top category chip (`Sparkles` + Category pill) inside the image viewport.
+   - Pinned top category chip inside the image viewport.
    - Active progress indicator bar along the bottom edge of the image container.
 3. **Touch Swipe Detection Engine**:
    - Full touch listener registration: `onTouchStart`, `onTouchMove`, and `onTouchEnd`.

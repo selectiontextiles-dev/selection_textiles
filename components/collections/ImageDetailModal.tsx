@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { X, ChevronLeft, ChevronRight, MessageSquare, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, MessageSquare, MapPin, CheckCircle2 } from 'lucide-react';
 import { CollectionGalleryItem } from '@/lib/data/hero-collections';
 
 interface ImageDetailModalProps {
@@ -148,8 +148,7 @@ export function ImageDetailModal({
             {/* Specifications Card */}
             {item.specs && item.specs.length > 0 && (
               <div className="mt-6 p-4 rounded-xl sm:rounded-2xl bg-surface-muted/60 dark:bg-white/5 border border-border/70 dark:border-white/10 space-y-2.5">
-                <div className="flex items-center gap-1.5 text-xs font-sans font-bold uppercase tracking-wider text-forest dark:text-sage mb-2">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="text-xs font-sans font-bold uppercase tracking-wider text-forest dark:text-sage mb-2">
                   <span>Sartorial Specifications</span>
                 </div>
                 {item.specs.map((spec, idx) => (

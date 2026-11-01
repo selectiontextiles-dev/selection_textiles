@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Building2, Gem, Shirt, Sparkles, SwatchBook } from 'lucide-react';
+import { ArrowUpRight, Building2, Gem, Shirt, Scissors, SwatchBook } from 'lucide-react';
 import { Section } from '@/components/layout/section';
 import { CollectionCard } from '@/components/ui/collection-card';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,7 @@ type Filter = 'all' | CollectionGroup;
 const GROUPS: Array<{ id: CollectionGroup; title: string; description: string; icon: React.ElementType }> = [
   { id: 'Bespoke Tailoring', title: 'Bespoke Tailoring', description: 'The modern wardrobe, made around your fit—from suits and blazers to formal shirts and trousers.', icon: Shirt },
   { id: 'Wedding Collections', title: 'Wedding Collections', description: 'Ceremonial ensembles for weddings, receptions, and festive celebrations.', icon: Gem },
-  { id: 'Indo-Western', title: 'Indo-Western', description: 'Contemporary heritage layers, including Modi coats and Bandhgala jackets.', icon: Sparkles },
+  { id: 'Indo-Western', title: 'Indo-Western', description: 'Contemporary heritage layers, including Modi coats and Bandhgala jackets.', icon: Scissors },
   { id: 'Fabrics & Casualwear', title: 'Fabrics & Casualwear', description: 'Mill fabrics, relaxed piqué polos, and performance apparel for everyday wear.', icon: SwatchBook },
   { id: 'Corporate', title: 'Corporate Uniforms', description: 'Professional workplace apparel, branded uniform programs, and bulk supply.', icon: Building2 },
 ];
