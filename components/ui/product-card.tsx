@@ -45,18 +45,6 @@ export function ProductCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover object-top transition-transform duration-700 ease-smooth group-hover:scale-105"
         />
-
-        {/* Top Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-          <Badge variant="subtle" size="sm">
-            {category}
-          </Badge>
-          {craftsmanshipTag && (
-            <Badge variant="accent" size="sm">
-              {craftsmanshipTag}
-            </Badge>
-          )}
-        </div>
       </div>
 
       {/* Details Container */}

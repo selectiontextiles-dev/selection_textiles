@@ -4,18 +4,17 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Search, Menu, ArrowUpRight } from 'lucide-react';
-import { Container } from './container';
+import { Search, Menu, MessageSquareQuote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { IconButton } from '@/components/ui/icon-button';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { MobileNavigation, MAIN_NAV_ITEMS } from './mobile-navigation';
 import { Modal } from '@/components/ui/modal';
+import { EnquiryModal } from './EnquiryModal';
 import { cn } from '@/lib/utils';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const pathname = usePathname();
@@ -23,8 +22,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 20);
-
+      setIsScrolled(scrollY > 25);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -36,19 +34,17 @@ export function Header() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-smooth',
+          'fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out backdrop-blur-xl border-b border-border/70 flex items-center',
           isScrolled
-            ? 'h-16 sm:h-18 bg-surface/95 dark:bg-[#081a16]/95 backdrop-blur-xl border-b border-border/80 shadow-soft-xs'
-            : pathname === '/'
-            ? 'h-16 sm:h-20 max-lg:bg-surface/95 max-lg:dark:bg-[#081a16]/95 max-lg:backdrop-blur-xl max-lg:border-b max-lg:border-border/80 max-lg:shadow-soft-xs lg:bg-gradient-to-b lg:from-black/60 lg:via-black/20 lg:to-transparent lg:border-b-transparent'
-            : 'h-16 sm:h-18 bg-surface/95 dark:bg-[#081a16]/95 backdrop-blur-xl border-b border-border/80 shadow-soft-xs'
+            ? 'h-16 sm:h-18 bg-surface/95 shadow-soft-sm'
+            : 'h-24 sm:h-28 lg:h-32 bg-surface/90 shadow-2xs'
         )}
       >
-        <div className="w-full max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between">
-          {/* Brand Logo */}
+        <div className="w-full max-w-[1536px] mx-auto h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-3 lg:gap-6">
+          {/* Brand Logo - Enlarged for striking visibility at top, smoothly compact when scrolled */}
           <Link
             href="/"
-            className="group flex items-center select-none focus-visible:outline-none shrink-0"
+            className="group flex items-center select-none focus-visible:outline-none shrink-0 py-1 transition-all duration-300"
             aria-label="Selection Textiles Home"
           >
             <Image
@@ -58,15 +54,18 @@ export function Header() {
               height={761}
               priority
               className={cn(
-                'w-auto object-contain transition-all duration-300 group-hover:scale-[1.02]',
-                isScrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9 lg:h-10'
+                'w-auto object-contain transition-all duration-300 ease-in-out group-hover:scale-[1.02]',
+                isScrolled
+                  ? 'h-8 sm:h-9 lg:h-10'
+                  : 'h-14 sm:h-18 lg:h-22 xl:h-24'
               )}
             />
           </Link>
 
           {/* Desktop Navigation Links (Visible on lg: 1024px+) */}
+          {/* EXACT LIST: Fabrics | Fine Suits | Ethnics | Indo Westerns | Custom Tailoring | Corporate Uniforms | About Us | Contacts */}
           <nav
-            className="hidden lg:flex items-center gap-5 xl:gap-7"
+            className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6"
             aria-label="Main Navigation"
           >
             {MAIN_NAV_ITEMS.map((item) => {
@@ -74,103 +73,73 @@ export function Header() {
                 item.href === '/'
                   ? pathname === '/'
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              const isHeroOverlaid = !isScrolled && pathname === '/';
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative text-xs tracking-[0.16em] uppercase font-sans py-1.5 transition-colors duration-200 select-none flex items-center gap-1.5 font-medium',
-                    isHeroOverlaid
-                      ? isActive
-                        ? 'text-white font-semibold'
-                        : 'text-white/80 hover:text-white'
-                      : isActive
-                        ? 'text-forest dark:text-sage font-semibold'
-                        : 'text-foreground/75 hover:text-foreground'
+                    'relative text-[11px] xl:text-[12px] 2xl:text-xs tracking-[0.08em] xl:tracking-[0.12em] uppercase font-sans py-1.5 transition-colors duration-200 select-none flex items-center gap-1 font-medium whitespace-nowrap',
+                    isActive
+                      ? 'text-forest font-semibold'
+                      : 'text-foreground/80 hover:text-forest'
                   )}
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span
-                      className={cn(
-                        'text-[9px] px-1.5 py-0.2 rounded-full font-medium -ml-0.5',
-                        isHeroOverlaid
-                          ? 'bg-white/20 text-white border border-white/30'
-                          : 'bg-forest/10 dark:bg-sage/20 text-forest dark:text-sage'
-                      )}
-                    >
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-full font-medium -ml-0.5 bg-forest/10 text-forest">
                       {item.badge}
                     </span>
                   )}
                   {isActive && (
-                    <span
-                      className={cn(
-                        'absolute -bottom-1 left-0 right-0 h-[2px] rounded-full',
-                        isHeroOverlaid ? 'bg-white shadow-2xs' : 'bg-forest dark:bg-sage'
-                      )}
-                    />
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-forest shadow-2xs" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Action Controls */}
+          {/* Right Action Controls: Search + Direct Enquiry Form Button */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Search Button */}
+            {/* Quick Search Button */}
             <button
               type="button"
               aria-label="Search catalog"
               onClick={() => setSearchModalOpen(true)}
-              className={cn(
-                'w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-95',
-                !isScrolled && pathname === '/'
-                  ? 'border border-white/25 bg-black/25 hover:bg-black/40 text-white backdrop-blur-xs max-lg:border-border max-lg:hover:border-foreground/30 max-lg:bg-surface max-lg:hover:bg-surface-muted max-lg:text-foreground/80 max-lg:shadow-2xs'
-                  : 'border border-border hover:border-foreground/30 bg-surface hover:bg-surface-muted text-foreground/80 hover:text-foreground shadow-2xs'
-              )}
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-95 border border-border hover:border-foreground/30 bg-surface hover:bg-surface-muted text-foreground/80 hover:text-foreground shadow-2xs"
             >
               <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
 
-            {/* Theme Toggle */}
-            <ThemeToggle variant="compact" />
-
-            {/* Refined Enquire Button */}
-            <Link href="/contact" className="hidden sm:inline-flex">
-              <Button
-                variant="primary"
-                size="sm"
-                className={cn(
-                  'gap-1.5 text-[11px] uppercase tracking-[0.14em] font-sans font-medium px-4 py-1.5 h-8 sm:h-9 rounded-full transition-all shadow-xs active:scale-95',
-                  !isScrolled && pathname === '/'
-                    ? 'bg-forest hover:bg-forest/90 text-white border border-white/25 shadow-sm'
-                    : 'bg-forest hover:bg-forest/90 text-ivory dark:bg-sage dark:text-forest-dark dark:hover:bg-sage/90'
-                )}
-              >
-                <span>Enquire</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
-              </Button>
-            </Link>
+            {/* Direct Header Enquiry Form Button */}
+            <Button
+              id="header-enquiry-btn"
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={() => setEnquiryModalOpen(true)}
+              className={cn(
+                'gap-1.5 uppercase font-sans font-semibold rounded-full transition-all shadow-xs active:scale-95 bg-forest hover:bg-forest/90 text-ivory cursor-pointer flex items-center',
+                isScrolled
+                  ? 'text-[11px] tracking-[0.10em] px-3.5 py-1.5 h-8 sm:h-9'
+                  : 'text-xs tracking-[0.12em] px-4 sm:px-5 py-2 h-9 sm:h-10'
+              )}
+            >
+              <MessageSquareQuote className="w-3.5 h-3.5 stroke-[2.2]" />
+              <span>Enquiry</span>
+            </Button>
 
             {/* Mobile Menu Trigger (Visible on screens < lg) */}
             <button
               type="button"
               aria-label="Open mobile menu"
               onClick={() => setMobileMenuOpen(true)}
-              className={cn(
-                'lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-95 ml-0.5',
-                !isScrolled && pathname === '/'
-                  ? 'border border-white/25 bg-black/25 hover:bg-black/40 text-white backdrop-blur-xs max-lg:border-border max-lg:hover:border-foreground/30 max-lg:bg-surface max-lg:hover:bg-surface-muted max-lg:text-foreground max-lg:shadow-2xs'
-                  : 'border border-border hover:border-foreground/30 bg-surface hover:bg-surface-muted text-foreground shadow-2xs'
-              )}
+              className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-95 ml-0.5 border border-border hover:border-foreground/30 bg-surface hover:bg-surface-muted text-foreground shadow-2xs"
             >
               <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
-
       </header>
 
       {/* Mobile Navigation Drawer */}
@@ -178,6 +147,13 @@ export function Header() {
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         onOpenSearch={() => setSearchModalOpen(true)}
+        onOpenEnquiry={() => setEnquiryModalOpen(true)}
+      />
+
+      {/* Header Enquiry Form Modal */}
+      <EnquiryModal
+        isOpen={enquiryModalOpen}
+        onClose={() => setEnquiryModalOpen(false)}
       />
 
       {/* Search Modal */}

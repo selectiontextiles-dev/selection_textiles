@@ -59,15 +59,11 @@ export function CraftsmanshipSection() {
   return (
     <section
       aria-label="Craftsmanship, Fabrics, and Service"
-      className="relative py-20 sm:py-28 bg-[#FAF7F2] dark:bg-[#121815] border-b border-border/80 text-foreground overflow-hidden"
+      className="relative py-20 sm:py-28 bg-[#FAF7F2] border-b border-border/80 text-foreground overflow-hidden"
     >
       <Container size="wide">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 dark:bg-sage/15 border border-forest/20 dark:border-sage/30 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-3">
-            <span>Operational Integrity</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground font-normal tracking-tight text-balance leading-tight">
             Craftsmanship, Sourcing & Service
           </h2>
@@ -84,10 +80,10 @@ export function CraftsmanshipSection() {
             return (
               <div
                 key={idx}
-                className="p-7 sm:p-8 rounded-3xl bg-surface dark:bg-[#17221E] border border-border/80 dark:border-white/10 shadow-soft flex flex-col justify-between"
+                className="p-7 sm:p-8 rounded-3xl bg-surface border border-border/80 shadow-soft flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-forest/10 dark:bg-sage/15 border border-forest/20 dark:border-sage/30 text-forest dark:text-sage flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-forest/10 border border-forest/20 text-forest flex items-center justify-center mb-5">
                     <Icon className="w-5 h-5 stroke-[2]" />
                   </div>
 
@@ -100,9 +96,9 @@ export function CraftsmanshipSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-border/60 dark:border-white/10 flex items-center justify-between text-xs font-sans text-muted">
+                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-sans text-muted">
                   <span className="font-mono text-[11px]">0{idx + 1}</span>
-                  <span className="text-forest dark:text-sage font-medium">Verified Standard</span>
+                  <span className="text-forest font-medium">Verified Standard</span>
                 </div>
               </div>
             );
@@ -110,7 +106,7 @@ export function CraftsmanshipSection() {
         </div>
 
         {/* Banner linking to Tailoring & Corporate */}
-        <div className="mt-14 p-8 sm:p-10 rounded-3xl bg-surface dark:bg-[#16211C] border border-border/80 dark:border-white/10 shadow-soft max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-14 p-8 sm:p-10 rounded-3xl bg-surface border border-border/80 shadow-soft max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h4 className="font-serif text-2xl text-foreground font-normal">
               Experience Our Cutting Counter in Bengaluru
@@ -129,7 +125,7 @@ export function CraftsmanshipSection() {
               <Button
                 variant="primary"
                 size="md"
-                className="gap-2 bg-forest hover:bg-forest/90 text-ivory dark:bg-sage dark:text-forest-dark"
+                className="gap-2 bg-forest hover:bg-forest/90 text-ivory"
               >
                 <span>Book Appointment</span>
                 <ArrowUpRight className="w-4 h-4" />

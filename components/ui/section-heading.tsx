@@ -34,23 +34,6 @@ export function SectionHeading({
       {...props}
     >
       <div className={cn(align === 'center' ? 'text-center' : 'max-w-2xl')}>
-        {eyebrow && (
-          <div
-            className={cn(
-              'inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest-editorial font-sans font-medium mb-3',
-              isInverted ? 'text-ivory/80' : 'text-accent',
-              align === 'center' && 'justify-center'
-            )}
-          >
-            <span
-              className={cn(
-                'w-1.5 h-1.5 rounded-full inline-block',
-                isInverted ? 'bg-brass' : 'bg-accent'
-              )}
-            />
-            <span>{eyebrow}</span>
-          </div>
-        )}
         <h2
           className={cn(
             'font-serif text-3xl sm:text-4xl md:text-5xl font-light text-balance leading-tight',

@@ -23,7 +23,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
   // 1. Suits & Blazers
   {
     slug: 'suits-blazers',
-    aliases: ['bespoke-suits', 'tailored-blazers', 'suits', 'blazers'],
+    aliases: ['fine-suits', 'bespoke-suits', 'tailored-blazers', 'suits', 'blazers'],
     title: 'Suits & Blazers',
     group: 'Bespoke Tailoring',
     subtitle: 'Full-canvas western tailoring, two-piece suits, three-piece sets, and double-breasted blazers',
@@ -74,7 +74,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
   // 4. Modi Coats & Jackets
   {
     slug: 'modi-coats-jackets',
-    aliases: ['modi-coats', 'coats', 'jackets', 'coats-jackets'],
+    aliases: ['indo-western', 'indo-westerns', 'modi-coats', 'coats', 'jackets', 'coats-jackets'],
     title: 'Modi Coats & Jackets',
     group: 'Indo-Western',
     subtitle: 'Modi coats, Bandhgala jackets, and heritage layers with a contemporary silhouette',
@@ -105,21 +105,28 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     highlights: ['Formal & Occasionwear Tailoring', 'Back-Cinch Adjustment', 'Bespoke Pocket Welts', 'Custom Buttons'],
   },
 
-  // 6. Men's Kurta Pyjama
+  // 6. Ethnics & Wedding Collections
   {
-    slug: 'mens-kurta-pyjama',
-    aliases: ['kurta-pyjama'],
-    title: "Men's Kurta Pyjama",
+    slug: 'ethnics',
+    aliases: ['mens-kurta-pyjama', 'ethnic-wear', 'kurta-pyjama', 'weddings', 'wedding-collections', 'weddings-collections'],
+    title: 'Ethnics',
     group: 'Wedding Collections',
-    subtitle: 'Traditional kurta pyjama ensembles for weddings, festivities, and celebrations',
-    season: 'Wedding & Festive',
-    itemsCount: 12,
+    subtitle: 'Traditional kurta pyjama ensembles, royal sherwanis, achkans, silk dhotis, and ceremonial wedding trousseaus',
+    season: 'Ceremonial, Festive & Wedding',
+    itemsCount: 18,
     category: 'Wedding & Occasionwear',
     imageUrl: VISUAL_ASSETS['col-mens-kurta-pyjama'].url,
     localImagePath: VISUAL_ASSETS['col-mens-kurta-pyjama'].localPath,
     description:
-      'Traditional cotton, linen and silk kurta pyjama sets with hand-finished plackets.',
-    highlights: ['Traditional Tailoring', 'Made-to-Measure Comfort', 'Fine Handloom Cottons & Silks', 'Occasionwear Elegance'],
+      'Impeccably tailored traditional Indian ethnic wear and grand wedding collections. From handcrafted silk kurta pyjamas and pure zari dhotis to majestic bridal groom sherwanis, royal achkans, and stand-collar evening coats.',
+    highlights: [
+      'Royal Groom Sherwanis & Achkans',
+      'Handcrafted Silk Kurta Pyjama Sets',
+      'Pure Silk Dhotis with Gold Zari',
+      'Bandhgalas & Festive Waistcoats',
+      'Made-to-Measure Custom Fitting',
+      'Bengaluru Showroom Consultation',
+    ],
   },
 
   // =========================================================================

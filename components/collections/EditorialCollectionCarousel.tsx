@@ -178,12 +178,6 @@ export function EditorialCollectionCarousel() {
         {/* EDITORIAL HEADER (Centered, Elegant, Generous Spacing) */}
         {/* ========================================================================= */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20">
-          {/* Subtle Category Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/5 dark:bg-sage/10 border border-forest/15 dark:border-sage/20 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-forest dark:bg-sage" />
-            <span>Sartorial Divisions • Est. 1979</span>
-          </div>
-
           {/* Large Editorial Heading */}
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-foreground font-light tracking-tight text-balance leading-tight">
             Explore Our Collections
@@ -296,16 +290,6 @@ export function EditorialCollectionCarousel() {
                         card.imagePosition || 'object-top'
                       )}
                     />
-
-                    {/* Subtle top vignette to frame image */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none" />
-
-                    {/* Top Floating Category Pill */}
-                    <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 pointer-events-none">
-                      <span className="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-sans font-semibold bg-surface/90 dark:bg-forest-dark/90 backdrop-blur-md text-foreground border border-border/70 dark:border-white/15 shadow-xs">
-                        {card.pill}
-                      </span>
-                    </div>
                   </div>
 
                   {/* Card Content & Action Area */}

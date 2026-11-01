@@ -67,10 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F1E8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0F2D26' },
-  ],
+  themeColor: '#F3F7F4',
   width: 'device-width',
   initialScale: 1,
 };
@@ -90,8 +87,9 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange={false}
+          forcedTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
         >
           <Header />
           <main className="flex-1">{children}</main>

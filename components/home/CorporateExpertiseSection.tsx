@@ -74,15 +74,11 @@ export function CorporateExpertiseSection() {
   return (
     <section
       aria-label="Corporate Uniform Sectors & Institutional Outfitting"
-      className="relative py-20 sm:py-28 bg-[#F4F1EA] dark:bg-[#0E1612] border-b border-[#E0D8CB] dark:border-white/10 text-foreground overflow-hidden"
+      className="relative py-20 sm:py-28 bg-[#F4F1EA] border-b border-[#E0D8CB] text-foreground overflow-hidden"
     >
       <Container size="wide">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 dark:bg-sage/15 border border-forest/20 dark:border-sage/30 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-3">
-            <span>Enterprise Uniform Supply</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground font-normal tracking-tight text-balance leading-tight">
             Institutional Uniform Fleets Across 11 Sectors
           </h2>
@@ -99,11 +95,11 @@ export function CorporateExpertiseSection() {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-surface dark:bg-[#16221D] border border-border/80 dark:border-white/10 shadow-soft flex flex-col justify-between hover:border-forest/40 transition-colors"
+                className="p-6 rounded-2xl bg-surface border border-border/80 shadow-soft flex flex-col justify-between hover:border-forest/40 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-sage/15 border border-forest/20 text-forest dark:text-sage flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-xl bg-forest/10 border border-forest/20 text-forest flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </span>
                     <span className="text-[10px] font-mono text-muted uppercase tracking-wider">
@@ -111,7 +107,7 @@ export function CorporateExpertiseSection() {
                     </span>
                   </div>
 
-                  <span className="text-[10px] uppercase tracking-wider text-forest dark:text-sage font-sans font-semibold block mb-1">
+                  <span className="text-[10px] uppercase tracking-wider text-forest font-sans font-semibold block mb-1">
                     {sector.category}
                   </span>
 
@@ -124,10 +120,10 @@ export function CorporateExpertiseSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-border/60 dark:border-white/10">
+                <div className="mt-5 pt-3 border-t border-border/60">
                   <Link
                     href={`/contact?requirement=corporate_uniforms&sector=${encodeURIComponent(sector.title)}`}
-                    className="text-[11px] font-sans text-forest dark:text-sage hover:underline font-semibold inline-flex items-center gap-1"
+                    className="text-[11px] font-sans text-forest hover:underline font-semibold inline-flex items-center gap-1"
                   >
                     <span>Enquire Sector</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -139,9 +135,9 @@ export function CorporateExpertiseSection() {
         </div>
 
         {/* Corporate Value Strip */}
-        <div className="mt-14 p-8 sm:p-10 rounded-3xl bg-surface dark:bg-[#141F1A] border border-border/80 dark:border-white/10 shadow-soft max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-sans">
+        <div className="mt-14 p-8 sm:p-10 rounded-3xl bg-surface border border-border/80 shadow-soft max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-sans">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-forest dark:text-sage shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-forest shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold text-foreground text-sm">Computerized Logo Embroidery</p>
               <p className="text-muted mt-1 leading-relaxed">
@@ -151,7 +147,7 @@ export function CorporateExpertiseSection() {
           </div>
 
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-forest dark:text-sage shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-forest shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold text-foreground text-sm">Standard Sizing & Made-to-Measure</p>
               <p className="text-muted mt-1 leading-relaxed">
@@ -161,7 +157,7 @@ export function CorporateExpertiseSection() {
           </div>
 
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-forest dark:text-sage shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-forest shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold text-foreground text-sm">Pan-Karnataka Scheduled Delivery</p>
               <p className="text-muted mt-1 leading-relaxed">
@@ -172,7 +168,7 @@ export function CorporateExpertiseSection() {
         </div>
 
         {/* Corporate Direct Action Banner */}
-        <div className="mt-10 p-8 sm:p-10 rounded-3xl bg-forest dark:bg-[#111C16] text-white border border-forest-dark/40 dark:border-white/10 max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 shadow-soft-lg">
+        <div className="mt-10 p-8 sm:p-10 rounded-3xl bg-forest text-white border border-forest-dark/40 max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 shadow-soft-lg">
           <div>
             <span className="text-[11px] font-sans uppercase tracking-widest text-sage font-bold block mb-1">
               Procurement & HR Concierge
@@ -190,7 +186,7 @@ export function CorporateExpertiseSection() {
               <Button
                 variant="primary"
                 size="md"
-                className="gap-2 bg-white text-forest hover:bg-ivory dark:bg-sage dark:text-forest-dark font-semibold shadow-soft"
+                className="gap-2 bg-white text-forest hover:bg-ivory font-semibold shadow-soft"
               >
                 <span>Request Corporate Quote</span>
                 <ArrowUpRight className="w-4 h-4" />

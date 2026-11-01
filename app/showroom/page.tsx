@@ -17,7 +17,6 @@ export default function ShowroomPage() {
       {/* Hero */}
       <Section
         variant="muted"
-        eyebrow="Selection Textiles • Bengaluru Showroom"
         title="The Bengaluru Showroom & Atelier."
         description="More than four decades of fabric mastery and made-to-measure tailoring on B.V.K. Iyengar Road. Explore running bolt archives or schedule a private fitting consultation."
       >
@@ -47,10 +46,6 @@ export default function ShowroomPage() {
             <div className="w-16 h-16 rounded-2xl border border-accent/40 bg-surface flex items-center justify-center text-accent mb-5 shadow-soft">
               <Box className="w-8 h-8" />
             </div>
-
-            <Badge variant="accent" size="sm" className="mb-3">
-              Bespoke Fitting Atelier
-            </Badge>
 
             <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-light mb-3">
               Craftsmanship & Made-to-Measure
@@ -87,9 +82,6 @@ export default function ShowroomPage() {
         {/* Physical Showroom Coordinates */}
         <div className="mt-14 p-8 sm:p-12 rounded-3xl border border-border bg-surface shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
-            <Badge variant="subtle" size="sm" className="mb-2">
-              Physical Showroom
-            </Badge>
             <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
               Visit Us in Bengaluru
             </h3>

@@ -26,10 +26,6 @@ export function TwoDivisionsSection() {
       <Container size="wide">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 dark:bg-sage/15 border border-forest/20 dark:border-sage/30 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-3">
-            <span>Two Core Divisions</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground font-normal tracking-tight text-balance leading-tight">
             Serving Individuals & Organisations
           </h2>
@@ -40,18 +36,16 @@ export function TwoDivisionsSection() {
         </div>
 
         {/* ======================================================================= */}
-        {/* DIVISION 1: MEN'S WEAR & DESIGNER COLLECTIONS                          */}
-        {/* Editorial composition: Text Left, Rich Photography Right                */}
-        {/* ======================================================================= */}
-        <div className="mb-16 sm:mb-24 p-8 sm:p-12 lg:p-14 rounded-[2.5rem] bg-surface dark:bg-[#15201B] border border-border/80 dark:border-white/10 shadow-soft-lg">
+        {/* DIVISION 1: MEN'S WEAR & DESIGNER COLLECTIONS */}
+        <div className="mb-16 sm:mb-24 p-8 sm:p-12 lg:p-14 rounded-[2.5rem] bg-surface border border-border shadow-soft-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Narrative */}
             <div className="lg:col-span-7 flex flex-col gap-5">
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-forest/10 dark:bg-sage/15 border border-forest/20 text-forest dark:text-sage flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-forest/10 border border-forest/20 text-forest flex items-center justify-center">
                   <Scissors className="w-4 h-4" />
                 </span>
-                <span className="text-xs uppercase tracking-widest font-sans font-semibold text-forest dark:text-sage">
+                <span className="text-xs uppercase tracking-widest font-sans font-semibold text-forest">
                   Division 01 • Private Menswear
                 </span>
               </div>
@@ -66,9 +60,9 @@ export function TwoDivisionsSection() {
 
               {/* Offerings Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-sans">
-                <div className="p-3.5 rounded-xl bg-surface-muted/60 dark:bg-black/20 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface-muted/60 border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-forest" />
                     <span>Fine Suits & Blazers</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -76,9 +70,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-muted/60 dark:bg-black/20 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface-muted/60 border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-forest" />
                     <span>Ethnic & Wedding Regalia</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -86,9 +80,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-muted/60 dark:bg-black/20 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface-muted/60 border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-forest" />
                     <span>Branded Mill Cloths</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -96,9 +90,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-muted/60 dark:bg-black/20 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface-muted/60 border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-forest" />
                     <span>Custom Tailoring Service</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -113,7 +107,7 @@ export function TwoDivisionsSection() {
                   <Button
                     variant="primary"
                     size="md"
-                    className="gap-2 bg-forest hover:bg-forest/90 text-ivory dark:bg-sage dark:text-forest-dark"
+                    className="gap-2 bg-forest hover:bg-forest/90 text-ivory"
                   >
                     <span>Explore Men&apos;s Collections</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -131,53 +125,40 @@ export function TwoDivisionsSection() {
             <div className="lg:col-span-5 relative">
               <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-soft-lg border border-border/80 bg-surface-muted">
                 <Image
-                  src="/images/products/bespoke-suits-model-one.png"
-                  alt="Selection Textiles Bespoke Menswear"
+                  src="/images/hero/fine-suits.png"
+                  alt="Selection Textiles Bespoke Menswear - Tailored Suits"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-surface/90 dark:bg-black/80 backdrop-blur-md border border-border/60 text-xs font-sans text-foreground flex items-center justify-between">
-                  <span className="font-medium">Handcrafted Bespoke Tailoring</span>
-                  <span className="text-[11px] text-muted">B.V.K. Iyengar Road</span>
-                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ======================================================================= */}
-        {/* DIVISION 2: CORPORATE & WORKPLACE UNIFORMS                              */}
-        {/* Contrasting composition: Professional Imagery Left, Narrative Right     */}
-        {/* ======================================================================= */}
-        <div className="p-8 sm:p-12 lg:p-14 rounded-[2.5rem] bg-[#F4F1EA] dark:bg-[#101915] border border-[#E0D8CB] dark:border-white/10 shadow-soft-lg">
+        {/* DIVISION 2: CORPORATE & WORKPLACE UNIFORMS */}
+        <div className="p-8 sm:p-12 lg:p-14 rounded-[2.5rem] bg-surface-muted/60 border border-border shadow-soft-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Photography */}
             <div className="lg:col-span-5 order-2 lg:order-1 relative">
-              <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-soft-lg border border-[#D5CBB9] dark:border-white/15 bg-surface-muted">
+              <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-soft-lg border border-border/80 bg-surface-muted">
                 <Image
-                  src="/images/corporate/corporate-suits-blazers.png?v=20261014"
+                  src="/images/hero/corporate-uniforms.png"
                   alt="Selection Textiles Corporate Uniforms"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-surface/90 dark:bg-black/80 backdrop-blur-md border border-border/60 text-xs font-sans text-foreground flex items-center justify-between">
-                  <span className="font-medium">11 Institutional Sectors</span>
-                  <span className="text-[11px] text-muted">Bulk Wholesale & Sizing</span>
-                </div>
               </div>
             </div>
 
             {/* Right Narrative */}
             <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col gap-5">
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-forest/10 dark:bg-sage/15 border border-forest/20 text-forest dark:text-sage flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-forest/10 border border-forest/20 text-forest flex items-center justify-center">
                   <Building2 className="w-4 h-4" />
                 </span>
-                <span className="text-xs uppercase tracking-widest font-sans font-semibold text-forest dark:text-sage">
+                <span className="text-xs uppercase tracking-widest font-sans font-semibold text-forest">
                   Division 02 • Institutional Fleets
                 </span>
               </div>
@@ -192,9 +173,9 @@ export function TwoDivisionsSection() {
 
               {/* Sector Coverage Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-sans">
-                <div className="p-3.5 rounded-xl bg-surface/80 dark:bg-surface/10 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <Briefcase className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <Briefcase className="w-3.5 h-3.5 text-forest" />
                     <span>Executive & Sales Uniforms</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -202,9 +183,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface/80 dark:bg-surface/10 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-forest" />
                     <span>Workforce & Security Apparel</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -212,9 +193,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface/80 dark:bg-surface/10 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <Shirt className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <Shirt className="w-3.5 h-3.5 text-forest" />
                     <span>Branded Polos & Tees</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -222,9 +203,9 @@ export function TwoDivisionsSection() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface/80 dark:bg-surface/10 border border-border/60">
+                <div className="p-3.5 rounded-xl bg-surface border border-border/60">
                   <p className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
-                    <Users className="w-3.5 h-3.5 text-forest dark:text-sage" />
+                    <Users className="w-3.5 h-3.5 text-forest" />
                     <span>Hospitality & Healthcare</span>
                   </p>
                   <p className="text-muted leading-relaxed">
@@ -239,7 +220,7 @@ export function TwoDivisionsSection() {
                   <Button
                     variant="primary"
                     size="md"
-                    className="gap-2 bg-forest hover:bg-forest/90 text-ivory dark:bg-sage dark:text-forest-dark"
+                    className="gap-2 bg-forest hover:bg-forest/90 text-ivory"
                   >
                     <span>Explore Corporate Uniforms</span>
                     <ArrowUpRight className="w-4 h-4" />

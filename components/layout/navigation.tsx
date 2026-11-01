@@ -16,7 +16,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: 'Tailoring', href: '/tailoring' },
   { label: 'Fabrics', href: '/fabrics' },
   { label: 'Corporate Studio', href: '/corporate' },
-  { label: 'Heritage', href: '/heritage' },
+  { label: 'About Us', href: '/about' },
   { label: 'Showroom', href: '/showroom', badge: '360°' },
   { label: 'Contact', href: '/contact' },
 ];

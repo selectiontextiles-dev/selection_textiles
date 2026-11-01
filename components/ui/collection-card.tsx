@@ -71,31 +71,6 @@ export function CollectionCard({
             Selection Textiles
           </div>
         )}
-
-        {/* Floating Top Badges */}
-        {(season || itemCount !== undefined) && (
-          <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-            {season && (
-              <span className="px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/70 text-foreground font-sans text-[11px] font-medium shadow-sm">
-                {season}
-              </span>
-            )}
-            {itemCount !== undefined && (
-              <span className="px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/70 text-foreground font-sans text-[11px] font-medium shadow-sm ml-auto">
-                {itemCount} Silhouettes
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* 3D Studio Ready Badge */}
-        {is3DReady && (
-          <div className="absolute bottom-3 left-3 z-10 pointer-events-none">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-forest text-ivory font-sans text-[10px] font-medium tracking-wide shadow-sm">
-              <span>3D Studio Ready</span>
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Editorial Content */}

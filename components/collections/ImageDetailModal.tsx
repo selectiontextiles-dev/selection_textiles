@@ -54,7 +54,7 @@ export function ImageDetailModal({
   const whatsappMessage = encodeURIComponent(
     `Hello Selection Textiles! I am inquiring about "${item.title}" (Image #${item.imageNumber}) from the "${collectionTitle}" collection. Could you please share more details and fabric/tailoring consultation options?`
   );
-  const whatsappUrl = `https://wa.me/919845012345?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/918660451300?text=${whatsappMessage}`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 animate-in fade-in duration-200">
@@ -82,25 +82,11 @@ export function ImageDetailModal({
             src={item.image}
             alt={item.title}
             fill
+            unoptimized
             sizes="(max-width: 1024px) 100vw, 55vw"
             className="object-contain p-2 sm:p-4"
             priority
           />
-
-          {/* Vignette Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-
-          {/* Image Tag / Number Pill */}
-          <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-[11px] font-sans font-bold tracking-wider uppercase bg-black/75 text-white backdrop-blur-md border border-white/20">
-              Image #{item.imageNumber}
-            </span>
-            {item.badge && (
-              <span className="px-3 py-1 rounded-full text-[11px] font-sans font-medium tracking-wide bg-forest/80 text-white backdrop-blur-md border border-white/20">
-                {item.badge}
-              </span>
-            )}
-          </div>
 
           {/* Slide Navigation Arrows on Image */}
           {hasPrev && onPrev && (

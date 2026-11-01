@@ -97,7 +97,6 @@ export default function FabricsPage() {
       {/* Hero */}
       <Section
         variant="muted"
-        eyebrow="Selection Textiles • Retail & Wholesale Cloth"
         title="Fabric Curation & Mill Collections."
         description="Selection Textiles operates in textile retail and wholesale, providing fine suiting and shirting fabrics from India’s foremost mills alongside exclusive contemporary Italian collections."
       >
@@ -145,18 +144,10 @@ export default function FabricsPage() {
 
       {/* Documented Brands Grid */}
       <Section variant="default">
-        <div className="flex items-center justify-between mb-8 pb-3 border-b border-border">
-          <div>
-            <span className="text-xs uppercase tracking-wider text-muted font-sans font-medium block">
-              Documented Mill Partners & Brands
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mt-1">
-              Indian Heritage Fabric Brands
-            </h2>
-          </div>
-          <Badge variant="accent" size="sm">
-            Authentic Mill Partners
-          </Badge>
+        <div className="mb-8 pb-3 border-b border-border">
+          <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
+            Indian Heritage Fabric Brands
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -178,16 +169,6 @@ export default function FabricsPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-
-                    {/* Floating Brand Tag */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-                      <Badge variant="subtle" size="sm" className="bg-surface/90 backdrop-blur-md">
-                        {item.tag}
-                      </Badge>
-                      <span className="px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/80 text-[11px] text-accent font-sans font-medium shadow-sm">
-                        {item.category}
-                      </span>
-                    </div>
                   </div>
                 )}
 
@@ -259,15 +240,6 @@ export default function FabricsPage() {
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
-                        <Badge variant="accent" size="sm" className="bg-accent/95 backdrop-blur-md">
-                          {col.tag}
-                        </Badge>
-                        <span className="px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/80 text-[11px] text-muted font-sans font-medium shadow-sm">
-                          {col.category}
-                        </span>
-                      </div>
                     </div>
                   )}
 

@@ -47,11 +47,6 @@ export default function ProductSlugPage({ params, searchParams }: Props) {
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover object-center"
               />
-              <div className="absolute top-4 left-4 z-10">
-                <span className="px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-sans font-bold bg-white/90 dark:bg-black/80 backdrop-blur-md text-forest dark:text-sage border border-white/40 shadow-xs">
-                  {product.construction}
-                </span>
-              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 text-center text-xs font-sans">

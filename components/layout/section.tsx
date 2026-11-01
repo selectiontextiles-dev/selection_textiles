@@ -38,8 +38,8 @@ export function Section({
     muted: 'bg-surface-muted text-foreground',
     forest: 'bg-forest-deep text-ivory',
     'forest-dark': 'bg-forest-dark text-ivory',
-    sage: 'bg-sage-surface text-charcoal dark:text-ivory',
-    sand: 'bg-sand-surface text-charcoal dark:text-ivory',
+    sage: 'bg-sage-surface text-foreground',
+    sand: 'bg-sand-surface text-foreground',
   };
 
   const isForestOrDark = variant === 'forest' || variant === 'forest-dark';
@@ -47,7 +47,7 @@ export function Section({
 
   return (
     <section
-      className={cn('relative py-16 sm:py-24 md:py-28 first-of-type:pt-28 sm:first-of-type:pt-32 transition-colors', bgStyles[variant], className)}
+      className={cn('relative py-16 sm:py-24 md:py-28 first-of-type:pt-32 sm:first-of-type:pt-36 lg:first-of-type:pt-40 transition-colors', bgStyles[variant], className)}
       {...props}
     >
       {hasTopDivider && (

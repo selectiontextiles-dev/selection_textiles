@@ -39,12 +39,6 @@ export function Collection3DStudio({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-6 border-b border-border/70">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            <span className="text-xs uppercase tracking-widest text-accent font-sans font-medium">
-              Interactive 3D Garment Studio
-            </span>
-          </div>
           <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
             Inspect {collectionTitle} in 360° 3D
           </h2>

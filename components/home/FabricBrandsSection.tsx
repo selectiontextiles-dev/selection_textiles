@@ -85,22 +85,17 @@ export function FabricBrandsSection() {
   return (
     <section
       aria-label="Documented Fabric Brands"
-      className="relative w-full bg-ivory dark:bg-[#071714] text-foreground border-y border-sand/40 dark:border-forest-muted/50 py-16 sm:py-20 md:py-24 transition-colors overflow-hidden"
+      className="relative w-full bg-surface border-y border-border/80 text-foreground py-16 sm:py-20 md:py-24 transition-colors overflow-hidden"
     >
       <Container size="wide">
-        {/* Section Header: Eyebrow + Concise Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 md:mb-16">
-          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest-editorial font-sans font-medium text-forest/80 dark:text-brass mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-forest dark:bg-brass" />
-            <span>FABRIC BRANDS</span>
-          </div>
-
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-forest-dark dark:text-ivory font-light text-balance leading-snug">
-            Selected names behind the cloth.
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-foreground font-normal text-balance leading-snug">
+            Our Prestigious Mill &amp; Brand Associations
           </h2>
 
-          <p className="mt-2.5 text-xs sm:text-sm text-charcoal/70 dark:text-ivory/70 font-sans max-w-lg mx-auto leading-relaxed">
-            Curated running rolls and documented textile mill archives available at our Bengaluru cutting counters.
+          <p className="mt-2.5 text-xs sm:text-sm text-muted font-sans max-w-lg mx-auto leading-relaxed">
+            Curated running bolts and documented textile mill archives from India and Europe available at our Bengaluru showroom counters.
           </p>
         </div>
 
@@ -122,14 +117,14 @@ export function FabricBrandsSection() {
                     alt={brand.name}
                     width={160}
                     height={36}
-                    className="h-full w-auto object-contain filter dark:brightness-0 dark:invert opacity-85 group-hover:opacity-100 transition-opacity"
+                    className="h-full w-auto object-contain opacity-85 group-hover:opacity-100 transition-opacity"
                   />
                 </div>
               ) : (
                 <div className="h-9 sm:h-10 flex items-center justify-center px-2">
                   <span
                     className={cn(
-                      'text-forest dark:text-ivory/90 group-hover:text-forest-dark dark:group-hover:text-brass transition-colors duration-200 select-none text-center',
+                      'text-forest group-hover:text-forest-dark transition-colors duration-200 select-none text-center',
                       brand.fontClass,
                       brand.letterSpacing
                     )}
@@ -166,13 +161,13 @@ export function FabricBrandsSection() {
                       alt={brand.name}
                       width={120}
                       height={28}
-                      className="h-full w-auto object-contain filter dark:brightness-0 dark:invert"
+                      className="h-full w-auto object-contain"
                     />
                   </div>
                 ) : (
                   <span
                     className={cn(
-                      'text-forest dark:text-ivory/90 text-sm sm:text-base select-none whitespace-nowrap text-center',
+                      'text-forest text-sm sm:text-base select-none whitespace-nowrap text-center',
                       brand.fontClass,
                       brand.letterSpacing
                     )}
@@ -185,7 +180,7 @@ export function FabricBrandsSection() {
           </div>
 
           {/* Subtle Swipe Cue on Mobile */}
-          <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-charcoal/50 dark:text-ivory/50 uppercase tracking-widest font-sans">
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-charcoal/50 uppercase tracking-widest font-sans">
             <span>Swipe for all mills</span>
             <span className="text-xs">→</span>
           </div>
@@ -193,7 +188,7 @@ export function FabricBrandsSection() {
 
         {/* Generous Section Breathing Divider */}
         <div className="mt-14 sm:mt-16 md:mt-20 flex items-center justify-center">
-          <div className="w-16 h-[1px] bg-sand/60 dark:bg-forest-muted" />
+          <div className="w-16 h-[1px] bg-border" />
         </div>
       </Container>
     </section>

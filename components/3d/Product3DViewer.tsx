@@ -222,28 +222,7 @@ export function Product3DViewer({
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent pointer-events-none" />
-      </div>
-
-      {/* Top Badges (Visible on image & 3D) */}
-      <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2 pointer-events-none">
-        <Badge variant="subtle" size="sm">
-          {category}
-        </Badge>
-        <div className="flex items-center gap-2">
-          {is3DActive && isLoaded3D ? (
-            <Badge variant="accent" size="sm" className="shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse mr-1.5" />
-              3D Interactive View
-            </Badge>
-          ) : (
-            craftsmanshipTag && (
-              <Badge variant="outline" size="sm" className="bg-surface/80 backdrop-blur-sm">
-                {craftsmanshipTag}
-              </Badge>
-            )
-          )}
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* 2. Initial CTA — View in 3D Button (Only rendered when 3D is available and not yet active) */}

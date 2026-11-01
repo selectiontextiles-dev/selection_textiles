@@ -146,7 +146,6 @@ export default function CorporatePage() {
       {/* Hero */}
       <Section
         variant="muted"
-        eyebrow="Selection Textiles • Corporate & Workplace Division"
         title="Corporate Uniform Collection."
         description="Selection Textiles is an officially established corporate and workplace uniform supplier in Bengaluru. We provide comprehensive uniform programs across 11 documented categories, engineered for corporate identity, durative wash-cycles, and wearer comfort."
       >
@@ -196,18 +195,10 @@ export default function CorporatePage() {
 
       {/* 11 Documented Uniform Categories Grid */}
       <Section id="uniform-catalog" variant="default">
-        <div className="flex items-center justify-between mb-8 pb-3 border-b border-border">
-          <div>
-            <span className="text-xs uppercase tracking-wider text-muted font-sans font-medium block">
-              Documented Categories A through K
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mt-1">
-              Workplace Uniform Curation
-            </h2>
-          </div>
-          <Badge variant="accent" size="sm">
-            Bulk Wholesale & Tailored Supply
-          </Badge>
+        <div className="mb-8 pb-3 border-b border-border">
+          <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
+            Workplace Uniform Curation
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -230,26 +221,19 @@ export default function CorporatePage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-
-                    {/* Floating Badges */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-7 h-7 rounded-lg bg-surface/90 backdrop-blur-md border border-border/80 flex items-center justify-center font-serif text-xs text-accent font-medium shadow-sm">
-                          {cat.code}
-                        </span>
-                        <Badge variant="subtle" size="sm" className="bg-surface/90 backdrop-blur-md">
-                          Category {cat.code}
-                        </Badge>
-                      </div>
-                      <div className="w-8 h-8 rounded-lg bg-surface/90 backdrop-blur-md border border-border/80 flex items-center justify-center text-accent shadow-sm">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                    </div>
                   </div>
                 )}
 
                 <div className="p-6 flex flex-col justify-between flex-1">
                   <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-sans font-semibold tracking-wider uppercase text-forest dark:text-brass">
+                        Sector {cat.code}
+                      </span>
+                      <div className="w-7 h-7 rounded-lg bg-forest/10 dark:bg-brass/10 flex items-center justify-center text-forest dark:text-brass">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
                     <h3 className="font-serif text-2xl text-foreground font-normal mb-1 group-hover:text-accent transition-colors">
                       {cat.title}
                     </h3>
@@ -290,9 +274,6 @@ export default function CorporatePage() {
 
         {/* Executive Decision-Maker Summary (5 Key Questions) */}
         <div className="mt-14 p-8 sm:p-12 rounded-[2.5rem] bg-surface dark:bg-[#141F1A] border border-border/80 dark:border-white/10 shadow-soft-lg">
-          <Badge variant="accent" size="sm" className="mb-2 bg-forest text-ivory dark:bg-sage dark:text-forest-dark">
-            For HR, Admin & Procurement Leads
-          </Badge>
           <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mb-8">
             Essential Questions Answered for Decision-Makers
           </h3>
@@ -342,9 +323,6 @@ export default function CorporatePage() {
 
         {/* Corporate Workflow / Uniform Program */}
         <div className="mt-12 p-8 sm:p-10 rounded-3xl border border-border bg-surface-muted dark:bg-[#121B16] shadow-soft">
-          <Badge variant="subtle" size="sm" className="mb-2">
-            Uniform Supply Methodology
-          </Badge>
           <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mb-6">
             Institutional Procurement Process
           </h3>

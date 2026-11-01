@@ -27,7 +27,6 @@ export default function CollectionsPage() {
     <div className="flex flex-col">
       <Section
         variant="muted"
-        eyebrow="Selection Textiles · Curated Catalog"
         title="Find the collection for your occasion."
         description="Our collections are organised by how you dress: bespoke formalwear, wedding ensembles, Indo-Western layers, fabrics and casualwear, and corporate uniforms."
       >

@@ -4,94 +4,81 @@
 
 @layer base {
   :root {
-    /* GREEN-LED BRAND PALETTE (Light Mode Primary) */
+    /* LUXURY LIGHT GREEN PALETTE (Permanent All-Light Theme) */
     --color-forest: #173F35;
-    --color-forest-dark: #0F2D26;
-    --color-ivory: #F5F1E8;
-    --color-sage: #DCE3D8;
-    --color-sand: #D8CDBB;
-    --color-charcoal: #242522;
-    --color-warm-white: #FCFAF6;
-    --color-brass: #A58B5F;
+    --color-forest-dark: #102F27;
+    --color-ivory: #F4F8F5;
+    --color-sage: #DCE8E0;
+    --color-sand: #E5EFE8;
+    --color-charcoal: #15332A;
+    --color-warm-white: #FCFDFB;
+    --color-brass: #8E754B;
 
-    --background: 42 35% 94%;
-    /* #F5F1E8 Warm Ivory */
-    --foreground: 80 4% 14%;
-    /* #242522 Deep Charcoal */
+    --background: 140 22% 96%;
+    /* #F3F7F4 Soothing Light Green-Ivory */
+    --foreground: 165 42% 14%;
+    /* #14382F Deep Forest Green for readable high-contrast typography */
 
-    --surface: 40 43% 98%;
-    /* #FCFAF6 Warm White */
-    --surface-foreground: 80 4% 14%;
-    /* #242522 */
+    --surface: 140 30% 99%;
+    /* #FCFDFB Crisp Fresh Surface */
+    --surface-foreground: 165 42% 14%;
 
-    --surface-muted: 98 16% 87%;
-    /* #DCE3D8 Soft Sage */
-    --surface-muted-foreground: 80 4% 28%;
+    --surface-muted: 140 20% 91%;
+    /* #E2EDE6 Soft Sage */
+    --surface-muted-foreground: 155 18% 28%;
 
-    --card: 40 43% 98%;
-    --card-foreground: 80 4% 14%;
+    --card: 140 30% 99%;
+    --card-foreground: 165 42% 14%;
 
-    --popover: 40 43% 98%;
-    --popover-foreground: 80 4% 14%;
+    --popover: 140 30% 99%;
+    --popover-foreground: 165 42% 14%;
 
-    --border: 37 27% 79%;
-    /* #D8CDBB Muted Sand */
-    --input: 37 27% 79%;
+    --border: 140 18% 84%;
+    /* #D1DFD6 Soft Sage Border */
+    --input: 140 18% 84%;
 
-    --muted: 80 3% 41%;
-    --muted-foreground: 80 3% 36%;
+    --muted: 155 14% 48%;
+    --muted-foreground: 155 16% 36%;
 
-    --accent: 165 47% 17%;
-    /* #173F35 Deep Forest Green */
-    --accent-foreground: 42 35% 94%;
-    /* #F5F1E8 Warm Ivory */
+    --accent: 165 45% 18%;
+    /* #174438 Rich Forest Green */
+    --accent-foreground: 140 25% 97%;
 
-    --brass: 38 29% 51%;
-    /* #A58B5F Muted Brass */
+    --brass: 38 32% 43%;
 
-    --ring: 165 47% 17%;
+    --ring: 165 45% 18%;
     --radius: 0.875rem;
   }
 
+  /* No dark mode: .dark matches the exact same light green palette */
   .dark {
-    /* Green-Led Architectural Dark Mode */
-    --background: 166 50% 12%;
-    /* #0F2D26 Dark Green */
-    --foreground: 42 35% 94%;
-    /* #F5F1E8 Warm Ivory */
+    --color-forest: #173F35;
+    --color-forest-dark: #102F27;
+    --color-ivory: #F4F8F5;
+    --color-sage: #DCE8E0;
+    --color-sand: #E5EFE8;
+    --color-charcoal: #15332A;
+    --color-warm-white: #FCFDFB;
+    --color-brass: #8E754B;
 
-    --surface: 167 42% 13%;
-    /* #132F29 Deep Green Surface */
-    --surface-foreground: 42 35% 94%;
-    /* #F5F1E8 */
-
-    --surface-muted: 168 38% 17%;
-    /* #1A3B34 Muted Deep Surface */
-    --surface-muted-foreground: 98 16% 87%;
-    /* #DCE3D8 Soft Sage */
-
-    --card: 167 42% 13%;
-    --card-foreground: 42 35% 94%;
-
-    --popover: 167 42% 13%;
-    --popover-foreground: 42 35% 94%;
-
-    --border: 168 39% 22%;
-    --input: 168 39% 22%;
-
-    --muted: 98 16% 87%;
-    /* #DCE3D8 Soft Sage */
-    --muted-foreground: 132 8% 65%;
-
-    --accent: 98 16% 87%;
-    /* #DCE3D8 Soft Sage in dark mode */
-    --accent-foreground: 166 50% 12%;
-    /* #0F2D26 */
-
-    --brass: 38 29% 51%;
-    /* #A58B5F Muted Brass */
-
-    --ring: 38 29% 51%;
+    --background: 140 22% 96%;
+    --foreground: 165 42% 14%;
+    --surface: 140 30% 99%;
+    --surface-foreground: 165 42% 14%;
+    --surface-muted: 140 20% 91%;
+    --surface-muted-foreground: 155 18% 28%;
+    --card: 140 30% 99%;
+    --card-foreground: 165 42% 14%;
+    --popover: 140 30% 99%;
+    --popover-foreground: 165 42% 14%;
+    --border: 140 18% 84%;
+    --input: 140 18% 84%;
+    --muted: 155 14% 48%;
+    --muted-foreground: 155 16% 36%;
+    --accent: 165 45% 18%;
+    --accent-foreground: 140 25% 97%;
+    --brass: 38 32% 43%;
+    --ring: 165 45% 18%;
   }
 
   * {
@@ -113,7 +100,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -121,23 +107,23 @@
     color: hsl(var(--accent-foreground));
   }
 
-  /* Refined, quiet luxury scrollbar */
+  /* Refined, quiet luxury light green scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(var(--background));
+    background: #EEF4F0;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
+    background: #C4D6CB;
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--muted));
+    background: #9DBAA9;
   }
 }
 
@@ -165,31 +151,23 @@
 
   /* Soft card shadows */
   .shadow-soft {
-    box-shadow: 0 4px 20px -2px rgba(28, 28, 26, 0.05);
+    box-shadow: 0 4px 20px -2px rgba(20, 56, 47, 0.05);
   }
 
   .shadow-soft-lg {
-    box-shadow: 0 10px 30px -4px rgba(28, 28, 26, 0.08);
+    box-shadow: 0 10px 30px -4px rgba(20, 56, 47, 0.08);
   }
 
   .shadow-soft-md {
-    box-shadow: 0 8px 24px -4px rgba(28, 28, 26, 0.07);
+    box-shadow: 0 8px 24px -4px rgba(20, 56, 47, 0.06);
   }
 
   .shadow-soft-xl {
-    box-shadow: 0 16px 48px -8px rgba(28, 28, 26, 0.12);
+    box-shadow: 0 16px 48px -8px rgba(20, 56, 47, 0.10);
   }
 
   .shadow-2xs {
-    box-shadow: 0 1px 2px rgba(28, 28, 26, 0.04);
-  }
-
-  .dark .shadow-soft {
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
-  }
-
-  .dark .shadow-soft-lg {
-    box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 2px rgba(20, 56, 47, 0.04);
   }
 
   /* Editorial clamp typography */
@@ -213,42 +191,27 @@
   /* Editorial Section Tone Backgrounds */
   .bg-forest-deep {
     background-color: #173F35;
-    color: #F5F1E8;
+    color: #F4F8F5;
   }
 
   .bg-forest-dark {
-    background-color: #0F2D26;
-    color: #F5F1E8;
+    background-color: #102F27;
+    color: #F4F8F5;
   }
 
   .bg-sage-surface {
-    background-color: #DCE3D8;
-    color: #242522;
+    background-color: #E2ECE5;
+    color: #14382F;
   }
 
   .bg-sand-surface {
-    background-color: #D8CDBB;
-    color: #242522;
+    background-color: #E9F1EC;
+    color: #14382F;
   }
 
   .bg-ivory-warm {
-    background-color: #F5F1E8;
-    color: #242522;
-  }
-
-  .dark .bg-sage-surface {
-    background-color: #1A3B34;
-    color: #F5F1E8;
-  }
-
-  .dark .bg-sand-surface {
-    background-color: #16362F;
-    color: #F5F1E8;
-  }
-
-  .dark .bg-ivory-warm {
-    background-color: #0F2D26;
-    color: #F5F1E8;
+    background-color: #F4F8F5;
+    color: #14382F;
   }
 
   /* Touch minimum targets */
@@ -292,7 +255,7 @@
       transform: scale(1);
     }
     100% {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
   }
 
@@ -303,8 +266,8 @@
   .hero-panel-accent {
     background: linear-gradient(
       135deg,
-      rgba(23, 63, 53, 0.42) 0%,
-      rgba(8, 11, 10, 0.55) 100%
+      rgba(244, 248, 245, 0.88) 0%,
+      rgba(235, 244, 238, 0.94) 100%
     );
   }
 

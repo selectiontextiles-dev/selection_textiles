@@ -80,17 +80,5 @@ export function Eyebrow({
   className,
   ...props
 }: EyebrowProps) {
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest-editorial font-sans font-medium',
-        accent ? 'text-accent' : 'text-muted',
-        className
-      )}
-      {...props}
-    >
-      <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-      {children}
-    </span>
-  );
+  return null;
 }

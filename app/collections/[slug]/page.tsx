@@ -18,6 +18,20 @@ interface Props {
   };
 }
 
+export function generateStaticParams() {
+  return [
+    { slug: 'suits-blazers' },
+    { slug: 'ethnics' },
+    { slug: 'sherwanis' },
+    { slug: 'shirts-trousers' },
+    { slug: 'modi-coats-jackets' },
+    { slug: 'waistcoats' },
+    { slug: 'polo-t-shirts' },
+    { slug: 'sports-wear' },
+    { slug: 'corporate-uniforms' },
+  ];
+}
+
 export function generateMetadata({ params }: Props) {
   const collection = getCollectionBySlug(params.slug);
   const title = collection
@@ -36,10 +50,56 @@ export function generateMetadata({ params }: Props) {
 export default function CollectionSlugPage({ params }: Props) {
   const { slug } = params;
 
-  // Corporate Uniforms is a full 11-category catalogue with its own dedicated page.
+  // Canonical redirects for category pages to ensure no duplicate URLs exist:
+  // 1. Fine Suits & Bespoke Western Tailoring
+  if (slug === 'fine-suits' || slug === 'bespoke-suits' || slug === 'tailored-blazers' || slug === 'suits' || slug === 'blazers') {
+    redirect('/collections/suits-blazers');
+  }
+
+  // 2. Ethnics & Wedding Collections
+  if (slug === 'mens-kurta-pyjama' || slug === 'ethnic-wear' || slug === 'kurta-pyjama' || slug === 'weddings-collections' || slug === 'wedding-collections') {
+    redirect('/collections/ethnics');
+  }
+
+  // 3. Indo-Western & Modi Coats
+  if (slug === 'indo-western' || slug === 'indo-westerns' || slug === 'modi-coats' || slug === 'coats' || slug === 'jackets' || slug === 'coats-jackets') {
+    redirect('/collections/modi-coats-jackets');
+  }
+
+  // 4. Custom Tailoring Atelier (Dedicated Page)
+  if (slug === 'custom-tailorings' || slug === 'custom-tailoring' || slug === 'tailoring') {
+    redirect('/tailoring');
+  }
+
+  // 5. Sherwanis
+  if (slug === 'regal-sherwanis') {
+    redirect('/collections/sherwanis');
+  }
+
+  // 6. Formal Shirts & Trousers
+  if (slug === 'formal-shirts-trousers') {
+    redirect('/collections/shirts-trousers');
+  }
+
+  // 7. Waistcoats
+  if (slug === 'tailored-waistcoats') {
+    redirect('/collections/waistcoats');
+  }
+
+  // 8. Casual & Activewear
+  if (slug === 'polo-tshirts') {
+    redirect('/collections/polo-t-shirts');
+  }
+  if (slug === 'sportswear') {
+    redirect('/collections/sports-wear');
+  }
+
+  // 9. Corporate Uniforms (Dedicated 11-sector Studio Page)
   if (slug === 'corporate-uniforms' || slug === 'corporate' || slug === 'workplace-uniforms') {
     redirect('/corporate');
   }
+
+  // 10. Mill Fabrics Archives (Dedicated Page)
   if (slug === 'fabrics' || slug === 'textile-archives' || slug === 'mill-fabrics') {
     redirect('/fabrics');
   }
@@ -66,23 +126,32 @@ export default function CollectionSlugPage({ params }: Props) {
   // Match products for this collection
   const allProducts = Object.values(STATIC_PRODUCTS);
   const matchingProducts = allProducts.filter((p) => {
-    if (slug === 'suits-blazers' || slug === 'bespoke-suits' || slug === 'tailored-blazers') {
-      return p.category === 'two_piece_suit' || p.category === 'three_piece_suit' || p.tags.includes('Suits & Blazers');
+    if (slug === 'suits-blazers' || slug === 'fine-suits' || slug === 'bespoke-suits' || slug === 'tailored-blazers' || slug === 'suits' || slug === 'blazers') {
+      return p.category === 'two_piece_suit' || p.category === 'three_piece_suit' || p.tags.includes('Suits & Blazers') || p.tags.includes('Fine Suits');
     }
     if (slug === 'sherwanis' || slug === 'regal-sherwanis') {
       return p.category === 'regal_sherwani' || p.tags.includes('Sherwanis');
     }
     if (slug === 'shirts-trousers' || slug === 'formal-shirts-trousers') {
-      return p.category === 'dress_shirt' || p.category === 'bespoke_trouser' || p.tags.includes('Shirts & Trousers');
+      return p.category === 'dress_shirt' || p.category === 'bespoke_trouser' || p.tags.includes('Shirts & Trousers') || p.tags.includes('Formal Menswear');
     }
-    if (slug === 'modi-coats-jackets' || slug === 'modi-coats' || slug === 'coats' || slug === 'jackets') {
-      return p.category === 'modi_coat' || p.tags.includes('Modi Coats & Jackets') || p.tags.includes('Coats');
+    if (slug === 'modi-coats-jackets' || slug === 'indo-western' || slug === 'indo-westerns' || slug === 'modi-coats' || slug === 'coats' || slug === 'jackets' || slug === 'coats-jackets') {
+      return p.category === 'modi_coat' || p.tags.includes('Modi Coats & Jackets') || p.tags.includes('Coats') || p.tags.includes('Indo-Western');
     }
     if (slug === 'waistcoats' || slug === 'tailored-waistcoats') {
       return p.category === 'waistcoat' || p.tags.includes('Waistcoats');
     }
-    if (slug === 'mens-kurta-pyjama' || slug === 'kurta-pyjama') {
-      return p.category === 'kurta_pyjama' || p.tags.includes("Men's Kurta Pyjama");
+    if (slug === 'ethnics' || slug === 'mens-kurta-pyjama' || slug === 'ethnic-wear' || slug === 'kurta-pyjama' || slug === 'wedding-collections' || slug === 'weddings-collections') {
+      return (
+        p.category === 'kurta_pyjama' ||
+        p.category === 'regal_sherwani' ||
+        p.tags.includes('Ethnics') ||
+        p.tags.includes('Wedding Collections') ||
+        p.tags.includes("Men's Kurta Pyjama") ||
+        p.tags.includes('Sherwanis') ||
+        p.tags.includes('Traditional Occasionwear') ||
+        p.division === 'ceremonial_heritage'
+      );
     }
     if (slug === 'polo-t-shirts' || slug === 'polo-tshirts') {
       return p.category === 'polo_tshirts' || p.tags.includes('Polo T-Shirts');
@@ -91,7 +160,7 @@ export default function CollectionSlugPage({ params }: Props) {
       return p.category === 'sports_wear' || p.tags.includes('Sports Wear');
     }
     if (slug === 'corporate-uniforms' || slug === 'corporate' || slug === 'workplace-uniforms') {
-      return p.division === 'corporate_uniform_studio' || p.tags.includes('Corporate Uniforms');
+      return p.division === 'corporate_uniform_studio' || p.category === 'corporate_uniforms' || p.tags.includes('Corporate Uniforms');
     }
     return p.slug.includes(slug);
   });
@@ -107,19 +176,6 @@ export default function CollectionSlugPage({ params }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 flex flex-col">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <Badge variant="subtle" size="sm">
-                  Selection Textiles
-                </Badge>
-                <span className="text-xs text-muted font-sans">•</span>
-                <span className="text-xs uppercase tracking-widest text-accent font-medium font-sans">
-                  {collection?.group || 'Collection'}
-                </span>
-                <span className="text-xs text-muted font-sans">•</span>
-                <span className="text-xs text-muted font-sans font-medium">
-                  {collection?.season || 'Signature'}
-                </span>
-              </div>
 
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight">
                 {title}.
@@ -197,29 +253,6 @@ export default function CollectionSlugPage({ params }: Props) {
                     Selection Textiles Showcase
                   </div>
                 )}
-
-                {/* Floating Top Badges */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10 pointer-events-none">
-                  <span className="px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/80 text-foreground font-sans text-xs font-medium shadow-sm">
-                    {collection?.season || 'Signature Collection'}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md border border-border/80 text-foreground font-sans text-xs font-medium shadow-sm">
-                    {matchingProducts.length > 0
-                      ? `${matchingProducts.length} Silhouettes`
-                      : `${collection?.itemsCount || 12} Offerings`}
-                  </span>
-                </div>
-
-                {/* Floating Bottom Card */}
-                <div className="absolute bottom-3.5 inset-x-3.5 p-3.5 rounded-xl bg-surface/90 backdrop-blur-md border border-border/80 text-foreground font-sans text-xs shadow-soft flex items-center justify-between z-10">
-                  <div className="flex flex-col">
-                    <span className="font-serif text-sm font-medium text-foreground">{title}</span>
-                    <span className="text-[11px] text-muted">Made-to-Measure • Selection Textiles</span>
-                  </div>
-                  <span className="text-[10px] uppercase tracking-wider text-accent font-medium px-2 py-0.5 rounded bg-accent/10 border border-accent/20">
-                    Est. 1979
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -247,13 +280,10 @@ export default function CollectionSlugPage({ params }: Props) {
 
       {/* Available Silhouettes / Products */}
       <Section variant="default">
-        <div className="flex items-center justify-between mb-8 pb-3 border-b border-border">
-          <span className="text-xs uppercase tracking-wider text-muted font-sans font-medium">
+        <div className="mb-8 pb-3 border-b border-border">
+          <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
             Available Silhouettes & Offerings
-          </span>
-          <Badge variant="accent" size="sm">
-            Made-to-Measure & Custom Orders
-          </Badge>
+          </h2>
         </div>
 
         {matchingProducts.length > 0 ? (

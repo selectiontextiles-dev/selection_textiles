@@ -18,7 +18,9 @@ import {
   Calendar,
   Ruler,
   RotateCcw,
+  MessageCircle,
 } from 'lucide-react';
+import { openWhatsApp, SELECTION_TEXTILES_DISPLAY_PHONE } from '@/lib/whatsapp';
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
@@ -140,8 +142,34 @@ function ContactFormInner() {
     serviceParam,
   ]);
 
+  const composeWhatsAppMessage = () => {
+    const reqLabels: Record<string, string> = {
+      tailoring_menswear: "Made-to-Measure Tailoring (Suits, Blazers, Shirts, Trousers)",
+      sherwanis_occasionwear: "Occasionwear & Wedding Regalia (Sherwanis, Bandhgalas, Kurtas)",
+      fabrics_wholesale_retail: "Fabrics & Cloth (Raymond, Linen Club, Mill Cottons, Italian)",
+      corporate_uniforms: "Corporate & Workplace Uniforms (Bulk Fleet)",
+      showroom_visit: "Showroom Consultation & Cloth Bench Visit",
+    };
+
+    const lines = [
+      `*Selection Textiles — Showroom Enquiry*`,
+      `• *Name:* ${formData.fullName.trim()}`,
+      `• *Phone:* ${formData.phone.trim()}`,
+      formData.email.trim() ? `• *Email:* ${formData.email.trim()}` : null,
+      `• *Requirement:* ${reqLabels[formData.requirementType] || formData.requirementType}`,
+      formData.notes.trim() ? `• *Details / Notes:*\n${formData.notes.trim()}` : null,
+      `\nHello Selection Textiles Team, I am submitting my requirement from the website. Please assist me with fabric availability, custom tailoring consultation, and pricing.`,
+    ].filter(Boolean);
+
+    return lines.join('\n');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.fullName.trim() || !formData.phone.trim()) return;
+
+    const message = composeWhatsAppMessage();
+    openWhatsApp(message);
     setSubmitted(true);
   };
 
@@ -157,14 +185,14 @@ function ContactFormInner() {
     <div className="bg-surface border border-border rounded-2xl p-7 sm:p-9 shadow-soft">
       {submitted ? (
         <div className="py-12 text-center flex flex-col items-center animate-in fade-in duration-300">
-          <div className="w-14 h-14 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent mb-5">
+          <div className="w-14 h-14 rounded-full bg-forest/15 border border-forest/30 flex items-center justify-center text-forest mb-5">
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mb-2">
-            Enquiry Received
+            Enquiry Dispatched to WhatsApp
           </h3>
           <p className="text-xs sm:text-sm text-muted font-sans max-w-md mb-4 leading-relaxed">
-            Thank you, {formData.fullName}. Selection Textiles will respond to your requirement via phone or email promptly.
+            Thank you, {formData.fullName}. Your enquiry details have been routed directly to Selection Textiles on WhatsApp ({SELECTION_TEXTILES_DISPLAY_PHONE}).
           </p>
 
           {hasItemSelection && (
@@ -179,13 +207,25 @@ function ContactFormInner() {
             </div>
           )}
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setSubmitted(false)}
-          >
-            Submit Another Enquiry
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md mt-2">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => openWhatsApp(composeWhatsAppMessage())}
+              className="w-full gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white"
+            >
+              <MessageCircle className="w-4 h-4 fill-white text-transparent" />
+              <span>Open WhatsApp Chat Again</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSubmitted(false)}
+              className="w-full"
+            >
+              Submit Another Enquiry
+            </Button>
+          </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -367,9 +407,10 @@ function ContactFormInner() {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full text-xs uppercase tracking-widest-editorial py-4 mt-2"
+            className="w-full text-xs uppercase tracking-widest-editorial py-4 mt-2 gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white shadow-soft"
           >
-            {hasItemSelection ? 'Submit Bespoke Enquiry' : 'Submit Enquiry'}
+            <MessageCircle className="w-4 h-4 fill-white text-transparent" />
+            <span>{hasItemSelection ? 'Submit Bespoke Enquiry via WhatsApp' : 'Submit Enquiry via WhatsApp'}</span>
           </Button>
         </form>
       )}
@@ -383,7 +424,6 @@ export default function ContactPage() {
       {/* Hero */}
       <Section
         variant="muted"
-        eyebrow="Bengaluru Showroom & Office"
         title="Contact Selection Textiles."
         description="Connect with Selection Textiles for textile retail, wholesale cloth enquiries, made-to-measure tailoring consultations, or corporate uniform requirements. Visit our showroom or get in touch below."
       />
@@ -394,9 +434,6 @@ export default function ContactPage() {
           {/* Left Info Column */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
-              <Badge variant="accent" size="sm" className="mb-3">
-                Established 1979
-              </Badge>
               <h3 className="font-serif text-3xl text-foreground font-normal">
                 Selection Textiles
               </h3>
@@ -523,7 +560,6 @@ export default function ContactPage() {
         variant="surface"
         hasTopDivider
         containerSize="wide"
-        eyebrow="Bengaluru Showroom • Physical Coordinates"
         title="Find Selection Textiles on Google Maps."
         description="Visit our landmark showroom on B.V.K. Iyengar Road in Bengaluru. Experience the suiting, shirting, and bespoke cuts in person."
       >

@@ -76,11 +76,6 @@ export function HomeHeritageMilestones() {
       <Container size="wide" className="relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 dark:bg-sage/15 border border-forest/20 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-3.5">
-            <Sparkles className="w-3.5 h-3.5 text-forest dark:text-sage" />
-            <span>Documented Lineage • Est. 1979</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-foreground font-normal tracking-tight text-balance leading-tight">
             Our Heritage & Milestones
           </h2>

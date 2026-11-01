@@ -84,7 +84,6 @@ export default function TailoringPage() {
       {/* Hero */}
       <Section
         variant="muted"
-        eyebrow="Selection Textiles • Craftsmanship Since 1979"
         title="Made-to-Measure Tailoring."
         description="Made-to-measure tailoring is a collaboration between client, fabric, and cutter. At Selection Textiles in Bengaluru, we guide you through every step of crafting garments tailored to your personal measurements."
       >
@@ -111,7 +110,6 @@ export default function TailoringPage() {
       {/* 6 Documented Tailoring Steps */}
       <Section
         variant="default"
-        eyebrow="The 6-Step Journey"
         title="Our Made-to-Measure Methodology"
         description="From your initial visit to the final garment handover, our disciplined process ensures an immaculate fit."
       >
@@ -161,9 +159,6 @@ export default function TailoringPage() {
         {/* Showroom CTA Banner */}
         <div className="mt-14 p-8 sm:p-12 rounded-3xl border border-border bg-surface-muted shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
-            <Badge variant="accent" size="sm" className="mb-2">
-              Bengaluru Showroom
-            </Badge>
             <h4 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
               Book a Consultation or Visit the Showroom
             </h4>

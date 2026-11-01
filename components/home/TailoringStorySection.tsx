@@ -43,12 +43,6 @@ export function TailoringStorySection() {
           {/* LEFT COLUMN: Eyebrow + Main Heading + Large Vertical Tailoring Image */}
           <div className="col-span-5 xl:col-span-5 flex flex-col gap-6">
             <div>
-              {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest-editorial font-sans font-medium text-forest dark:text-brass mb-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-forest dark:bg-brass" />
-                <span>THE ART OF TAILORING</span>
-              </div>
-
               {/* Display Headline with responsive clamp */}
               <h2 className="font-serif font-light text-forest-dark dark:text-ivory leading-[1.08] text-[clamp(2.5rem,3.8vw,3.75rem)] text-balance">
                 Where Fabric <br />
@@ -65,17 +59,6 @@ export function TailoringStorySection() {
                 sizes="(max-width: 1280px) 42vw, 520px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/30 via-transparent to-transparent pointer-events-none opacity-60 group-hover:opacity-40 transition-opacity" />
-              
-              {/* Refined atelier badge overlay */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-ivory/90 dark:bg-[#071714]/85 backdrop-blur-md border border-sand/50 dark:border-forest-muted text-foreground">
-                <span className="text-[10px] uppercase tracking-widest font-sans font-semibold text-forest dark:text-brass block">
-                  Bengaluru Atelier
-                </span>
-                <p className="font-serif text-sm text-foreground font-normal mt-0.5 leading-snug">
-                  Artisan cutting counter & basted fitting discipline since 1979.
-                </p>
-              </div>
             </div>
           </div>
 
@@ -90,11 +73,6 @@ export function TailoringStorySection() {
                 sizes="(max-width: 1280px) 58vw, 700px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/25 via-transparent to-transparent pointer-events-none opacity-50" />
-              
-              <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-ivory/90 dark:bg-[#071714]/85 backdrop-blur-md border border-sand/50 dark:border-forest-muted text-[11px] font-sans font-medium text-forest dark:text-ivory">
-                Craftsmanship & Detail
-              </div>
             </div>
 
             {/* Supporting Copy */}
@@ -154,13 +132,7 @@ export function TailoringStorySection() {
         {/* 5. Secondary image -> 6. Feature list -> 7. CTA buttons                   */}
         {/* ========================================================================= */}
         <div className="flex flex-col lg:hidden gap-6 sm:gap-8">
-          {/* 1. Eyebrow */}
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest-editorial font-sans font-medium text-forest dark:text-brass">
-            <span className="w-1.5 h-1.5 rounded-full bg-forest dark:bg-brass" />
-            <span>THE ART OF TAILORING</span>
-          </div>
-
-          {/* 2. Main Heading */}
+          {/* Main Heading */}
           <h2 className="font-serif font-light text-forest-dark dark:text-ivory leading-[1.1] text-[clamp(2.1rem,6vw,3.25rem)] text-balance -mt-2">
             Where Fabric <br />
             <span className="italic font-normal text-brass">Becomes Form</span>
@@ -180,16 +152,6 @@ export function TailoringStorySection() {
               sizes="(max-width: 1024px) 100vw, 500px"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/30 via-transparent to-transparent pointer-events-none opacity-60" />
-            
-            <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-ivory/90 dark:bg-[#071714]/85 backdrop-blur-md border border-sand/50 dark:border-forest-muted text-foreground">
-              <span className="text-[10px] uppercase tracking-widest font-sans font-semibold text-forest dark:text-brass block">
-                Bengaluru Atelier
-              </span>
-              <p className="font-serif text-xs text-foreground font-normal mt-0.5">
-                Artisan cutting counter & basted fitting discipline since 1979.
-              </p>
-            </div>
           </div>
 
           {/* 5. Secondary Craftsmanship Image */}
@@ -201,9 +163,6 @@ export function TailoringStorySection() {
               sizes="(max-width: 1024px) 100vw, 500px"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-ivory/90 dark:bg-[#071714]/85 backdrop-blur-md border border-sand/50 dark:border-forest-muted text-[10px] font-sans font-medium text-forest dark:text-ivory">
-              Craftsmanship & Detail
-            </div>
           </div>
 
           {/* 6. Feature List */}

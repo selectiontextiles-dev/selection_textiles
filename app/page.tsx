@@ -7,11 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { HeroCollectionSlideshow } from '@/components/home/HeroCollectionSlideshow';
 import { HeritageFoundersSection } from '@/components/home/HeritageFoundersSection';
-import { TwoDivisionsSection } from '@/components/home/TwoDivisionsSection';
-import { CraftsmanshipSection } from '@/components/home/CraftsmanshipSection';
-import { HomeCollectionsSection } from '@/components/home/HomeCollectionsSection';
-import { CorporateExpertiseSection } from '@/components/home/CorporateExpertiseSection';
 import { FabricBrandsSection } from '@/components/home/FabricBrandsSection';
+import { HomeCoreOfferings } from '@/components/home/HomeCoreOfferings';
+import { TailoringStorySection } from '@/components/home/TailoringStorySection';
+import { AppleStudioShowcase } from '@/components/home/AppleStudioShowcase';
+import { HomePatronReviews } from '@/components/home/HomePatronReviews';
 import {
   ArrowUpRight,
   MapPin,
@@ -31,8 +31,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col text-foreground">
       {/* ========================================================================= */}
-      {/* 1. HERO COLLECTION SLIDESHOW                                              */}
-      {/* 7 collections, face-safe per-slide focal points, touch swipe, 5s pace      */}
+      {/* 1. HERO COLLECTION SLIDESHOW WITH HERITAGE DATA METRICS STRIP             */}
       {/* ========================================================================= */}
       <HeroCollectionSlideshow />
 
@@ -43,58 +42,50 @@ export default function HomePage() {
       <HeritageFoundersSection />
 
       {/* ========================================================================= */}
-      {/* 3. TWO SIDES OF SELECTION TEXTILES                                        */}
-      {/* Distinct compositions: Men's Wear & Bespoke Tailoring vs Corporate Fleets*/}
-      {/* ========================================================================= */}
-      <TwoDivisionsSection />
-
-      {/* ========================================================================= */}
-      {/* 4. CRAFTSMANSHIP, FABRICS, AND SERVICE                                    */}
-      {/* Verified practical strengths: Sourcing, drafting, durability, branding    */}
-      {/* ========================================================================= */}
-      <CraftsmanshipSection />
-
-      {/* ========================================================================= */}
-      {/* 5. FEATURED COLLECTIONS                                                   */}
-      {/* Curated menswear lookbook: Suits, Sherwanis, Kurtas, Shirts & Trousers    */}
-      {/* ========================================================================= */}
-      <HomeCollectionsSection />
-
-      {/* ========================================================================= */}
-      {/* 6. CORPORATE UNIFORM EXPERTISE                                            */}
-      {/* 11 Outfitted Industry Sectors & Institutional Procurement Benefits       */}
-      {/* ========================================================================= */}
-      <CorporateExpertiseSection />
-
-      {/* ========================================================================= */}
-      {/* 7. DOCUMENTED FABRIC BRANDS                                               */}
-      {/* Raymond, Siyarams, Linen Club, Mafatlal, Ramraj, Uthayam                   */}
+      {/* 3. DOCUMENTED FABRIC MILL BRAND ASSOCIATIONS (FABRICS)                    */}
+      {/* Raymond, Siyaram's, Linen Club, Mafatlal, Ramraj, Uthayam, Italian Mills  */}
       {/* ========================================================================= */}
       <FabricBrandsSection />
 
       {/* ========================================================================= */}
-      {/* 8. SHOWROOM & CLOSING CONTACT SECTION                                     */}
+      {/* 4. WIDEST RANGE OF MENSWEAR FOR EVERY OCCASION (CORE 4-PILLAR OFFERINGS)  */}
+      {/* Positioned right after fabrics for natural sartorial narrative flow       */}
+      {/* ========================================================================= */}
+      <HomeCoreOfferings />
+
+      {/* ========================================================================= */}
+      {/* 5. BESPOKE TAILORING ATELIER & CRAFTSMANSHIP DISCIPLINE                   */}
+      {/* ========================================================================= */}
+      <TailoringStorySection />
+
+      {/* ========================================================================= */}
+      {/* 6. APPLE MACBOOK BESPOKE ATELIER SIMULATOR & MASTER CUTS                   */}
+      {/* ========================================================================= */}
+      <AppleStudioShowcase />
+
+      {/* ========================================================================= */}
+      {/* 7. WHAT OUR PATRONS HAVE TO SAY (TESTIMONIALS & REVIEWS)                 */}
+      {/* ========================================================================= */}
+      <HomePatronReviews />
+
+      {/* ========================================================================= */}
+      {/* 8. SHOWROOM & CLOSING CONTACT DESTINATION                                 */}
       {/* B.V.K. Iyengar Road destination, verified contacts & consultation booking */}
       {/* ========================================================================= */}
       <Section
         variant="default"
-        eyebrow="Bengaluru Destination"
         title="Visit Our B.V.K. Iyengar Road Showroom"
         description="Experience running cloth bolts with your own hands, discuss custom made-to-measure tailoring with master cutters, or schedule a corporate uniform consultation."
       >
-        <div className="p-8 sm:p-12 lg:p-16 rounded-[2.5rem] border border-border bg-surface dark:bg-[#16221D] shadow-soft-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="p-8 sm:p-12 lg:p-16 rounded-[2.5rem] border border-border bg-surface shadow-soft-lg grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5">
-            <Badge variant="accent" size="sm" className="w-fit bg-forest text-ivory">
-              Showroom & Cutting Bench
-            </Badge>
-
             <h3 className="font-serif text-3xl sm:text-4xl text-foreground font-normal leading-tight">
               Selection Textiles Bengaluru
             </h3>
 
             <div className="space-y-3 pt-2 text-sm text-foreground/80 font-sans">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-forest dark:text-sage shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-forest shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   #16-17, &ldquo;D.Rangaiah Complex&rdquo;,<br />
                   B.V.K. Iyengar Road, Bengaluru – 560053,<br />
@@ -104,19 +95,19 @@ export default function HomePage() {
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 pt-1">
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-forest dark:text-sage shrink-0" />
+                  <Phone className="w-4 h-4 text-forest shrink-0" />
                   <a href="tel:+918660451300" className="hover:underline">
                     +91-86604 51300
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-forest dark:text-sage shrink-0" />
+                  <Phone className="w-4 h-4 text-forest shrink-0" />
                   <a href="tel:+9108022258982" className="hover:underline">
                     080-22258982
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-forest dark:text-sage shrink-0" />
+                  <Phone className="w-4 h-4 text-forest shrink-0" />
                   <a href="tel:+9108041264992" className="hover:underline">
                     080-41264992
                   </a>
@@ -124,14 +115,14 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-forest dark:text-sage shrink-0" />
+                <Mail className="w-5 h-5 text-forest shrink-0" />
                 <a href="mailto:selection.textiles@gmail.com" className="hover:underline">
                   selection.textiles@gmail.com
                 </a>
               </div>
 
               <div className="flex items-center gap-3 text-xs text-muted pt-1">
-                <Clock className="w-4 h-4 text-forest dark:text-sage shrink-0" />
+                <Clock className="w-4 h-4 text-forest shrink-0" />
                 <span>Mon – Sat: 10:30 AM – 8:30 PM • Sunday by Appointment</span>
               </div>
             </div>
@@ -141,7 +132,7 @@ export default function HomePage() {
                 <Button
                   variant="primary"
                   size="md"
-                  className="gap-2 bg-forest hover:bg-forest/90 text-ivory dark:bg-sage dark:text-forest-dark dark:hover:bg-sage/90 shadow-soft"
+                  className="gap-2 bg-forest hover:bg-forest/90 text-ivory shadow-soft"
                 >
                   <span>Book Consultation</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -167,16 +158,12 @@ export default function HomePage() {
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[4/3] sm:aspect-[1/1] rounded-3xl overflow-hidden shadow-soft border border-border bg-surface-muted">
               <Image
-                src="/images/collections/fabrics.png"
+                src="/images/hero/Fabrics.png"
                 alt="Selection Textiles Showroom Fabrics and Cutting Counter"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-surface/90 dark:bg-black/80 backdrop-blur-md border border-border text-center text-xs font-sans text-foreground">
-                B.V.K. Iyengar Road • Bengaluru Landmark Since 1979
-              </div>
             </div>
           </div>
         </div>

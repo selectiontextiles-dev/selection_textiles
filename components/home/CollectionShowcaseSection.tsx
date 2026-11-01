@@ -33,15 +33,17 @@ export function CollectionShowcaseSection() {
       if (customEvent.detail?.sectionId) {
         const matching = HERO_COLLECTIONS.find((c) => c.sectionId === customEvent.detail.sectionId);
         if (matching) {
-          // If in filter mode, ensure it's either 'all' or this collection
-          // Flash highlight the targeted section
-          const el = document.getElementById(customEvent.detail.sectionId);
-          if (el) {
-            el.classList.add('ring-2', 'ring-forest', 'dark:ring-sage', 'transition-all');
-            setTimeout(() => {
-              el.classList.remove('ring-2', 'ring-forest', 'dark:ring-sage');
-            }, 2500);
-          }
+          setSelectedCollectionId((prev) => (prev === 'all' || prev === matching.id ? prev : 'all'));
+          setTimeout(() => {
+            const el = document.getElementById(customEvent.detail.sectionId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              el.classList.add('ring-2', 'ring-forest', 'transition-all');
+              setTimeout(() => {
+                el.classList.remove('ring-2', 'ring-forest');
+              }, 2500);
+            }
+          }, 60);
         }
       }
     };
@@ -98,11 +100,6 @@ export function CollectionShowcaseSection() {
         {/* SECTION HEADER                                                            */}
         {/* ========================================================================= */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/5 dark:bg-sage/10 border border-forest/15 dark:border-sage/20 text-forest dark:text-sage font-sans text-xs uppercase tracking-widest font-semibold mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-forest dark:bg-sage" />
-            <span>Curated Visual Archives • All 7 Collections</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-foreground font-normal tracking-tight text-balance leading-tight">
             Explore Collection Details & Garments
           </h2>
@@ -237,32 +234,10 @@ export function CollectionShowcaseSection() {
                         src={item.image}
                         alt={item.title}
                         fill
+                        unoptimized
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                       />
-
-                      {/* Vignette Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15 opacity-80 group-hover:opacity-95 transition-opacity pointer-events-none" />
-
-                      {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-sans font-bold uppercase tracking-wider bg-black/75 text-white backdrop-blur-md border border-white/20">
-                          #{item.imageNumber}
-                        </span>
-                        {item.badge && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-sans font-semibold tracking-wide bg-forest/80 text-white backdrop-blur-md border border-white/20">
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Hover Expand & Inspect Indicator Button */}
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/35 backdrop-blur-[2px]">
-                        <span className="px-4 py-2 rounded-xl bg-white text-forest-dark font-sans text-xs uppercase tracking-wider font-bold shadow-soft flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>View Details</span>
-                        </span>
-                      </div>
                     </div>
 
                     {/* Image Meta Area */}
