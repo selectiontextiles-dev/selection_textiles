@@ -9,10 +9,10 @@ import {
   ConcaveCarouselItem,
 } from '@/components/ui/concave-carousel';
 import {
-  Calendar,
-  ShieldCheck,
-  Scissors,
-  Building2,
+  Landmark,
+  Award,
+  Ruler,
+  Briefcase,
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
@@ -107,29 +107,27 @@ export function HeroCollectionSlideshow() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="flex items-center justify-center gap-4 mt-2 sm:mt-2.5">
+          <div className="flex items-center justify-center gap-3 mt-2 sm:mt-2.5">
             <button
               type="button"
               aria-label="Previous slide"
               onClick={() => carouselRef.current?.previous()}
-              className="w-8 h-8 rounded-full border border-forest/20 hover:border-forest/40 bg-white/80 hover:bg-white text-forest flex items-center justify-center transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
+              className="p-1.5 text-forest/70 hover:text-forest transition-colors cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="font-mono font-medium tracking-wider text-xs px-3 py-1 rounded-full bg-forest/10 border border-forest/20 text-forest select-none shadow-xs">
-              <span className="font-semibold">{String(activeIndex + 1).padStart(2, '0')}</span>
-              <span className="opacity-45"> / </span>
-              <span className="opacity-70">{String(HERO_COLLECTIONS.length).padStart(2, '0')}</span>
+            <span className="font-sans text-sm text-forest/80 select-none">
+              {activeIndex + 1} / {HERO_COLLECTIONS.length}
             </span>
 
             <button
               type="button"
               aria-label="Next slide"
               onClick={() => carouselRef.current?.next()}
-              className="w-8 h-8 rounded-full border border-forest/20 hover:border-forest/40 bg-white/80 hover:bg-white text-forest flex items-center justify-center transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95"
+              className="p-1.5 text-forest/70 hover:text-forest transition-colors cursor-pointer"
             >
-              <ChevronRight className="w-4 h-4 stroke-[2.2]" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -137,10 +135,10 @@ export function HeroCollectionSlideshow() {
 
       {/* 4-Stat Heritage Metric Strip */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 p-6 sm:p-8 rounded-3xl bg-surface border border-border shadow-soft">
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-brass/10 text-forest dark:text-brass flex items-center justify-center shrink-0">
-              <Calendar className="w-5 h-5" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 p-6 sm:p-8 rounded-2xl bg-surface border border-border shadow-soft md:divide-x md:divide-border/60">
+          <div className="flex items-start gap-3.5 md:pr-6">
+            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
+              <Landmark className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
@@ -152,9 +150,9 @@ export function HeroCollectionSlideshow() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-brass/10 text-forest dark:text-brass flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+          <div className="flex items-start gap-3.5 md:px-6">
+            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
+              <Award className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
@@ -166,9 +164,9 @@ export function HeroCollectionSlideshow() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-brass/10 text-forest dark:text-brass flex items-center justify-center shrink-0">
-              <Scissors className="w-5 h-5" />
+          <div className="flex items-start gap-3.5 md:px-6">
+            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
+              <Ruler className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
@@ -180,9 +178,9 @@ export function HeroCollectionSlideshow() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-forest/10 dark:bg-brass/10 text-forest dark:text-brass flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5" />
+          <div className="flex items-start gap-3.5 md:pl-6">
+            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
+              <Briefcase className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">

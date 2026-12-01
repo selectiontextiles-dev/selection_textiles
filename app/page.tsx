@@ -9,7 +9,6 @@ import { HeroCollectionSlideshow } from '@/components/home/HeroCollectionSlidesh
 import { HeritageFoundersSection } from '@/components/home/HeritageFoundersSection';
 import { FabricBrandsSection } from '@/components/home/FabricBrandsSection';
 import { HomeCoreOfferings } from '@/components/home/HomeCoreOfferings';
-import { TailoringStorySection } from '@/components/home/TailoringStorySection';
 import { AppleStudioShowcase } from '@/components/home/AppleStudioShowcase';
 import { HomePatronReviews } from '@/components/home/HomePatronReviews';
 import {
@@ -56,7 +55,6 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* 5. BESPOKE TAILORING ATELIER & CRAFTSMANSHIP DISCIPLINE                   */}
       {/* ========================================================================= */}
-      <TailoringStorySection />
 
       {/* ========================================================================= */}
       {/* 6. APPLE MACBOOK BESPOKE ATELIER SIMULATOR & MASTER CUTS                   */}

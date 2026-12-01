@@ -156,10 +156,10 @@ export function HomeHeritageMilestones() {
             </div>
             <div>
               <h4 className="text-sm font-sans font-bold text-foreground uppercase tracking-wider">
-                Visit the Historic Bengaluru Showroom
+                Visit Our Bengaluru Showroom
               </h4>
               <p className="text-xs text-muted font-sans mt-0.5">
-                #16-17, D.Rangaiah Complex, B.V.K. Iyengar Road, Bengaluru – 560053
+                Serving Bengaluru with authentic cloth & bespoke tailoring since 1979
               </p>
             </div>
           </div>

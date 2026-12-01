@@ -34,7 +34,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     localImagePath: VISUAL_ASSETS['col-suits-blazers'].localPath,
     description:
       'Full-canvas western tailoring, two-piece suits, three-piece sets and double-breasted blazers.',
-    highlights: ['Full Floating Canvas', 'Hand-padded lapel roll', 'Interactive 3D Studio Ready'],
+    highlights: ['Full Floating Canvas', 'Hand-padded lapel roll'],
   },
 
   // 2. Sherwanis

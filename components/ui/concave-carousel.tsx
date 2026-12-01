@@ -460,12 +460,15 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
       let isInitialized = false;
       let scrollPos = initialIndex;
       let targetPos: number | null = initialIndex;
+      let dragTargetPos: number | null = null;
       let velocity = 0;
       let dragHold = false;
       let isDragging = false;
       let dragStartX = 0;
       let dragStartY = 0;
       let dragStartPos = 0;
+      let lastMoveX = 0;
+      let lastMoveTime = 0;
       let lastAnimTime = 0;
       let isVisible = true;
       let animFrameId = 0;
@@ -588,7 +591,19 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
 
         const isSnapping = targetPos !== null && Math.abs(targetPos - scrollPos) > 0.002;
 
-        if (isSnapping && !dragHold) {
+        if (isDragging && dragTargetPos !== null) {
+          // Silky-smooth ball-wheel tracking while holding and moving
+          scrollPos += (dragTargetPos - scrollPos) * Math.min(1, delta * 24);
+        } else if (Math.abs(velocity) > 0.02 && !dragHold) {
+          // Revolver-cylinder momentum / inertia coasting after release
+          scrollPos += velocity * delta;
+          const friction = Math.max(1.5, 5.0 - cfg.inertia * 3.0);
+          velocity *= Math.exp(-friction * delta);
+          if (Math.abs(velocity) <= 0.18 && cfg.snap) {
+            targetPos = Math.round(scrollPos + velocity * 0.15);
+            velocity = 0;
+          }
+        } else if (isSnapping && !dragHold) {
           // Smooth, crisp spring-like ease snap towards targetPos
           const diff = targetPos! - scrollPos;
           scrollPos += diff * Math.min(1, delta * 7.5);
@@ -626,8 +641,8 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
 
           const arcOffset = (itemIdx - scrollPos) * geom.pitch;
           const dist = Math.abs(itemIdx - scrollPos);
-          // Show cards across the arc with 100% full opacity (no fade-in/fade-out on images)
-          const inView = dist <= 3.2;
+          // Render cards well past the viewport edges at full 1.0 opacity so they scroll in/out like a fixed reel with no pop-in or fade effects
+          const inView = dist <= 4.5;
 
           panel.mesh.visible = inView;
           panel.mirror.visible = inView && cfg.reflection > 0;
@@ -721,6 +736,9 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         dragStartPos = scrollPos;
+        dragTargetPos = scrollPos;
+        lastMoveX = e.clientX;
+        lastMoveTime = performance.now();
         targetPos = null;
         velocity = 0;
       };
@@ -767,11 +785,11 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
 
         if (!isDragging) {
           // If vertical gesture, release immediately to let browser scroll the page
-          if (Math.abs(dy) > 7 && Math.abs(dy) >= Math.abs(dx)) {
+          if (Math.abs(dy) > 5 && Math.abs(dy) >= Math.abs(dx)) {
             dragHold = false;
             return;
           }
-          if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > 4 && Math.abs(dx) > Math.abs(dy)) {
             isDragging = true;
             setIsPointerDown(true);
             canvasWrap.style.cursor = 'grabbing';
@@ -782,8 +800,18 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         }
 
         if (isDragging) {
-          const deltaPos = -dx / Math.max(width * 0.75, 360);
-          scrollPos = dragStartPos + deltaPos;
+          const scale = Math.max(width * 0.75, 360);
+          const deltaPos = -dx / scale;
+          dragTargetPos = dragStartPos + deltaPos;
+
+          const now = performance.now();
+          const dt = (now - lastMoveTime) / 1000;
+          if (dt > 0.001) {
+            const instVel = (-(e.clientX - lastMoveX) / scale) / dt;
+            velocity = velocity * 0.45 + instVel * 0.55;
+            lastMoveX = e.clientX;
+            lastMoveTime = now;
+          }
           kick();
         }
       };
@@ -803,8 +831,14 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         } catch {}
 
         if (wasDragging) {
-          if (configRef.current.snap) {
+          dragTargetPos = null;
+          // If pointer was held still before release, clear stale velocity
+          if (performance.now() - lastMoveTime > 90) {
+            velocity = 0;
+          }
+          if (Math.abs(velocity) <= 0.18 && configRef.current.snap) {
             targetPos = Math.round(scrollPos);
+            velocity = 0;
           }
         } else {
           // Card Click Detection: Raycast into 3D scene to detect which collection card was clicked

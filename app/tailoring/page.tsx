@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -82,30 +83,24 @@ export default function TailoringPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <Section
-        variant="muted"
-        title="Made-to-Measure Tailoring."
-        description="Made-to-measure tailoring is a collaboration between client, fabric, and cutter. At Selection Textiles in Bengaluru, we guide you through every step of crafting garments tailored to your personal measurements."
+      <PageHero
+        title="Custom Tailoring"
+        subtitle="Made-to-measure garments tailored to your exact measurements, posture, and style."
+        image="/images/pages/tailoring-hero.webp"
+        imageAlt="Custom Tailoring at Selection Textiles Bengaluru"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact">
-            <Button variant="primary" size="md" className="gap-2 shadow-soft">
-              <span>Book a Consultation</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </Link>
-          <Link href="/contact">
-            <Button variant="outline" size="md">
-              Visit the Showroom
-            </Button>
-          </Link>
-          <Link href="/collections">
-            <Button variant="ghost" size="md">
-              View Silhouettes
-            </Button>
-          </Link>
-        </div>
-      </Section>
+        <Link href="/contact">
+          <Button variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
+            <span>Book a Consultation</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Button>
+        </Link>
+        <Link href="/collections">
+          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            View Silhouettes
+          </Button>
+        </Link>
+      </PageHero>
 
       {/* 6 Documented Tailoring Steps */}
       <Section
@@ -163,7 +158,7 @@ export default function TailoringPage() {
               Book a Consultation or Visit the Showroom
             </h4>
             <p className="text-xs sm:text-sm text-muted font-sans mt-2 max-w-xl leading-relaxed">
-              Visit our showroom at #16-17, &ldquo;D.Rangaiah Complex&rdquo;, B.V.K. Iyengar Road, Bengaluru – 560053. Discover running cloth swatches and discuss made-to-measure tailoring with our team.
+              Visit our Bengaluru showroom to discover running cloth swatches and discuss made-to-measure tailoring with our team.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-4 text-xs font-sans text-muted">
               <span className="flex items-center gap-1.5 text-foreground">

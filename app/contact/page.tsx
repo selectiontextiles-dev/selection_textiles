@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -422,10 +423,11 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <Section
-        variant="muted"
-        title="Contact Selection Textiles."
-        description="Connect with Selection Textiles for textile retail, wholesale cloth enquiries, made-to-measure tailoring consultations, or corporate uniform requirements. Visit our showroom or get in touch below."
+      <PageHero
+        title="Contact & Enquiries"
+        subtitle="Connect with us for textile retail, wholesale cloth, bespoke tailoring, or corporate uniform enquiries."
+        image="/images/pages/contact-hero.webp"
+        imageAlt="Contact Selection Textiles Bengaluru"
       />
 
       {/* Main Grid: Details + Contact Form */}

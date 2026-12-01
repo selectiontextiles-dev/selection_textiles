@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Box, Eye, ArrowUpRight, MapPin, Phone, Layers, Scissors } from 'lucide-react';
@@ -15,29 +16,23 @@ export default function ShowroomPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <Section
-        variant="muted"
-        title="The Bengaluru Showroom & Atelier."
-        description="More than four decades of fabric mastery and made-to-measure tailoring on B.V.K. Iyengar Road. Explore running bolt archives or schedule a private fitting consultation."
+      <PageHero
+        title="Showroom"
+        subtitle="More than four decades of fabric mastery and made-to-measure tailoring on B.V.K. Iyengar Road."
+        image="/images/pages/showroom-hero.webp"
+        imageAlt="Selection Textiles Showroom Bengaluru"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/collections">
-            <Button variant="primary" size="sm">
-              Explore Collections
-            </Button>
-          </Link>
-          <Link href="/fabrics">
-            <Button variant="outline" size="sm">
-              Fabric Archives
-            </Button>
-          </Link>
-          <Link href="/contact">
-            <Button variant="ghost" size="sm">
-              Visit Bengaluru Showroom
-            </Button>
-          </Link>
-        </div>
-      </Section>
+        <Link href="/collections">
+          <Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
+            Explore Collections
+          </Button>
+        </Link>
+        <Link href="/contact">
+          <Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            Visit Showroom
+          </Button>
+        </Link>
+      </PageHero>
 
       {/* Atelier Feature Stage */}
       <Section variant="default">

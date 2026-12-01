@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -144,30 +145,24 @@ export default function CorporatePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <Section
-        variant="muted"
-        title="Corporate Uniform Collection."
-        description="Selection Textiles is an officially established corporate and workplace uniform supplier in Bengaluru. We provide comprehensive uniform programs across 11 documented categories, engineered for corporate identity, durative wash-cycles, and wearer comfort."
+      <PageHero
+        title="Corporate Studio"
+        subtitle="Comprehensive workplace uniform programs across 11 sectors, engineered for durability and comfort."
+        image="/images/pages/corporate-hero.webp"
+        imageAlt="Corporate Uniform Studio at Selection Textiles"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact">
-            <Button variant="primary" size="md" className="gap-2 shadow-soft">
-              <span>Request a Corporate Quote</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </Link>
-          <a href="#uniform-catalog">
-            <Button variant="outline" size="md">
-              View All 11 Categories
-            </Button>
-          </a>
-          <Link href="/contact">
-            <Button variant="ghost" size="md">
-              Discuss Your Uniform Requirement
-            </Button>
-          </Link>
-        </div>
-      </Section>
+        <Link href="/contact">
+          <Button variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
+            <span>Request a Corporate Quote</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Button>
+        </Link>
+        <a href="#uniform-catalog">
+          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            View All 11 Categories
+          </Button>
+        </a>
+      </PageHero>
 
       {/* Trust & Supply Metrics */}
       <div className="border-y border-border bg-surface py-5">

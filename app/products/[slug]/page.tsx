@@ -31,7 +31,7 @@ export default function ProductSlugPage({ params, searchParams }: Props) {
   return (
     <div className="flex flex-col">
       {/* Garment Studio Showcase */}
-      <Section variant="surface" className="pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12">
+      <Section variant="surface" className="pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-12">
         <div className="mb-4 sm:mb-6">
           <BackButton href="/collections" ariaLabel="Back to Collections" />
         </div>

@@ -56,6 +56,7 @@ export function Drawer({
 
       {/* Drawer content */}
       <div
+        data-lenis-prevent
         className={cn(
           'fixed bg-surface p-6 sm:p-8 flex flex-col justify-between shadow-soft-lg z-10 overflow-y-auto',
           sideStyles[side]

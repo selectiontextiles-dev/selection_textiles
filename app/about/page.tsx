@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 
 export const metadata = {
   title: 'About Selection Textiles | Bengaluru Est. 1979',
@@ -36,22 +37,23 @@ function FounderCard({ src, alt, name, role, copy }: { src: string; alt: string;
 export default function AboutPage() {
   return (
     <div className="flex flex-col text-foreground">
-      <section className="border-b border-border bg-surface-muted pt-28 sm:pt-36 pb-16 sm:pb-20">
-        <Container size="wide">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-4xl font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">A heritage of honest cloth and considered tailoring.</h1>
-            </div>
-            <div className="border-l border-border pl-6 lg:col-span-4">
-              <p className="text-sm leading-relaxed text-muted">For more than four decades, Selection Textiles has brought together authentic fabrics, personal guidance, and made-to-measure craftsmanship from its home on B.V.K. Iyengar Road.</p>
-            </div>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/collections"><Button variant="primary" size="md">Explore collections <ArrowUpRight className="ml-2 h-4 w-4" /></Button></Link>
-            <Link href="/contact"><Button variant="outline" size="md">Visit the showroom</Button></Link>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        title="About Us"
+        subtitle="A heritage of honest cloth and considered tailoring on B.V.K. Iyengar Road since 1979."
+        image="/images/pages/about-hero.webp"
+        imageAlt="Selection Textiles Heritage Bengaluru"
+      >
+        <Link href="/collections">
+          <Button variant="primary" size="md" className="bg-white text-forest hover:bg-white/90">
+            Explore collections <ArrowUpRight className="ml-2 h-4 w-4" />
+          </Button>
+        </Link>
+        <Link href="/contact">
+          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            Visit the showroom
+          </Button>
+        </Link>
+      </PageHero>
 
       <Section variant="default" className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl text-center">

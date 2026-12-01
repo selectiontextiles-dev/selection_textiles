@@ -282,7 +282,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
       handworkHours: 18,
       leadTimeWeeks: 2,
       availableFabricsCount: 15,
-      heroImage: { id: 'img-ramraj-dhoti', url: '/collections-images/39.png', alt: 'Ramraj Pure Silk Dhoti & Angavastram', isPrimary: true, aspectRatio: 'portrait' },
+      heroImage: { id: 'img-ramraj-dhoti', url: '/images/pages/ethnics-hero.webp', alt: 'South Indian Silk Dhoti & Shirt Set', isPrimary: true, aspectRatio: 'portrait' },
       galleryImages: [],
       tags: ['Ethnics', "Men's Kurta Pyjama", 'Wedding Collections', 'Traditional Occasionwear', 'Dhotis'],
       isFeatured: true,

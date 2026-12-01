@@ -184,19 +184,6 @@ export function CollectionShowcaseSection() {
                   <p className="mt-2 text-xs sm:text-sm text-muted font-sans leading-relaxed">
                     {collection.description}
                   </p>
-
-                  {/* Highlights Bar */}
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {collection.highlights.map((h, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-muted/80 text-[11px] font-sans text-foreground border border-border/60"
-                      >
-                        <CheckCircle2 className="w-3 h-3 text-forest dark:text-sage shrink-0" />
-                        <span>{h}</span>
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Direct Action Link */}

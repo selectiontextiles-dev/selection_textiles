@@ -170,12 +170,6 @@ export function Footer() {
                   Digital Showroom
                 </Link>
               </li>
-              <li>
-                <Link href="/products/bespoke-suits-model-one" className="hover:text-forest transition-colors flex items-center gap-1.5 text-forest font-medium">
-                  <span>Interactive 3D Studio</span>
-                  <ArrowUpRight className="w-3 h-3" />
-                </Link>
-              </li>
             </ul>
           </div>
 

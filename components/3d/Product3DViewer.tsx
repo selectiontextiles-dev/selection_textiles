@@ -290,6 +290,7 @@ export function Product3DViewer({
       {/* 5. 3D Viewer Canvas (Lazy mounted only when 3D is activated) */}
       {is3DActive && modelUrl && !hasError && (
         <div
+          data-lenis-prevent
           className={`absolute inset-0 z-10 transition-opacity duration-700 ease-in-out ${
             isLoaded3D ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}

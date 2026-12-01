@@ -221,11 +221,8 @@ export function AppleStudioShowcase() {
                   <span className="font-semibold tracking-tight text-[11px] sm:text-xs">selectiontextiles.com</span>
                 </div>
 
-                {/* Right Status Indicator */}
-                <div className="w-14 sm:w-16 shrink-0 flex justify-end items-center gap-1.5 text-[10px] font-mono text-neutral-600 dark:text-neutral-400">
-                  <span className="w-2 h-2 rounded-full bg-[#0E382B] dark:bg-[#52B788] animate-pulse" />
-                  <span className="hidden sm:inline font-semibold">LIVE</span>
-                </div>
+                {/* Right Spacer (balances traffic lights for centered URL bar) */}
+                <div className="w-14 sm:w-16 shrink-0" />
               </div>
 
               {/* Loop Progress Bar */}
@@ -244,10 +241,6 @@ export function AppleStudioShowcase() {
                     <span className="text-[#0E382B] dark:text-[#52B788] font-serif font-semibold text-xs sm:text-sm tracking-wide">
                       {currentGarment.category}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
-                    <Clock className="w-3 h-3 text-[#0E382B] dark:text-[#52B788]" />
-                    <span className="font-medium">Est. 1979 • Bengaluru</span>
                   </div>
                 </div>
 

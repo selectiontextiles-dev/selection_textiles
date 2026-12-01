@@ -117,7 +117,10 @@ export function ImageDetailModal({
         </div>
 
         {/* Right Side: Rich Specifications, Craftsmanship & Actions */}
-        <div className="w-full lg:w-[48%] flex flex-col justify-between p-6 sm:p-8 overflow-y-auto max-h-[50vh] lg:max-h-[92vh] bg-surface dark:bg-[#131b18]">
+        <div
+          data-lenis-prevent
+          className="w-full lg:w-[48%] flex flex-col justify-between p-6 sm:p-8 overflow-y-auto max-h-[50vh] lg:max-h-[92vh] bg-surface dark:bg-[#131b18]"
+        >
           <div>
             {/* Top Breadcrumb & Counter */}
             <div className="flex items-center justify-between gap-2 mb-3 text-xs font-sans text-muted">

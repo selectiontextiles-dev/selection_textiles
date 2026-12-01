@@ -231,6 +231,7 @@ export function EditorialCollectionCarousel() {
         {/* ========================================================================= */}
         <div
           ref={scrollRef}
+          data-lenis-prevent
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUpOrLeave}

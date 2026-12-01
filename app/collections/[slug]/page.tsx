@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { Container } from '@/components/layout/container';
+import { PageHero } from '@/components/layout/page-hero';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ProductCard } from '@/components/ui/product-card';
@@ -165,118 +166,43 @@ export default function CollectionSlugPage({ params }: Props) {
     return p.slug.includes(slug);
   });
 
+  if (slug === 'ethnics') {
+    const isSouthIndian = (p: (typeof allProducts)[number]) =>
+      `${p.name} ${p.subtitle} ${p.shortDescription} ${p.tags.join(' ')}`
+        .toLowerCase()
+        .match(/dhoti|veshti|ramraj|uthayam|south indian|panche|mundu/) !== null;
+
+    matchingProducts.sort((a, b) => Number(isSouthIndian(b)) - Number(isSouthIndian(a)));
+  }
+
+  const heroImage =
+    slug === 'suits-blazers' || slug === 'fine-suits' || slug === 'suits'
+      ? '/images/pages/suits-hero.webp'
+      : slug === 'ethnics' || slug === 'mens-kurta-pyjama' || slug === 'ethnic-wear' || slug === 'kurta-pyjama'
+        ? '/images/pages/ethnics-hero.webp'
+        : slug === 'modi-coats-jackets' || slug === 'indo-western' || slug === 'indo-westerns' || slug === 'modi-coats'
+          ? '/images/pages/indo-western-hero.webp'
+          : collection?.imageUrl || '/images/pages/collections-hero.webp';
+
   return (
     <div className="flex flex-col">
-      {/* Collection Hero with Portrait Showcase Frame (Full Opacity, 4:5 Portrait Ratio) */}
-      <section className="bg-surface-muted/60 border-b border-border pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-14 lg:pb-16">
-        <Container size="wide">
-          <div className="mb-6 sm:mb-8">
-            <BackButton href="/collections" ariaLabel="Return to Collections" />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Content (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col">
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight">
-                {title}.
-              </h1>
-
-              <p className="mt-4 text-sm sm:text-base text-muted font-sans leading-relaxed max-w-2xl">
-                {description}
-              </p>
-
-              {/* Highlights pills */}
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                {highlights.map((h, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-border text-xs font-sans text-foreground"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
-                    <span>{h}</span>
-                  </span>
-                ))}
-              </div>
-
-              {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href={`/contact?collection=${encodeURIComponent(title)}&item=${encodeURIComponent(title)}`}>
-                  <Button variant="primary" size="md">
-                    Enquire About {title}
-                  </Button>
-                </Link>
-                <Link href="/tailoring">
-                  <Button variant="ghost" size="md">
-                    Tailoring Consultation
-                  </Button>
-                </Link>
-                {slug === 'corporate-uniforms' && (
-                  <Link href="/corporate">
-                    <Button variant="ghost" size="md">
-                      Corporate Uniform Studio
-                    </Button>
-                  </Link>
-                )}
-                {slug === 'fabrics' && (
-                  <Link href="/fabrics">
-                    <Button variant="ghost" size="md">
-                      Explore Fabrics
-                    </Button>
-                  </Link>
-                )}
-              </div>
-
-              {/* Showroom trust note */}
-              <div className="mt-8 pt-4 border-t border-border/60 text-xs font-sans text-muted flex flex-wrap items-center gap-3">
-                <span>Bengaluru Showroom: #16-17, D.Rangaiah Complex, B.V.K. Iyengar Road</span>
-                <span>•</span>
-                <span>Bengaluru – 560053</span>
-                <span>•</span>
-                <span>Est. 1979</span>
-              </div>
-            </div>
-
-            {/* Right: Portrait Image Showcase (5 cols, 4:5 / 5:3 portrait proportions, 100% full opacity) */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-2xl overflow-hidden border border-border bg-surface shadow-soft-xl group">
-                {collection?.imageUrl ? (
-                  <Image
-                    src={collection.imageUrl}
-                    alt={title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top opacity-100 transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-surface-muted text-muted text-xs">
-                    Selection Textiles Showcase
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Highlights Bar */}
-      <div className="border-y border-border bg-surface py-4">
-        <Container size="wide">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-sans">
-            <div className="flex flex-wrap items-center gap-6">
-              {highlights.map((h, i) => (
-                <div key={i} className="flex items-center gap-2 text-foreground">
-                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                  <span>{h}</span>
-                </div>
-              ))}
-            </div>
-            <span className="text-muted">
-              Bengaluru Showroom • Est. 1979
-            </span>
-          </div>
-        </Container>
-      </div>
+      <PageHero
+        title={title}
+        subtitle={description}
+        image={heroImage}
+        imageAlt={title}
+      >
+        <Link href={`/contact?collection=${encodeURIComponent(title)}&item=${encodeURIComponent(title)}`}>
+          <Button variant="primary" size="md" className="bg-white text-forest hover:bg-white/90">
+            Enquire About {title}
+          </Button>
+        </Link>
+        <Link href="/tailoring">
+          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            Tailoring Consultation
+          </Button>
+        </Link>
+      </PageHero>
 
       {/* Available Silhouettes / Products */}
       <Section variant="default">

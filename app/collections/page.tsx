@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Building2, Gem, Shirt, Scissors, SwatchBook } from 'lucide-react';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { CollectionCard } from '@/components/ui/collection-card';
 import { Button } from '@/components/ui/button';
 import { COLLECTIONS_DATA, CollectionCategory } from '@/lib/data/collections';
@@ -25,17 +26,15 @@ export default function CollectionsPage() {
 
   return (
     <div className="flex flex-col">
-      <Section
-        variant="muted"
-        title="Find the collection for your occasion."
-        description="Our collections are organised by how you dress: bespoke formalwear, wedding ensembles, Indo-Western layers, fabrics and casualwear, and corporate uniforms."
+      <PageHero
+        title="Collections"
+        subtitle="Bespoke formalwear, wedding ensembles, Indo-Western layers, fabrics, and corporate uniforms."
+        image="/images/pages/collections-hero.webp"
+        imageAlt="Selection Textiles Collections"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact"><Button variant="primary" size="sm">Book a Consultation <ArrowUpRight className="ml-1.5 h-4 w-4" /></Button></Link>
-          <Link href="/fabrics"><Button variant="outline" size="sm">Explore Fabrics</Button></Link>
-          <Link href="/corporate"><Button variant="ghost" size="sm">Corporate Uniforms</Button></Link>
-        </div>
-      </Section>
+        <Link href="/contact"><Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">Book a Consultation <ArrowUpRight className="ml-1.5 h-4 w-4" /></Button></Link>
+        <Link href="/fabrics"><Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">Explore Fabrics</Button></Link>
+      </PageHero>
 
       <Section variant="default" className="py-12 sm:py-16">
         <div className="flex flex-wrap gap-2 border-b border-border pb-6">

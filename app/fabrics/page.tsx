@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
+import { PageHero } from '@/components/layout/page-hero';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
@@ -95,29 +96,23 @@ export default function FabricsPage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <Section
-        variant="muted"
-        title="Fabric Curation & Mill Collections."
-        description="Selection Textiles operates in textile retail and wholesale, providing fine suiting and shirting fabrics from India’s foremost mills alongside exclusive contemporary Italian collections."
+      <PageHero
+        title="Fabrics"
+        subtitle="Fine suiting and shirting fabrics from India's foremost mills alongside contemporary Italian collections."
+        image="/images/pages/fabrics-hero.webp"
+        imageAlt="Fine Fabrics at Selection Textiles"
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact">
-            <Button variant="primary" size="sm">
-              Explore Fabrics
-            </Button>
-          </Link>
-          <Link href="/tailoring">
-            <Button variant="outline" size="sm">
-              Tailoring Consultation
-            </Button>
-          </Link>
-          <Link href="/collections">
-            <Button variant="ghost" size="sm">
-              View Collections
-            </Button>
-          </Link>
-        </div>
-      </Section>
+        <Link href="/contact">
+          <Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
+            Explore Fabrics
+          </Button>
+        </Link>
+        <Link href="/tailoring">
+          <Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
+            Tailoring Consultation
+          </Button>
+        </Link>
+      </PageHero>
 
       {/* Trust Bar */}
       <div className="border-y border-border bg-surface py-4">
