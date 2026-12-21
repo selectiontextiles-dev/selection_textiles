@@ -47,7 +47,7 @@ export function Section({
 
   return (
     <section
-      className={cn('relative py-16 sm:py-24 md:py-28 first-of-type:pt-32 sm:first-of-type:pt-36 lg:first-of-type:pt-40 transition-colors', bgStyles[variant], className)}
+      className={cn('relative py-14 sm:py-20 lg:py-24 first-of-type:pt-28 sm:first-of-type:pt-32 transition-colors', bgStyles[variant], className)}
       {...props}
     >
       {hasTopDivider && (

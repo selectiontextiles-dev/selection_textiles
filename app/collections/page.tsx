@@ -6,7 +6,7 @@ import { ArrowUpRight, Building2, Gem, Shirt, Scissors, SwatchBook } from 'lucid
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
 import { CollectionCard } from '@/components/ui/collection-card';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { COLLECTIONS_DATA, CollectionCategory } from '@/lib/data/collections';
 
 type CollectionGroup = CollectionCategory['group'];
@@ -15,7 +15,6 @@ type Filter = 'all' | CollectionGroup;
 const GROUPS: Array<{ id: CollectionGroup; title: string; description: string; icon: React.ElementType }> = [
   { id: 'Bespoke Tailoring', title: 'Bespoke Tailoring', description: 'The modern wardrobe, made around your fit—from suits and blazers to formal shirts and trousers.', icon: Shirt },
   { id: 'Wedding Collections', title: 'Wedding Collections', description: 'Ceremonial ensembles for weddings, receptions, and festive celebrations.', icon: Gem },
-  { id: 'Indo-Western', title: 'Indo-Western', description: 'Contemporary heritage layers, including Modi coats and Bandhgala jackets.', icon: Scissors },
   { id: 'Fabrics & Casualwear', title: 'Fabrics & Casualwear', description: 'Mill fabrics, relaxed piqué polos, and performance apparel for everyday wear.', icon: SwatchBook },
   { id: 'Corporate', title: 'Corporate Uniforms', description: 'Professional workplace apparel, branded uniform programs, and bulk supply.', icon: Building2 },
 ];
@@ -28,12 +27,14 @@ export default function CollectionsPage() {
     <div className="flex flex-col">
       <PageHero
         title="Collections"
-        subtitle="Bespoke formalwear, wedding ensembles, Indo-Western layers, fabrics, and corporate uniforms."
+        subtitle="Bespoke formalwear, wedding & ethnic ensembles, fabrics, and corporate uniforms."
         image="/images/pages/collections-hero.webp"
         imageAlt="Selection Textiles Collections"
       >
         <Link href="/contact"><Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">Book a Consultation <ArrowUpRight className="ml-1.5 h-4 w-4" /></Button></Link>
-        <Link href="/fabrics"><Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">Explore Fabrics</Button></Link>
+        <Link href="/fabrics" className={buttonVariants({ variant: 'heroOutline', size: 'sm' })}>
+          Explore Fabrics
+        </Link>
       </PageHero>
 
       <Section variant="default" className="py-12 sm:py-16">

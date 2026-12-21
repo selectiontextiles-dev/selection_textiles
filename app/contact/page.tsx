@@ -473,20 +473,13 @@ export default function ContactPage() {
                 <div>
                   <p className="font-medium text-foreground">Telephone Contact</p>
                   <p className="text-muted mt-0.5">Mobile: +91-86604 51300</p>
-                  <p className="text-muted">Landline: 080-22258982 / 080-41264992</p>
+                  <p className="text-muted">Landline: 080-41264992</p>
                   <div className="flex flex-wrap items-center gap-3 mt-2">
                     <a
                       href="tel:+918660451300"
                       className="inline-flex items-center gap-1 text-accent text-[11px] font-medium hover:underline"
                     >
                       <span>Call +91-86604 51300</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                    <a
-                      href="tel:+9108022258982"
-                      className="inline-flex items-center gap-1 text-accent text-[11px] font-medium hover:underline"
-                    >
-                      <span>Call 080-22258982</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                     <a

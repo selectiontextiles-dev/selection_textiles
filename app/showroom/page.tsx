@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Box, Eye, ArrowUpRight, MapPin, Phone, Layers, Scissors } from 'lucide-react';
 
@@ -27,16 +27,14 @@ export default function ShowroomPage() {
             Explore Collections
           </Button>
         </Link>
-        <Link href="/contact">
-          <Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            Visit Showroom
-          </Button>
+        <Link href="/contact" className={buttonVariants({ variant: 'heroOutline', size: 'sm' })}>
+          Visit Showroom
         </Link>
       </PageHero>
 
       {/* Atelier Feature Stage */}
       <Section variant="default">
-        <div className="relative aspect-[16/9] min-h-[440px] rounded-3xl border border-accent/40 bg-surface-muted flex flex-col items-center justify-center text-center p-8 overflow-hidden shadow-soft">
+        <div className="relative w-full lg:aspect-[16/9] min-h-[440px] rounded-3xl border border-accent/40 bg-surface-muted flex flex-col items-center justify-center text-center p-4 sm:p-8 overflow-hidden shadow-soft">
           <div className="relative z-10 max-w-xl flex flex-col items-center">
             <div className="w-16 h-16 rounded-2xl border border-accent/40 bg-surface flex items-center justify-center text-accent mb-5 shadow-soft">
               <Box className="w-8 h-8" />
@@ -75,7 +73,7 @@ export default function ShowroomPage() {
         </div>
 
         {/* Physical Showroom Coordinates */}
-        <div className="mt-14 p-8 sm:p-12 rounded-3xl border border-border bg-surface shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="mt-14 p-5 sm:p-12 rounded-3xl border border-border bg-surface shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
             <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
               Visit Us in Bengaluru
@@ -89,7 +87,7 @@ export default function ShowroomPage() {
             </div>
             <div className="flex items-center gap-2 mt-2 text-xs font-sans text-muted">
               <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-              <span>+91-86604 51300 / 080-22258982 / 080-41264992</span>
+              <span>+91-86604 51300 / 080-41264992</span>
             </div>
           </div>
 

@@ -202,7 +202,7 @@ export function TailoringStorySection() {
 
               <h2 className="font-serif font-light text-forest-dark dark:text-ivory leading-[1.06] text-[clamp(2.25rem,3.8vw,3.6rem)] text-balance">
                 Where Fabric <br />
-                <span className="italic font-normal text-brass">Becomes Form</span>
+                <span className="font-normal text-brass">Becomes Form</span>
               </h2>
 
               <p className="font-sans text-sm sm:text-base text-charcoal/80 dark:text-ivory/80 leading-relaxed font-light mt-4">
@@ -217,7 +217,7 @@ export function TailoringStorySection() {
                 <span className="text-[11px] uppercase tracking-[0.18em] font-sans text-charcoal/65 dark:text-ivory/65">
                   Select a Mill Swatch
                 </span>
-                <span className="text-xs font-serif italic text-brass">
+                <span className="text-xs font-serif text-brass">
                   {selectedSwatch.origin}
                 </span>
               </div>

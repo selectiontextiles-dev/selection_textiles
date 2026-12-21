@@ -14,103 +14,89 @@ export function HeritageFoundersSection() {
       className="relative py-16 sm:py-24 lg:py-28 bg-[#FAF7F2] border-t border-b border-[#E8E1D5] text-foreground overflow-hidden"
     >
       <Container size="wide">
-        <div className="max-w-6xl mx-auto flex flex-col gap-10 lg:gap-14">
+        <div className="max-w-6xl mx-auto flex flex-col gap-10 lg:gap-12">
           {/* ======================================================================= */}
-          {/* TOP: EDITORIAL HEADER & BRAND STORY                                   */}
-          <div className="flex flex-col gap-5 max-w-3xl">
-            {/* Strong Editorial Heading */}
+          {/* TOP: EDITORIAL HEADING                                                  */}
+          {/* ======================================================================= */}
+          <div className="flex flex-col gap-3 max-w-3xl">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
-              Four Decades of Fabric Authenticity, Tailoring & Trust
+              Four Decades of Fabric Authenticity, Tailoring &amp; Trust
             </h2>
-
-            {/* Narrative Paragraphs */}
-            <p className="text-sm sm:text-base text-foreground/85 font-sans leading-relaxed">
-              In 1979, <strong className="text-foreground font-semibold">Sri Nakode S. Krishnan</strong> founded Selection Textiles in <strong className="text-foreground font-semibold">Bengaluru</strong>. Drawing upon deep, hands-on experience in textile suiting and shirting, he established the business on foundational principles: direct sourcing from India&apos;s finest mills, uncompromising cloth authenticity, and trusted, personal service for every patron.
-            </p>
-
-            <p className="text-sm sm:text-base text-foreground/85 font-sans leading-relaxed">
-              In 2002, after completing his B.Com, <strong className="text-foreground font-semibold">Nakode K. Subramani</strong> joined the family enterprise. Under his stewardship, Selection Textiles broadened its traditional fabric trade into full-scale <strong className="text-foreground font-semibold">bespoke menswear tailoring</strong>, ceremonial occasionwear, and institutional <strong className="text-foreground font-semibold">corporate uniform supply</strong>—now outfitting executive teams, hospitality venues, healthcare establishments, and industrial workforces across Karnataka.
-            </p>
           </div>
 
           {/* ======================================================================= */}
-          {/* CENTER: DUAL LEADERSHIP PORTRAIT CARDS                                 */}
-          {/* Mr. Nakode S. Krishnan (Founder) & Mr. Nakode K. Subramani (Successor)  */}
+          {/* UNIFIED LEADERSHIP CARD                                                 */}
+          {/* Row 1: Krishnan (Image Left, Text Right)                                */}
+          {/* Row 2: Subramani (Text Left, Image Right)                               */}
           {/* ======================================================================= */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-            {/* ------------------------------------------------------------------- */}
-            {/* CARD 1: MR. NAKODE S. KRISHNAN (FOUNDER 1979)                        */}
-            {/* ------------------------------------------------------------------- */}
-            <div className="relative rounded-3xl p-5 sm:p-6 bg-surface border border-border/80 shadow-soft-lg flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start group transition-all duration-300 hover:shadow-soft-xl hover:border-forest/30">
-              {/* Archival Portrait Frame */}
-              <div className="relative w-36 h-44 sm:w-40 sm:h-52 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b from-[#F2ECE1] via-[#E8E0D1] to-[#DDD4C2] border-2 border-[#D5C9B5] shadow-soft">
+          <div className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-surface border border-border/80 shadow-soft-lg flex flex-col gap-8 sm:gap-10">
+            {/* ROW 1: MR. NAKODE S. KRISHNAN (IMAGE LEFT, TEXT RIGHT) */}
+            <div className="flex flex-col md:flex-row gap-6 lg:gap-10 items-center md:items-start group">
+              {/* Archival Portrait Frame (Left) */}
+              <div className="relative w-40 h-52 sm:w-48 sm:h-60 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b from-[#F2ECE1] via-[#E8E0D1] to-[#DDD4C2] border-2 border-[#D5C9B5] shadow-soft">
                 <Image
-                  src="/images/founders/founder_krishnan.jpg"
+                  src="/images/founders/founder_krishnan_hq.jpg"
                   alt="Mr. Nakode S. Krishnan - Founder of Selection Textiles"
                   fill
-                  sizes="(max-width: 640px) 144px, 160px"
+                  quality={94}
+                  sizes="(max-width: 639px) 175px, 210px"
                   loading="eager"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
-              {/* Card Content */}
-              <div className="flex flex-col flex-1 text-center sm:text-left justify-between h-full min-h-[190px]">
+              {/* Bio Content (Right) */}
+              <div className="flex flex-col flex-1 text-center md:text-left justify-between">
                 <div>
                   <div className="text-xs font-sans text-forest font-semibold uppercase tracking-wider mb-1">
-                    Founder
+                    Founder • First Generation
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl text-foreground font-medium">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
                     Mr. Nakode S. Krishnan
                   </h3>
-                  <p className="text-xs font-sans text-muted leading-relaxed mt-2.5">
-                    Pioneered Selection Textiles in 1979. Built four decades of trusted goodwill through direct mill relationships, uncompromised yardage integrity, and authentic suiting and shirting fabrics.
+                  <p className="text-sm sm:text-base text-foreground/85 font-sans leading-relaxed mt-3">
+                    In 1979, <strong className="text-foreground font-semibold">Sri Nakode S. Krishnan</strong> founded Selection Textiles in <strong className="text-foreground font-semibold">Bengaluru</strong>. Drawing upon deep, hands-on experience in textile suiting and shirting, he established the business on foundational principles: direct sourcing from India&apos;s finest mills, uncompromising cloth authenticity, and trusted, personal service for every patron.
                   </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-center sm:justify-start text-[11px] font-sans">
-                  <span className="font-medium text-foreground">
-                    First Generation Founder
-                  </span>
+                  <p className="text-xs sm:text-sm font-sans text-muted leading-relaxed mt-2.5">
+                    Built four decades of trusted goodwill through direct mill relationships, uncompromised yardage integrity, and authentic suiting and shirting fabrics.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* ------------------------------------------------------------------- */}
-            {/* CARD 2: MR. NAKODE K. SUBRAMANI (MANAGING PARTNER 2002)              */}
-            {/* ------------------------------------------------------------------- */}
-            <div className="relative rounded-3xl p-5 sm:p-6 bg-surface border border-border/80 shadow-soft-lg flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start group transition-all duration-300 hover:shadow-soft-xl hover:border-forest/30">
-              {/* Archival Portrait Frame */}
-              <div className="relative w-36 h-44 sm:w-40 sm:h-52 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b from-[#F2ECE1] via-[#E8E0D1] to-[#DDD4C2] border-2 border-[#D5C9B5] shadow-soft">
+            <div className="border-t border-border/60" />
+
+            {/* ROW 2: MR. NAKODE K. SUBRAMANI (TEXT LEFT, IMAGE RIGHT) */}
+            <div className="flex flex-col-reverse md:flex-row gap-6 lg:gap-10 items-center md:items-start group">
+              {/* Bio Content (Left) */}
+              <div className="flex flex-col flex-1 text-center md:text-left justify-between">
+                <div>
+                  <div className="text-xs font-sans text-forest font-semibold uppercase tracking-wider mb-1">
+                    Managing Partner &amp; Director • Second Generation Leadership
+                  </div>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
+                    Mr. Nakode K. Subramani
+                  </h3>
+                  <p className="text-sm sm:text-base text-foreground/85 font-sans leading-relaxed mt-3">
+                    In 2002, after completing his B.Com, <strong className="text-foreground font-semibold">Nakode K. Subramani</strong> joined the family enterprise. Under his stewardship, Selection Textiles broadened its traditional fabric trade into full-scale <strong className="text-foreground font-semibold">bespoke menswear tailoring</strong>, ceremonial occasionwear, and institutional <strong className="text-foreground font-semibold">corporate uniform supply</strong>—now outfitting executive teams, hospitality venues, and industrial workforces across Karnataka.
+                  </p>
+                  <p className="text-xs sm:text-sm font-sans text-muted leading-relaxed mt-2.5">
+                    Spearheaded the modern expansion into custom bespoke tailoring ateliers, ceremonial occasionwear, and turnkey corporate uniform programs.
+                  </p>
+                </div>
+              </div>
+
+              {/* Archival Portrait Frame (Right) */}
+              <div className="relative w-40 h-52 sm:w-48 sm:h-60 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b from-[#F2ECE1] via-[#E8E0D1] to-[#DDD4C2] border-2 border-[#D5C9B5] shadow-soft">
                 <Image
-                  src="/images/founders/successor_subramani.jpg"
+                  src="/images/founders/successor_subramani_hq.jpg"
                   alt="Mr. Nakode K. Subramani - Managing Partner of Selection Textiles"
                   fill
-                  sizes="(max-width: 640px) 144px, 160px"
+                  quality={94}
+                  sizes="(max-width: 639px) 175px, 210px"
                   loading="eager"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
-
-              {/* Card Content */}
-              <div className="flex flex-col flex-1 text-center sm:text-left justify-between h-full min-h-[190px]">
-                <div>
-                  <div className="text-xs font-sans text-forest font-semibold uppercase tracking-wider mb-1">
-                    Managing Partner & Director
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl text-foreground font-medium">
-                    Mr. Nakode K. Subramani
-                  </h3>
-                  <p className="text-xs font-sans text-muted leading-relaxed mt-2.5">
-                    Joined in 2002 after completing his B.Com. Spearheaded the modern expansion into custom bespoke tailoring ateliers, ceremonial occasionwear, and institutional uniform supply outfitting 11 industry sectors.
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-center sm:justify-start text-[11px] font-sans">
-                  <span className="font-medium text-foreground">
-                    Second Generation Leadership
-                  </span>
-                </div>
               </div>
             </div>
           </div>

@@ -461,6 +461,7 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
       let scrollPos = initialIndex;
       let targetPos: number | null = initialIndex;
       let dragTargetPos: number | null = null;
+      let wheelTargetPos: number | null = null;
       let velocity = 0;
       let dragHold = false;
       let isDragging = false;
@@ -594,6 +595,14 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         if (isDragging && dragTargetPos !== null) {
           // Silky-smooth ball-wheel tracking while holding and moving
           scrollPos += (dragTargetPos - scrollPos) * Math.min(1, delta * 24);
+        } else if (wheelTargetPos !== null) {
+          // Smoothly interpolate trackpad / wheel scrolling every frame
+          const diff = wheelTargetPos - scrollPos;
+          scrollPos += diff * Math.min(1, delta * 18);
+          if (Math.abs(diff) < 0.001) {
+            scrollPos = wheelTargetPos;
+            wheelTargetPos = null;
+          }
         } else if (Math.abs(velocity) > 0.02 && !dragHold) {
           // Revolver-cylinder momentum / inertia coasting after release
           scrollPos += velocity * delta;
@@ -894,33 +903,41 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
 
       const onWheel = (e: WheelEvent) => {
         if (!configRef.current.wheel) return;
-        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (Math.abs(delta) < 2) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 1) return;
 
-        // Prevent page scroll while hovered over carousel so mouse wheel turns it
+        // Prevent page scroll while hovered over carousel so wheel/trackpad turns it
         e.preventDefault();
 
         const now = performance.now();
-        // If notched mouse wheel (typical discrete steps >= 35)
-        if (Math.abs(delta) >= 35) {
+        // Detect discrete notched mouse wheel (line/page mode or exact 100/120px vertical ticks)
+        const isNotchedWheel =
+          e.deltaMode !== 0 ||
+          (e.deltaX === 0 &&
+            Math.abs(e.deltaY) >= 100 &&
+            Number.isInteger(e.deltaY) &&
+            (e.deltaY % 100 === 0 || e.deltaY % 120 === 0));
+
+        if (isNotchedWheel) {
           if (now - lastWheelTime < 180) return;
           lastWheelTime = now;
-          // Scroll up (delta < 0) rotates carousel left (dir = 1)
-          // Scroll down (delta > 0) rotates carousel right (dir = -1)
+          wheelTargetPos = null;
           const dir = delta < 0 ? 1 : -1;
           step(dir);
         } else {
-          // Smooth trackpad scrolling: scroll up rotates left
-          scrollPos -= delta * 0.0018;
+          // Smooth trackpad scrolling: accumulate into wheelTargetPos and let rAF interpolate
+          wheelTargetPos = (wheelTargetPos ?? scrollPos) - delta * 0.0022;
           targetPos = null;
+          velocity = 0;
           kick();
           if (wheelTimeout) clearTimeout(wheelTimeout);
           wheelTimeout = setTimeout(() => {
-            if (configRef.current.snap) {
-              targetPos = Math.round(scrollPos);
+            if (configRef.current.snap && wheelTargetPos !== null) {
+              targetPos = Math.round(wheelTargetPos);
+              wheelTargetPos = null;
               kick();
             }
-          }, 120);
+          }, 180);
         }
       };
 

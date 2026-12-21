@@ -86,7 +86,7 @@ export function TwoDivisionsSection() {
                     <span>Branded Mill Cloths</span>
                   </p>
                   <p className="text-muted leading-relaxed">
-                    Raymond, Siyarams, Linen Club, Mafatlal, Ramraj, Uthayam, and curated Italian contemporary imports.
+                    Raymond, Siyarams, Linen Club, Mafatlal, Uathayam, and curated Italian contemporary imports.
                   </p>
                 </div>
 

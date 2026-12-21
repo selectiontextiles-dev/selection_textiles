@@ -111,8 +111,8 @@ const config: Config = {
         '3xl': '1.5rem',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Manrope', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         'tight-editorial': '-0.02em',

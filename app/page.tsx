@@ -1,24 +1,17 @@
+import { AtelierHero } from '@/components/home/atelier/Hero';
+import { looks } from '@/components/home/atelier/looks';
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
-import { Container } from '@/components/layout/container';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { HeroCollectionSlideshow } from '@/components/home/HeroCollectionSlideshow';
 import { HeritageFoundersSection } from '@/components/home/HeritageFoundersSection';
 import { FabricBrandsSection } from '@/components/home/FabricBrandsSection';
 import { HomeCoreOfferings } from '@/components/home/HomeCoreOfferings';
-import { AppleStudioShowcase } from '@/components/home/AppleStudioShowcase';
+import { TailoringLookbook } from '@/components/home/TailoringLookbook';
 import { HomePatronReviews } from '@/components/home/HomePatronReviews';
-import {
-  ArrowUpRight,
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  CheckCircle2,
-} from 'lucide-react';
+import { TrustedClientsSection } from '@/components/home/TrustedClientsSection';
+import { ArrowUpRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export const metadata = {
   title: 'Selection Textiles | Bengaluru Est. 1979 • Men\'s Clothing, Tailoring & Corporate Uniforms',
@@ -30,9 +23,24 @@ export default function HomePage() {
   return (
     <div className="flex flex-col text-foreground">
       {/* ========================================================================= */}
-      {/* 1. HERO COLLECTION SLIDESHOW WITH HERITAGE DATA METRICS STRIP             */}
+      {/* 1. INTERACTIVE LOOKBOOK AND SHOWROOM MILESTONES             */}
       {/* ========================================================================= */}
-      <HeroCollectionSlideshow />
+      <AtelierHero looks={looks} />
+      <dl
+        aria-label="Selection Textiles milestones"
+        className="grid grid-cols-2 border-y border-[#dfd8c8] bg-[#fffdf7] py-6 text-center text-forest sm:py-9"
+      >
+        <div className="flex flex-col-reverse gap-1 border-r border-[#d6c9ac]">
+          <dt className="text-xs sm:text-sm">Years in Bengaluru</dt>
+          <dd className="font-serif text-3xl tracking-tight sm:text-5xl">
+            {new Date().getFullYear() - 1979}
+          </dd>
+        </div>
+        <div className="flex flex-col-reverse gap-1">
+          <dt className="text-xs sm:text-sm">Customers served</dt>
+          <dd className="font-serif text-3xl tracking-tight sm:text-5xl">1,00,000+</dd>
+        </div>
+      </dl>
 
       {/* ========================================================================= */}
       {/* 2. ABOUT SELECTION TEXTILES & FOUNDER HERITAGE                            */}
@@ -42,7 +50,7 @@ export default function HomePage() {
 
       {/* ========================================================================= */}
       {/* 3. DOCUMENTED FABRIC MILL BRAND ASSOCIATIONS (FABRICS)                    */}
-      {/* Raymond, Siyaram's, Linen Club, Mafatlal, Ramraj, Uthayam, Italian Mills  */}
+      {/* Raymond, Siyaram's, Linen Club, Mafatlal, Uathayam, Italian Mills  */}
       {/* ========================================================================= */}
       <FabricBrandsSection />
 
@@ -53,18 +61,19 @@ export default function HomePage() {
       <HomeCoreOfferings />
 
       {/* ========================================================================= */}
-      {/* 5. BESPOKE TAILORING ATELIER & CRAFTSMANSHIP DISCIPLINE                   */}
+      {/* 5. CUSTOM TAILORING LOOKBOOK                                             */}
       {/* ========================================================================= */}
-
-      {/* ========================================================================= */}
-      {/* 6. APPLE MACBOOK BESPOKE ATELIER SIMULATOR & MASTER CUTS                   */}
-      {/* ========================================================================= */}
-      <AppleStudioShowcase />
+      <TailoringLookbook />
 
       {/* ========================================================================= */}
       {/* 7. WHAT OUR PATRONS HAVE TO SAY (TESTIMONIALS & REVIEWS)                 */}
       {/* ========================================================================= */}
       <HomePatronReviews />
+
+      {/* ========================================================================= */}
+      {/* 7B. BRANDS WE DEAL IN & CLIENTS WHO TRUST US                              */}
+      {/* ========================================================================= */}
+      <TrustedClientsSection />
 
       {/* ========================================================================= */}
       {/* 8. SHOWROOM & CLOSING CONTACT DESTINATION                                 */}
@@ -100,12 +109,6 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-forest shrink-0" />
-                  <a href="tel:+9108022258982" className="hover:underline">
-                    080-22258982
-                  </a>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-forest shrink-0" />
                   <a href="tel:+9108041264992" className="hover:underline">
                     080-41264992
                   </a>
@@ -119,9 +122,12 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="flex items-center gap-3 text-xs text-muted pt-1">
-                <Clock className="w-4 h-4 text-forest shrink-0" />
-                <span>Mon – Sat: 10:30 AM – 8:30 PM • Sunday by Appointment</span>
+              <div className="flex items-start gap-3 pt-1">
+                <Clock className="w-5 h-5 text-forest shrink-0 mt-0.5" />
+                <div className="flex flex-col leading-relaxed">
+                  <span>Mon – Sat: 10:30 AM – 9:00 PM</span>
+                  <span>Sun: 10:30 AM – 8:00 PM</span>
+                </div>
               </div>
             </div>
 
@@ -156,10 +162,11 @@ export default function HomePage() {
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[4/3] sm:aspect-[1/1] rounded-3xl overflow-hidden shadow-soft border border-border bg-surface-muted">
               <Image
-                src="/images/hero/Fabrics.png"
-                alt="Selection Textiles Showroom Fabrics and Cutting Counter"
+                src="/images/pages/showroom-hero.webp"
+                alt="Fabric shelves and a tailoring table in a menswear showroom"
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                quality={92}
+                sizes="(max-width: 1023px) 100vw, (max-width: 1536px) 52vw, 800px"
                 className="object-cover"
               />
             </div>

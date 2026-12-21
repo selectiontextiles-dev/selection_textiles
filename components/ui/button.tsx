@@ -13,17 +13,19 @@ export const buttonVariants = cva(
           'bg-surface-muted text-foreground border border-border hover:bg-surface-muted/80 active:scale-[0.98]',
         outline:
           'border border-border bg-surface text-foreground hover:bg-surface-muted active:scale-[0.98]',
+        heroOutline:
+          'border border-forest/65 bg-transparent text-forest hover:bg-forest/10 focus-visible:bg-forest/10 focus-visible:ring-forest',
         ghost:
           'text-foreground hover:bg-surface-muted hover:text-foreground',
         editorial:
           'relative text-foreground hover:text-accent tracking-widest uppercase text-xs p-0 h-auto bg-transparent after:content-[""] after:absolute after:bottom-[-2px] after:left-0 after:w-0 after:h-[1px] after:bg-accent hover:after:w-full after:transition-all after:duration-300',
       },
       size: {
-        default: 'h-11 px-5 py-2.5 rounded-lg',
-        sm: 'h-9 px-3.5 text-xs rounded-md',
-        md: 'h-11 px-5 text-sm rounded-lg',
-        lg: 'h-12 px-7 text-xs uppercase tracking-widest-editorial rounded-lg',
-        icon: 'h-10 w-10 p-0 rounded-lg',
+        default: 'h-11 px-5 py-2.5 rounded-full',
+        sm: 'h-11 px-4 text-sm rounded-full',
+        md: 'h-11 px-5 text-sm rounded-full',
+        lg: 'h-12 px-7 text-xs uppercase tracking-widest-editorial rounded-full',
+        icon: 'h-11 w-11 p-0 rounded-full',
       },
     },
     defaultVariants: {

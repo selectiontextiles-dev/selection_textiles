@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { Container } from '@/components/layout/container';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ProductCard } from '@/components/ui/product-card';
 import { BackButton } from '@/components/ui/back-button';
@@ -197,10 +197,8 @@ export default function CollectionSlugPage({ params }: Props) {
             Enquire About {title}
           </Button>
         </Link>
-        <Link href="/tailoring">
-          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            Tailoring Consultation
-          </Button>
+        <Link href="/tailoring" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
+          Tailoring Consultation
         </Link>
       </PageHero>
 

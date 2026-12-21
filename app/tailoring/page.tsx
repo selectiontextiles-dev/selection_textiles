@@ -1,8 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   MessageSquare,
@@ -11,6 +12,7 @@ import {
   Ruler,
   Scissors,
   CheckCircle2,
+  Sparkles,
   ArrowUpRight,
   MapPin,
   Phone,
@@ -29,6 +31,7 @@ const TAILORING_STEPS = [
     icon: MessageSquare,
     title: 'Consultation',
     subtitle: 'Understanding Your Requirement & Occasion',
+    bgImage: '/images/pages/showroom-hero.webp',
     description:
       'We begin with a personal consultation to understand your aesthetic preference, upcoming occasion (wedding, business, festive, or everyday wear), posture nuances, and personal style.',
   },
@@ -38,8 +41,9 @@ const TAILORING_STEPS = [
     icon: Layers,
     title: 'Fabric Selection',
     subtitle: 'Choosing from Mill Archives & Cloth Curations',
+    bgImage: '/images/pages/fabrics-hero.webp',
     description:
-      'Explore running fabrics from renowned brands such as Raymond, Siyarams, Linen Club, Mafatlal, Ramraj, and Italian contemporary collections. Feel cloth weights, drape, and texture firsthand.',
+      'Explore running fabrics from renowned brands such as Raymond, Siyarams, Linen Club, Mafatlal, Uathayam, and Italian contemporary collections. Feel cloth weights, drape, and texture firsthand.',
   },
   {
     num: '03',
@@ -47,8 +51,9 @@ const TAILORING_STEPS = [
     icon: Shirt,
     title: 'Garment Selection',
     subtitle: 'Silhouettes, Lapels, Collars & Details',
+    bgImage: '/images/pages/collections-hero.webp',
     description:
-      'Select your desired silhouette: Suits & Blazers, Sherwanis, Modi Coats & Jackets, Shirts & Trousers, Waistcoats, or Men&apos;s Kurta Pyjama. Finalize lapel styles, button stances, pocket welts, and linings.',
+      "Select your desired silhouette: Suits & Blazers, Sherwanis, Modi Coats & Jackets, Shirts & Trousers, Waistcoats, or Men's Kurta Pyjama. Finalize lapel styles, button stances, pocket welts, and linings.",
   },
   {
     num: '04',
@@ -56,6 +61,7 @@ const TAILORING_STEPS = [
     icon: Ruler,
     title: 'Fitting',
     subtitle: 'Postural Balance & Anatomical Calibration',
+    bgImage: '/images/hero/hero-custom-tailoring.png',
     description:
       'Detailed measurements and custom fitting sessions ensure the garment contours naturally to your anatomy. The shoulder line, chest ease, and waist suppression are balanced for effortless comfort.',
   },
@@ -65,6 +71,7 @@ const TAILORING_STEPS = [
     icon: Scissors,
     title: 'Finishing',
     subtitle: 'Artisanal Needlework & Structural Details',
+    bgImage: '/images/pages/tailoring-hero.webp',
     description:
       'Master craftsmen execute internal canvassing, hand-sewn buttonholes, seam pressing, and fine detailing to give the garment structural integrity and enduring shape.',
   },
@@ -74,8 +81,19 @@ const TAILORING_STEPS = [
     icon: CheckCircle2,
     title: 'Final Garment',
     subtitle: 'Handover & Sartorial Excellence',
+    bgImage: '/images/pages/suits-hero.webp',
     description:
       'The finished made-to-measure garment is inspected, hand-steamed, and presented for your final trial, ready for your milestone event or daily executive presence.',
+  },
+  {
+    num: '07',
+    step: 'Handcrafted Embroidery',
+    icon: Sparkles,
+    title: 'Handcrafted Embroidery',
+    subtitle: 'Zardozi, Resham & Bespoke Monogramming',
+    bgImage: '/images/products/ivory-zardozi-shoulder-sherwani.jpg',
+    description:
+      'Intricate hand-worked zardozi, resham threadwork, and custom monogramming executed by master artisans for sherwanis, Bandhgalas, waistcoats, and ceremonial ensembles.',
   },
 ];
 
@@ -95,14 +113,12 @@ export default function TailoringPage() {
             <ArrowUpRight className="w-4 h-4" />
           </Button>
         </Link>
-        <Link href="/collections">
-          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            View Silhouettes
-          </Button>
+        <Link href="/collections" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
+          View Silhouettes
         </Link>
       </PageHero>
 
-      {/* 6 Documented Tailoring Steps */}
+      {/* Documented Tailoring Steps */}
       <Section
         variant="default"
         title="Our Made-to-Measure Methodology"
@@ -114,9 +130,16 @@ export default function TailoringPage() {
             return (
               <div
                 key={step.num}
-                className="p-7 sm:p-8 rounded-2xl border border-border bg-surface shadow-soft flex flex-col justify-between hover:border-accent/50 transition-all duration-300"
+                className="relative overflow-hidden p-7 sm:p-8 rounded-2xl border border-border bg-surface shadow-soft flex flex-col justify-between hover:border-accent/50 transition-all duration-300"
               >
-                <div>
+                <Image
+                  src={step.bgImage}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center opacity-10 pointer-events-none select-none"
+                />
+                <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span className="font-serif text-3xl sm:text-4xl text-accent font-light">
                       {step.num}
@@ -141,7 +164,7 @@ export default function TailoringPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-border/60">
+                <div className="relative z-10 mt-6 pt-4 border-t border-border/60">
                   <span className="text-[11px] text-muted font-sans">
                     Handcrafted in Bengaluru
                   </span>
@@ -167,7 +190,7 @@ export default function TailoringPage() {
               </span>
               <span className="flex items-center gap-1.5 text-foreground">
                 <Phone className="w-3.5 h-3.5 text-accent" />
-                +91-86604 51300 / 080-22258982 / 080-41264992
+                +91-86604 51300 / 080-41264992
               </span>
             </div>
           </div>

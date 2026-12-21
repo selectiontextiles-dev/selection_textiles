@@ -1,0 +1,87 @@
+.spread {
+  display: grid;
+  align-items: center;
+  row-gap: 1.15rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.photo {
+  object-fit: cover;
+  transform-origin: 50% 22%;
+  transition: transform 650ms cubic-bezier(.2,.65,.2,1), opacity 400ms ease;
+}
+
+.title {
+  font-size: clamp(1.4rem, 6.6vw, 2rem);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding-block: 1px;
+  background: #ddd9cc;
+}
+
+.choice {
+  background: #faf7ef;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: .65rem;
+  gap: .25rem;
+  font-size: clamp(.65rem, 2.85vw, .8rem);
+  font-weight: 500;
+  transition: background-color 200ms ease;
+}
+
+.choice:hover { background-color: #f3efe3; }
+.choice[aria-pressed="true"] {
+  background-color: #e6ebdf;
+  box-shadow: inset 0 -2px #173f35;
+}
+
+.choice:focus-visible { z-index: 1; }
+
+@media (min-width: 768px) {
+  .spread {
+    max-width: 72rem;
+    grid-template-columns: 46% 1fr;
+    grid-template-rows: repeat(5, auto);
+    column-gap: clamp(2rem, 6vw, 6.5rem);
+    row-gap: 0;
+    padding-left: 1.5rem;
+  }
+
+  .portrait { grid-area: 1 / 1 / 6 / 2; }
+
+  /* Tailor's tape along the outer edge of the portrait. */
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(100% + 10px) 0 auto;
+    width: 14px;
+    background:
+      repeating-linear-gradient(#a28b61 0 1px,transparent 1px 40px) right / 100% 100% no-repeat,
+      repeating-linear-gradient(#bfae8d 0 1px,transparent 1px 8px) right / 40% 100% no-repeat;
+  }
+
+  .title { font-size: clamp(1.75rem, 3.45vw, 2.95rem); }
+  .choice { font-size: clamp(.6875rem, 1.12vw, .875rem); padding-block: clamp(.65rem, 1.25vw, 1.25rem); gap: .45rem; }
+  .choices { margin-block: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .choice { transition: none; }
+}

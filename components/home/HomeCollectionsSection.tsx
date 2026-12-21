@@ -17,28 +17,42 @@ interface FilterOption {
   count: number;
 }
 
+const matchesFilter = (item: HeroCollectionSlide, filter: CategoryFilter): boolean => {
+  if (filter === 'tailoring') {
+    return item.id === 'fine-suits' || item.id === 'custom-tailorings';
+  }
+  if (filter === 'ceremonial') {
+    return item.id === 'ethnics' || item.id === 'weddings-collections' || item.id === 'fine-suits';
+  }
+  if (filter === 'fabrics-corporate') {
+    return item.id === 'fabrics' || item.id === 'corporate-uniforms';
+  }
+  return true;
+};
+
 const FILTERS: FilterOption[] = [
-  { id: 'all', label: 'All Collections', count: 7 },
-  { id: 'tailoring', label: 'Bespoke Tailoring & Suits', count: 3 },
-  { id: 'ceremonial', label: 'Traditional & Weddings', count: 2 },
-  { id: 'fabrics-corporate', label: 'Fabrics & Enterprise', count: 2 },
+  { id: 'all', label: 'All Collections', count: HERO_COLLECTIONS.length },
+  {
+    id: 'tailoring',
+    label: 'Bespoke Tailoring & Suits',
+    count: HERO_COLLECTIONS.filter((item) => matchesFilter(item, 'tailoring')).length,
+  },
+  {
+    id: 'ceremonial',
+    label: 'Traditional & Weddings',
+    count: HERO_COLLECTIONS.filter((item) => matchesFilter(item, 'ceremonial')).length,
+  },
+  {
+    id: 'fabrics-corporate',
+    label: 'Fabrics & Enterprise',
+    count: HERO_COLLECTIONS.filter((item) => matchesFilter(item, 'fabrics-corporate')).length,
+  },
 ];
 
 export function HomeCollectionsSection() {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('all');
 
-  const filteredCollections = HERO_COLLECTIONS.filter((item) => {
-    if (activeFilter === 'tailoring') {
-      return item.id === 'fine-suits' || item.id === 'custom-tailorings';
-    }
-    if (activeFilter === 'ceremonial') {
-      return item.id === 'ethnics' || item.id === 'weddings-collections' || item.id === 'indo-western';
-    }
-    if (activeFilter === 'fabrics-corporate') {
-      return item.id === 'fabrics' || item.id === 'corporate-uniforms';
-    }
-    return true;
-  });
+  const filteredCollections = HERO_COLLECTIONS.filter((item) => matchesFilter(item, activeFilter));
 
   return (
     <section className="relative py-20 sm:py-28 lg:py-32 bg-background border-t border-b border-border/60 text-foreground overflow-hidden">

@@ -84,7 +84,7 @@ export function CorporateEnquiryForm() {
             </Button>
           </div>
           <div className="mt-5 pt-4 border-t border-border/60 text-xs font-sans text-muted">
-            <span>Direct helpline: +91-86604 51300 / 080-22258982 / 080-41264992</span>
+            <span>Direct helpline: +91-86604 51300 / 080-41264992</span>
           </div>
         </div>
       ) : (
@@ -210,14 +210,14 @@ export function CorporateEnquiryForm() {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full text-xs uppercase tracking-wider py-4 mt-2 gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold shadow-soft"
+            className="w-full h-auto whitespace-normal text-sm py-4 mt-2 gap-2 bg-forest hover:bg-forest/90 text-white font-semibold shadow-soft"
           >
             <MessageCircle className="w-4 h-4 fill-white text-transparent" />
-            <span>Submit Quotation Request via WhatsApp</span>
+            <span>Request a quote on WhatsApp</span>
           </Button>
 
           <p className="text-[11px] text-muted text-center font-sans">
-            Need urgent assistance? Call our corporate desk at <a href="tel:+918660451300" className="text-forest dark:text-sage font-medium hover:underline">+91-86604 51300</a>, <a href="tel:+9108022258982" className="text-forest dark:text-sage font-medium hover:underline">080-22258982</a>, or <a href="tel:+9108041264992" className="text-forest dark:text-sage font-medium hover:underline">080-41264992</a>.
+            Need urgent assistance? Call our corporate desk at <a href="tel:+918660451300" className="text-forest dark:text-sage font-medium hover:underline">+91-86604 51300</a> or <a href="tel:+9108041264992" className="text-forest dark:text-sage font-medium hover:underline">080-41264992</a>.
           </p>
         </form>
       )}

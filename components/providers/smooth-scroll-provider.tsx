@@ -26,7 +26,7 @@ function PathnameScrollSync() {
 
 /**
  * Lenis Smooth Scroll Provider
- * Provides silky, momentum-based smooth scrolling across the entire site.
+ * Keep native wheel input while preserving Lenis consumers and route resets.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<LenisRef>(null);
@@ -38,7 +38,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       options={{
         lerp: 0.09,
         duration: 1.2,
-        smoothWheel: true,
+        smoothWheel: false,
         wheelMultiplier: 1,
         touchMultiplier: 1.2,
         infinite: false,

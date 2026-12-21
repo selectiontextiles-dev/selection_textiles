@@ -4,14 +4,14 @@ import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { VISUAL_ASSETS } from '@/lib/data/assets';
 
 export const metadata = {
   title: 'Fabrics & Textile Curation | Raymond, Siyarams, Linen Club, Mafatlal | Selection Textiles',
   description:
-    'Documented textile brands at Selection Textiles Bengaluru: Raymond, Siyarams, Linen Club, Mafatlal, Ramraj, Uthayam dhoties, and exclusive Italian contemporary collections in shirting, trouser, blazer, and suit fabrics.',
+    'Documented textile brands at Selection Textiles Bengaluru: Raymond, Siyarams, Linen Club, Mafatlal, Uathayam dhoties, and exclusive Italian contemporary collections in shirting, trouser, blazer, and suit fabrics.',
 };
 
 const DOCUMENTED_BRANDS = [
@@ -52,16 +52,7 @@ const DOCUMENTED_BRANDS = [
     assetKey: 'fab-mafatlal',
   },
   {
-    name: 'Ramraj',
-    category: 'Traditional Cottons & Dhoties',
-    tag: 'Documented Brand',
-    description:
-      'Pioneers of pure cotton traditional attire. Traditional dhoties, festive angavastrams, and fine white cotton fabrics woven for ceremonial and daily cultural wear.',
-    offerings: 'Traditional Dhoties, Cotton Angavastrams, White Cottons',
-    assetKey: 'fab-ramraj',
-  },
-  {
-    name: 'Uthayam',
+    name: 'Uathayam',
     category: 'Traditional Dhoties & Veshtis',
     tag: 'Documented Brand',
     description:
@@ -107,10 +98,8 @@ export default function FabricsPage() {
             Explore Fabrics
           </Button>
         </Link>
-        <Link href="/tailoring">
-          <Button variant="outline" size="sm" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            Tailoring Consultation
-          </Button>
+        <Link href="/tailoring" className={buttonVariants({ variant: 'heroOutline', size: 'sm' })}>
+          Tailoring Consultation
         </Link>
       </PageHero>
 

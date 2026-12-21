@@ -25,7 +25,7 @@ const PILLARS: OfferingPillar[] = [
     tagline: 'Pure Worsteds, Irish Linens & Giza Cottons',
     description:
       'Running cloth bolts sourced directly from Raymond, Linen Club, Siyaram’s, Mafatlal, and Italian worsted mills. Tactile inspection and certified purity for custom suits and shirts.',
-    image: '/images/hero/hero-fabrics.png',
+    image: '/images/collections/fabrics.png',
     href: '/fabrics',
     actionText: 'Explore Fabrics',
   },
@@ -36,7 +36,7 @@ const PILLARS: OfferingPillar[] = [
     tagline: 'Hand-Drafted & Made to Fit',
     description:
       'Full-canvas two-piece and three-piece suits, formal blazers, safari suits, bandhgalas, and trousers. Hand-drafted individual paper patterns with master basted fittings.',
-    image: '/images/hero/hero-fine-suits.png',
+    image: '/images/collections/suits-blazers.png',
     href: '/tailoring',
     actionText: 'Bespoke Atelier',
   },
@@ -47,7 +47,7 @@ const PILLARS: OfferingPillar[] = [
     tagline: 'Sherwanis, Tuxedos & Indo-Westerns',
     description:
       'Royal wedding sherwanis, Jodhpuri bandhgalas, Modi coats, and festive kurta-bandi sets tailored for grooms and celebrations across Karnataka.',
-    image: '/images/hero/hero-weddings.png',
+    image: '/images/collections/sherwanis.png',
     href: '/collections/ceremonial-ethnic',
     actionText: 'Wedding Collections',
   },
@@ -58,7 +58,7 @@ const PILLARS: OfferingPillar[] = [
     tagline: '11 Outfitted Industry Sectors',
     description:
       'Precision bulk corporate identity apparel for aviation, healthcare, hospitality, industrial manufacturing, and corporate offices with high-durability fabrics.',
-    image: '/images/hero/hero-corporate-uniforms.png',
+    image: '/images/corporate/corporate-suits-blazers.png',
     href: '/corporate',
     actionText: 'Corporate Division',
   },
@@ -96,8 +96,9 @@ export function HomeCoreOfferings() {
                   src={pillar.image}
                   alt={pillar.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  quality={92}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1536px) 25vw, 384px"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>
 

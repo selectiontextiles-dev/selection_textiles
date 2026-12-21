@@ -2,7 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Building2, CheckCircle2, Clock, MapPin, Phone, Scissors } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
@@ -14,9 +14,9 @@ export const metadata = {
 };
 
 const milestones = [
-  ['1979', 'A trusted textile house', 'Nakode S. Krishnan founded Selection Textiles on B.V.K. Iyengar Road, with a clear promise of genuine fabrics, fair dealing, and personal service.'],
-  ['2002', 'The next chapter', 'Nakode K. Subramani joined the business and broadened its offering from cloth retail into made-to-measure menswear and corporate uniforms.'],
-  ['Today', 'A Bengaluru institution', 'The same family values now serve individual patrons, wedding parties, and organisations across Karnataka.'],
+  ['1979', 'A trusted textile house', 'Nakode S. Krishnan founded Selection Textiles on B.V.K. Iyengar Road, with a clear promise of genuine fabrics, fair dealing, and personal service.', 'Direct Mill Provenance'],
+  ['2002', 'The next chapter', 'Nakode K. Subramani joined the business and broadened its offering from cloth retail into made-to-measure menswear and corporate uniforms.', 'Bespoke Tailoring & Uniforms'],
+  ['Today', 'A Bengaluru institution', 'The same family values now serve individual patrons, wedding parties, and organisations across Karnataka.', 'Retail, Weddings & Enterprise'],
 ];
 
 function FounderCard({ src, alt, name, role, copy }: { src: string; alt: string; name: string; role: string; copy: string }) {
@@ -48,10 +48,8 @@ export default function AboutPage() {
             Explore collections <ArrowUpRight className="ml-2 h-4 w-4" />
           </Button>
         </Link>
-        <Link href="/contact">
-          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            Visit the showroom
-          </Button>
+        <Link href="/contact" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
+          Visit the showroom
         </Link>
       </PageHero>
 
@@ -61,17 +59,89 @@ export default function AboutPage() {
           <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">Selection Textiles is led by the same family that founded it—preserving the trust customers expect while evolving the service around modern wardrobes and business needs.</p>
         </div>
         <div className="mx-auto mt-10 grid max-w-2xl gap-5 sm:grid-cols-2">
-          <FounderCard src="/images/founders/founder_krishnan.jpg" alt="Mr. Nakode S. Krishnan, founder of Selection Textiles" name="Nakode S. Krishnan" role="Founder · 1979" copy="The founder whose knowledge of cloth and commitment to straightforward service gave Selection Textiles its enduring reputation." />
-          <FounderCard src="/images/founders/successor_subramani.jpg" alt="Mr. Nakode K. Subramani, managing partner of Selection Textiles" name="Nakode K. Subramani" role="Managing Partner" copy="Leading the next chapter with a focus on bespoke menswear, modern client service, and dependable corporate uniform programs." />
+          <FounderCard src="/images/founders/founder_krishnan_hq.jpg" alt="Mr. Nakode S. Krishnan, founder of Selection Textiles" name="Nakode S. Krishnan" role="Founder · 1979" copy="The founder whose knowledge of cloth and commitment to straightforward service gave Selection Textiles its enduring reputation." />
+          <FounderCard src="/images/founders/successor_subramani_hq.jpg" alt="Mr. Nakode K. Subramani, managing partner of Selection Textiles" name="Nakode K. Subramani" role="Managing Partner" copy="Leading the next chapter with a focus on bespoke menswear, modern client service, and dependable corporate uniform programs." />
         </div>
       </Section>
 
       <Section variant="muted" className="py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4"><h2 className="font-serif text-4xl leading-tight">From fabric counter to complete wardrobe partner.</h2></div>
-          <div className="space-y-5 text-sm leading-relaxed text-muted lg:col-span-8 sm:text-base"><p>Selection Textiles began with a simple conviction: customers deserve genuine cloth, clear information, and a trusted person to guide their choices. That principle built loyal relationships with families across Bengaluru for suiting, shirting, wedding cloth, and traditional textiles.</p><p>As the business evolved, it expanded from the fabric counter into tailored garments and uniform supply. Every service still begins with the same foundation—understanding how a fabric will wear, fit, and perform for the person or team who depends on it.</p></div>
+        {/* Top Story Split */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5 space-y-5">
+            <span className="inline-block text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-forest">
+              Our Heritage • Since 1979
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.15] text-foreground">
+              From fabric counter to complete wardrobe partner.
+            </h2>
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="rounded-xl border border-border bg-surface p-3.5 shadow-2xs">
+                <span className="font-serif text-xl sm:text-2xl text-forest block">1979</span>
+                <span className="text-[11px] text-muted font-sans">Established</span>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3.5 shadow-2xs">
+                <span className="font-serif text-xl sm:text-2xl text-forest block">{new Date().getFullYear() - 1979}+ Yrs</span>
+                <span className="text-[11px] text-muted font-sans">Goodwill</span>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3.5 shadow-2xs">
+                <span className="font-serif text-xl sm:text-2xl text-forest block">1 Lakh+</span>
+                <span className="text-[11px] text-muted font-sans">Clients</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-3xl border border-border bg-surface p-7 sm:p-9 shadow-soft">
+            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-muted">
+              <p>
+                Selection Textiles began with a simple conviction: customers deserve genuine cloth, clear information, and a trusted person to guide their choices. That principle built loyal relationships with families across Bengaluru for suiting, shirting, wedding cloth, and traditional textiles.
+              </p>
+              <p>
+                As the business evolved, it expanded from the fabric counter into tailored garments and uniform supply. Every service still begins with the same foundation—understanding how a fabric will wear, fit, and perform for the person or team who depends on it.
+              </p>
+            </div>
+            <div className="mt-6 pt-5 border-t border-border/70 flex flex-wrap gap-2">
+              {['Mill-Direct Fabrics', 'Made-to-Measure Tailoring', 'Corporate Uniforms'].map((pillar) => (
+                <span
+                  key={pillar}
+                  className="text-[11px] font-sans font-medium px-3 py-1 rounded-full bg-surface-muted border border-border text-foreground/85"
+                >
+                  {pillar}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">{milestones.map(([year, title, description], index) => <article key={year} className="relative border-t-2 border-accent pt-5"><span className="font-serif text-4xl text-accent">{year}</span><span className="absolute right-0 top-5 text-[10px] font-semibold tracking-widest text-muted">0{index + 1}</span><h3 className="mt-4 font-serif text-2xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{description}</p></article>)}</div>
+
+        {/* 3-Chapter Timeline Cards */}
+        <div className="mt-12 sm:mt-14 relative">
+          <div className="hidden lg:block absolute top-11 left-[16%] right-[16%] h-px bg-border" aria-hidden="true" />
+          <div className="grid gap-6 lg:grid-cols-3 relative">
+            {milestones.map(([year, title, description, tag], index) => (
+              <article
+                key={year}
+                className="rounded-2xl border border-border bg-surface p-6 sm:p-7 shadow-soft flex flex-col justify-between hover:border-forest/40 hover:shadow-soft-lg transition-all duration-300"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-forest text-ivory font-serif text-xl sm:text-2xl shadow-2xs">
+                      {year}
+                    </span>
+                    <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.18em] text-muted">
+                      Chapter 0{index + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl text-foreground">{title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{description}</p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-border/60">
+                  <span className="text-[11px] font-sans font-medium text-forest">
+                    {tag}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </Section>
 
       <Section variant="default" className="py-16 sm:py-24">
@@ -92,7 +162,7 @@ export default function AboutPage() {
       </Section>
 
       <Section variant="sand" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-surface p-8 shadow-soft-lg sm:p-12"><h2 className="font-serif text-4xl">Meet us on B.V.K. Iyengar Road.</h2><div className="mt-7 grid gap-4 text-sm text-muted sm:grid-cols-3"><p className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-accent" />#16–17, D. Rangaiah Complex, Bengaluru – 560053</p><p className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />+91 86604 51300<br />080 2225 8982</p><p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />Mon–Sat<br />10:30 AM–8:30 PM</p></div><Link href="/contact" className="mt-8 inline-block"><Button variant="primary" size="md">Book a consultation <ArrowUpRight className="ml-2 h-4 w-4" /></Button></Link></div>
+        <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-surface p-8 shadow-soft-lg sm:p-12"><h2 className="font-serif text-4xl">Meet us on B.V.K. Iyengar Road.</h2><div className="mt-7 grid gap-4 text-sm text-muted sm:grid-cols-3"><p className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-accent" />#16–17, D. Rangaiah Complex, Bengaluru – 560053</p><p className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />+91 86604 51300<br />080 4126 4992</p><p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />Mon–Sat: 10:30 AM–9:00 PM<br />Sun: 10:30 AM–8:00 PM</p></div><Link href="/contact" className="mt-8 inline-block"><Button variant="primary" size="md">Book a consultation <ArrowUpRight className="ml-2 h-4 w-4" /></Button></Link></div>
       </Section>
     </div>
   );

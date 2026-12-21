@@ -33,7 +33,7 @@ export const EDITORIAL_COLLECTIONS: CollectionCardData[] = [
     id: 'fabrics',
     pill: 'TEXTILE ARCHIVE',
     title: 'Fabrics',
-    description: 'Raymond, Siyarams, Linen Club, Mafatlal, Ramraj, Uthayam, and imported Italian worsted cloth.',
+    description: 'Raymond, Siyarams, Linen Club, Mafatlal, Uathayam, and imported Italian worsted cloth.',
     image: '/images/hero/Fabrics.png',
     href: '#collection-fabrics',
     imagePosition: 'object-center',

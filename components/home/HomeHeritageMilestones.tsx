@@ -37,7 +37,7 @@ const MILESTONES: MilestoneItem[] = [
     badge: 'Direct Mill Alliances',
     title: 'Formal Partnerships with India’s Premier Textile Mills',
     description:
-      'Secured direct mill partnerships with Raymond, Siyaram’s, Linen Club, Mafatlal, Ramraj, and Uthayam. Selection Textiles established one of the region’s largest running bolt inventories for suiting, shirting, and traditional handlooms.',
+      'Secured direct mill partnerships with Raymond, Siyaram’s, Linen Club, Mafatlal, and Uathayam. Selection Textiles established one of the region’s largest running bolt inventories for suiting, shirting, and traditional handlooms.',
     highlight: 'Over 400+ running bolt variations across wool, linen, and pure silk',
   },
   {

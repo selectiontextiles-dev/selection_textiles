@@ -20,7 +20,7 @@ const PRACTICAL_STRENGTHS = [
     icon: Layers,
     title: 'Fabric Provenance & Mill Sourcing',
     description:
-      'Direct sourcing relationships with India’s leading mills—including Raymond, Siyaram’s, Linen Club, Mafatlal, Ramraj, and Uthayam—as well as curated Italian contemporary wools and linens. Patrons receive guaranteed authentic, tested cloth bolts.',
+      'Direct sourcing relationships with India’s leading mills—including Raymond, Siyaram’s, Linen Club, Mafatlal, and Uathayam—as well as curated Italian contemporary wools and linens. Patrons receive guaranteed authentic, tested cloth bolts.',
   },
   {
     icon: Scissors,

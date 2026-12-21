@@ -133,61 +133,33 @@ export function HeroCollectionSlideshow() {
         </div>
       </div>
 
-      {/* 4-Stat Heritage Metric Strip */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 p-6 sm:p-8 rounded-2xl bg-surface border border-border shadow-soft md:divide-x md:divide-border/60">
-          <div className="flex items-start gap-3.5 md:pr-6">
-            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
-              <Landmark className="w-4 h-4" strokeWidth={1.5} />
-            </div>
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
-                1979
-              </div>
-              <div className="text-xs text-muted font-sans font-light mt-0.5">
-                Established on B.V.K. Iyengar Road
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5 md:px-6">
+      {/* 2-Stat Heritage Metric Strip */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 p-6 sm:p-8 rounded-2xl bg-surface border border-border shadow-soft sm:divide-x sm:divide-border/60">
+          <div className="flex items-start gap-3.5 sm:pr-8">
             <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
               <Award className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
-                47+ Years
+                {new Date().getFullYear() - 1979}+ Years
               </div>
               <div className="text-xs text-muted font-sans font-light mt-0.5">
-                Merchant goodwill & patron trust
+                Merchant goodwill & patron trust since 1979
               </div>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 md:px-6">
+          <div className="flex items-start gap-3.5 sm:pl-8">
             <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
               <Ruler className="w-4 h-4" strokeWidth={1.5} />
             </div>
             <div>
               <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
-                10,000+
+                1,00,000+
               </div>
               <div className="text-xs text-muted font-sans font-light mt-0.5">
-                Bespoke suits & garments tailored
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5 md:pl-6">
-            <div className="w-9 h-9 rounded-lg border border-border bg-background/70 text-forest dark:text-brass flex items-center justify-center shrink-0 mt-0.5">
-              <Briefcase className="w-4 h-4" strokeWidth={1.5} />
-            </div>
-            <div>
-              <div className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
-                11 Sectors
-              </div>
-              <div className="text-xs text-muted font-sans font-light mt-0.5">
-                Corporate uniform fleets outfitted
+                Satisfied clients &amp; counting
               </div>
             </div>
           </div>

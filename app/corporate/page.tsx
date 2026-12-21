@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Briefcase,
@@ -25,119 +25,86 @@ import { CorporateEnquiryForm } from '@/components/corporate/CorporateEnquiryFor
 export const metadata = {
   title: 'Corporate Uniform Collection & Workplace Outfitting | Selection Textiles',
   description:
-    'Documented corporate uniform supplier in Bengaluru. Outfitting enterprises across 11 categories: corporate suits, formal shirts & trousers with embroidered logos, polo t-shirts, chef coats, medical coats, security, and technician uniforms.',
+    'Documented corporate uniform supplier in Bengaluru. Outfitting enterprises across 7 core categories: Collared T-Shirts, Round Neck T-Shirts (Without Collar), Shirts & Trousers, Chef Coats, Suits & Blazers, Hoodies & Jackets, and Hospitality Uniforms.',
 };
 
 const UNIFORM_CATEGORIES = [
   {
     code: 'A',
-    title: 'Corporate Suits & Blazers',
-    icon: Briefcase,
-    subtitle: 'Executive Leadership & Front-Line Ambassadorship',
+    title: 'Collared T-Shirts (Polo Neck)',
+    icon: Layers,
+    subtitle: 'Heavyweight Combed Cotton Piqué Polo T-Shirts',
     description:
-      'Standardized and made-to-measure executive suits and blazers engineered for daily boardroom presence. Crafted in high-recovery, wrinkle-resistant performance wool blends with structured internal canvassing.',
-    tags: ['Executive Suiting', 'Boardroom Fleets', 'Wrinkle Resistant'],
-    assetKey: 'corp-suits-blazers',
+      '240 GSM 2-ply combed cotton piqué collared polo t-shirts with anti-curl ribbed collars and custom chest logo embroidery for sales teams and corporate offices.',
+    tags: ['Collared Polo', 'Combed Piqué', 'Custom Embroidery'],
+    imageUrl: '/collections-images/26.png',
+    imageAlt: 'Corporate Collared Polo T-Shirts',
   },
   {
     code: 'B',
-    title: 'Formal Shirts & Trousers',
-    icon: Shirt,
-    subtitle: 'With High-Density Embroidered Company Logos',
+    title: 'Round Neck T-Shirts (Without Collar)',
+    icon: Layers,
+    subtitle: '180 GSM Bio-Washed Combed Cotton Crewnecks',
     description:
-      'Tailored corporate shirting and trousers featuring precision in-house computerized embroidery of your corporate insignia. Easy-care long-staple cotton blends designed for all-day crispness.',
-    tags: ['Embroidered Logos', 'Easy-Care Cotton', 'Coordinated Fit'],
-    assetKey: 'corp-formal-shirts-trousers',
+      'Collarless round neck cotton t-shirts engineered for tech teams, events, startups, and everyday operations with soft bio-washed finish and screen-printed or embroidered branding.',
+    tags: ['Without Collar', 'Round Neck Crew', 'Bio-Washed Cotton'],
+    imageUrl: '/collections-images/28.png',
+    imageAlt: 'Corporate Round Neck Collarless T-Shirts',
   },
   {
     code: 'C',
-    title: 'Polo Neck T-Shirts',
-    icon: Layers,
-    subtitle: 'Premium Combed Cotton Piqué',
+    title: 'Shirts & Trousers',
+    icon: Shirt,
+    subtitle: 'With High-Density Embroidered Company Logos',
     description:
-      'Heavyweight 2-ply combed cotton piqué polo shirts with reinforced collar ribs and two-button pearlized plackets. Colorfast dyed to preserve corporate branding through commercial washing cycles.',
-    tags: ['Piqué Knit', 'Custom Dye Match', 'Casual Corporate'],
-    assetKey: 'corp-polo-neck-tshirts',
+      'Tailored corporate shirting and coordinated trousers featuring precision in-house computerized embroidery of your corporate insignia. Easy-care long-staple cotton blends designed for all-day crispness.',
+    tags: ['Embroidered Logos', 'Easy-Care Cotton', 'Coordinated Fit'],
+    imageUrl: '/collections-images/25.png',
+    imageAlt: 'Corporate Formal Shirts and Trousers',
   },
   {
     code: 'D',
-    title: 'Hoodies',
-    icon: Flame,
-    subtitle: 'Winter & Tech Workplace Layering',
-    description:
-      'Branded brushed fleece hoodies and zip-up sweatshirts. Engineered for modern tech offices, startup teams, outdoor operations, and corporate promotional merchandise.',
-    tags: ['Brushed Fleece', 'Corporate Monogram', 'Thermal Comfort'],
-    assetKey: 'corp-tech-winter-hoodies',
-  },
-  {
-    code: 'E',
-    title: 'Round Neck Cotton T-Shirts',
-    icon: Shirt,
-    subtitle: '100% Super-Combed Bio-Washed Cotton',
-    description:
-      'Soft-hand round neck tees for events, everyday team casuals, promotional campaigns, and institutional logistics personnel. Breathable, durable, and shrink-resistant.',
-    tags: ['100% Cotton', 'Bio-Washed', 'Screen / Embroidered'],
-    assetKey: 'corp-round-neck-cotton-tshirts',
-  },
-  {
-    code: 'F',
-    title: 'Sportswear & Tracksuits',
-    icon: Activity,
-    subtitle: 'Athletic Squads & Active Workplace Programs',
-    description:
-      'Performance moisture-wicking active tracksuits, training jackets, and sports tees. Built with breathable stretch fabrics for institutional sports teams and corporate fitness events.',
-    tags: ['Moisture-Wicking', 'Stretch Recovery', 'Teamwear'],
-    assetKey: 'corp-sportswear-tracksuits',
-  },
-  {
-    code: 'G',
     title: 'Chef Coats',
     icon: UtensilsCrossed,
     subtitle: 'Commercial Culinary & Kitchen Uniforms',
     description:
       'Double-breasted executive chef jackets and kitchen uniforms crafted from heat-resistant, high-density cotton drill. Designed for culinary safety, breathability, and professional kitchen presence.',
     tags: ['Heat-Resistant', 'Cotton Drill', 'Double Breasted'],
-    assetKey: 'corp-chef-coats',
+    imageUrl: '/collections-images/30.png',
+    imageAlt: 'Executive Chef Coats and Culinary Wear',
   },
   {
-    code: 'H',
-    title: 'Housekeeping Uniforms',
+    code: 'E',
+    title: 'Suits & Blazers',
+    icon: Briefcase,
+    subtitle: 'Executive Leadership & Front-Line Ambassadorship',
+    description:
+      'Standardized and made-to-measure executive suits and institutional blazers engineered for daily boardroom presence. Crafted in high-recovery, wrinkle-resistant performance wool blends.',
+    tags: ['Executive Suiting', 'Embroidered Crest', 'Wrinkle Resistant'],
+    imageUrl: '/collections-images/23.png',
+    imageAlt: 'Corporate Suits and Blazers',
+  },
+  {
+    code: 'F',
+    title: 'Hoodies & Jackets',
+    icon: Flame,
+    subtitle: 'Winter & Tech Workplace Layering',
+    description:
+      'Brushed fleece hoodies, zip-up sweatshirts, and structured corporate jackets. Engineered for modern tech offices, startup teams, outdoor operations, and corporate merchandise.',
+    tags: ['Brushed Fleece', 'Corporate Jackets', 'Thermal Comfort'],
+    imageUrl: '/collections-images/27.png',
+    imageAlt: 'Corporate Hoodies and Jackets',
+  },
+  {
+    code: 'G',
+    title: 'Hospitality Uniforms',
     icon: Home,
-    subtitle: 'Hospitality & Facility Maintenance',
+    subtitle: 'Hotels, Car & Bike Valet, Concierge & Service Fleets',
     description:
-      'Durable, flexible utility tunics, trousers, and apron sets for hotel housekeeping teams and commercial facility management staff. Stain-resistant and easy to launder.',
-    tags: ['Stain Resistant', 'High Mobility', 'Hospitality Grade'],
-    assetKey: 'corp-housekeeping-uniforms',
-  },
-  {
-    code: 'I',
-    title: 'Security Uniforms',
-    icon: Shield,
-    subtitle: 'Authoritative Guard & Security Regalia',
-    description:
-      'Crisp collared security shirts, heavy-duty trousers, epaulettes, and coordinated badges. Built with high-tensile fabric for law enforcement, corporate campus, and residential security details.',
-    tags: ['Heavy-Duty Poly-Viscose', 'Epaulette Ready', 'Authoritative Cut'],
-    assetKey: 'corp-security-guard-uniforms',
-  },
-  {
-    code: 'J',
-    title: 'Lab & Doctor Coats',
-    icon: Stethoscope,
-    subtitle: 'Healthcare, Clinical & Laboratory Apparel',
-    description:
-      'Lint-free medical lab coats, doctor consultation aprons, and hospital technician wear. Bleach-tolerant, autoclave-friendly, and cleanly tailored with deep instrument pockets.',
-    tags: ['Antimicrobial Finish', 'Bleach Resistant', 'Clinical Grade'],
-    assetKey: 'corp-doctor-lab-coats',
-  },
-  {
-    code: 'K',
-    title: 'Technician Uniforms',
-    icon: Wrench,
-    subtitle: 'Automotive & Industrial Service Environments',
-    description:
-      'Heavy-duty boiler suits, cargo trousers, and utility shirts tailored for automotive workshops, mechanical service stations, manufacturing floors, and engineering service centers.',
-    tags: ['Heavy Drill Cloth', 'Bar-Tacked Reinforcement', 'Automotive & Service'],
-    assetKey: 'corp-technician-boiler-suits',
+      'Tailored hospitality uniforms for hotels, front-desk concierge, car & bike valet teams, and service fleets. Stain-resistant, durable, and built for all-day mobility.',
+    tags: ['Hotels & Concierge', 'Car & Bike Valet', 'Stain Resistant'],
+    imageUrl: '/collections-images/hotel-uniforms.webp',
+    imageAlt: 'Two hotel staff wearing a navy bandhgala jacket and an ivory waistcoat',
   },
 ];
 
@@ -147,7 +114,7 @@ export default function CorporatePage() {
       {/* Hero */}
       <PageHero
         title="Corporate Studio"
-        subtitle="Comprehensive workplace uniform programs across 11 sectors, engineered for durability and comfort."
+        subtitle="Comprehensive workplace uniform programs across 7 core categories, engineered for durability and comfort."
         image="/images/pages/corporate-hero.webp"
         imageAlt="Corporate Uniform Studio at Selection Textiles"
       >
@@ -157,10 +124,8 @@ export default function CorporatePage() {
             <ArrowUpRight className="w-4 h-4" />
           </Button>
         </Link>
-        <a href="#uniform-catalog">
-          <Button variant="outline" size="md" className="bg-transparent border-white/50 text-white hover:bg-white/15 hover:text-white">
-            View All 11 Categories
-          </Button>
+        <a href="#uniform-catalog" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
+          View All 7 Categories
         </a>
       </PageHero>
 
@@ -173,7 +138,7 @@ export default function CorporatePage() {
               <span className="text-muted mt-0.5 block">Bengaluru Heritage Supplier</span>
             </div>
             <div>
-              <span className="font-serif text-2xl text-foreground block">11 Sectors</span>
+              <span className="font-serif text-2xl text-foreground block">7 Categories</span>
               <span className="text-muted mt-0.5 block">Complete Workplace Coverage</span>
             </div>
             <div>
@@ -199,7 +164,6 @@ export default function CorporatePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {UNIFORM_CATEGORIES.map((cat) => {
             const Icon = cat.icon;
-            const asset = VISUAL_ASSETS[cat.assetKey];
 
             return (
               <div
@@ -207,17 +171,15 @@ export default function CorporatePage() {
                 className="group rounded-2xl border border-border bg-surface overflow-hidden shadow-soft flex flex-col justify-between hover:border-accent/50 hover:shadow-soft-xl transition-all duration-300"
               >
                 {/* 4:5 Portrait Contextual Image Frame */}
-                {asset && (
-                  <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-muted border-b border-border/50">
-                    <Image
-                      src={asset.url}
-                      alt={asset.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                )}
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-muted border-b border-border/50">
+                  <Image
+                    src={cat.imageUrl}
+                    alt={cat.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
 
                 <div className="p-6 flex flex-col justify-between flex-1">
                   <div>
@@ -280,7 +242,7 @@ export default function CorporatePage() {
                 <span>What types of uniforms do we supply?</span>
               </p>
               <p className="text-muted leading-relaxed">
-                We supply 11 full categories: executive suits, formal shirts & trousers with computerized embroidery, piqué polo tees, round-neck cotton t-shirts, winter hoodies, chef coats, housekeeping tunics, security guard uniforms, lab coats, and technician boiler suits.
+                We supply 7 core corporate categories: collared polo t-shirts, round-neck collarless cotton t-shirts, formal shirts & trousers with computerized embroidery, chef coats, executive suits & blazers, winter hoodies & jackets, and hospitality uniforms (hotels, car & bike valet).
               </p>
             </div>
 

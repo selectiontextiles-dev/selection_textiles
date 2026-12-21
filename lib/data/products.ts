@@ -46,6 +46,237 @@ function createSherwaniLookbookProducts(): Record<string, Product> {
   );
 }
 
+/** Curated garments added across Suits & Blazers, Sherwanis, Ethnics, and Indo-Westerns. */
+function createCuratedLookbookProducts(): Record<string, Product> {
+  const curatedDesigns: ReadonlyArray<{
+    slug: string;
+    name: string;
+    subtitle: string;
+    fileName: string;
+    division: Product['division'];
+    category: Product['category'];
+    editorialTitle: string;
+    construction: Product['construction'];
+    handworkHours: number;
+    leadTimeWeeks: number;
+    tags: string[];
+  }> = [
+    // Suits & Blazers
+    {
+      slug: 'sage-green-three-piece-suit',
+      name: 'Sage Green Three-Piece Suit',
+      subtitle: 'Single-breasted sage jacket, five-button waistcoat & tailored trousers',
+      fileName: 'sage-green-three-piece-suit.jpg',
+      division: 'bespoke_western',
+      category: 'three_piece_suit',
+      editorialTitle: 'Modern Three-Piece Sartorial Suiting',
+      construction: 'Full Floating Canvas',
+      handworkHours: 48,
+      leadTimeWeeks: 3,
+      tags: ['Suits & Blazers', 'Fine Suits', 'Three Piece Suit', 'Bespoke'],
+    },
+    {
+      slug: 'powder-blue-navy-tuxedo-lookbook',
+      name: 'Powder Blue & Navy Shawl-Lapel Tuxedo',
+      subtitle: 'Contrast satin shawl-lapel dinner jacket with navy waistcoat & trousers',
+      fileName: 'powder-blue-navy-tuxedo-lookbook.jpg',
+      division: 'bespoke_western',
+      category: 'two_piece_suit',
+      editorialTitle: 'Evening Shawl-Lapel Tuxedo',
+      construction: 'Full Floating Canvas',
+      handworkHours: 52,
+      leadTimeWeeks: 4,
+      tags: ['Suits & Blazers', 'Fine Suits', 'Tuxedos', 'Bespoke'],
+    },
+    {
+      slug: 'sage-beaded-shawl-tuxedo',
+      name: 'Sage Beaded Shawl-Lapel Dinner Suit',
+      subtitle: 'Hand-beaded shoulder & cuff detailing with black satin shawl lapel',
+      fileName: 'sage-beaded-shawl-tuxedo.jpg',
+      division: 'bespoke_western',
+      category: 'two_piece_suit',
+      editorialTitle: 'Bespoke Eveningwear & Reception Suiting',
+      construction: 'Full Floating Canvas',
+      handworkHours: 58,
+      leadTimeWeeks: 4,
+      tags: ['Suits & Blazers', 'Fine Suits', 'Tuxedos', 'Wedding Collections', 'Bespoke'],
+    },
+    // Sherwanis & Ethnics
+    {
+      slug: 'ivory-zardozi-shoulder-sherwani',
+      name: 'Ivory Zardozi Shoulder-Embroidered Sherwani',
+      subtitle: 'Ivory silk sherwani with tonal gold zardozi across chest, shoulder & back',
+      fileName: 'ivory-zardozi-shoulder-sherwani.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Royal Bridal Groom Sherwani',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 64,
+      leadTimeWeeks: 4,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    {
+      slug: 'ivory-gold-jaal-open-sherwani',
+      name: 'Ivory Gold Jaal Open Sherwani',
+      subtitle: 'All-over antique gold brocade open jacket layered over crisp white kurta',
+      fileName: 'ivory-gold-jaal-open-sherwani.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Heritage Jaal Brocade Sherwani',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 60,
+      leadTimeWeeks: 4,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    {
+      slug: 'white-pearl-brooch-sherwani',
+      name: 'White Textured Ceremonial Sherwani',
+      subtitle: 'Tonal textured ivory-white sherwani styled for wedding & reception ceremonies',
+      fileName: 'white-pearl-brooch-sherwani.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Ceremonial Mandap Sherwani',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 54,
+      leadTimeWeeks: 4,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    {
+      slug: 'cream-geometric-woven-achkan',
+      name: 'Cream Geometric Woven Achkan',
+      subtitle: 'Self-woven geometric ivory achkan with antique brass buttons',
+      fileName: 'cream-geometric-woven-achkan.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Contemporary Aristocratic Achkan',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 50,
+      leadTimeWeeks: 3,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    {
+      slug: 'midnight-navy-zari-sherwani',
+      name: 'Midnight Navy Floral Zari Sherwani',
+      subtitle: 'Deep navy jacquard sherwani with gold zardozi collar, shoulder & cuff accents',
+      fileName: 'midnight-navy-zari-sherwani.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Evening Ceremonial Sherwani',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 62,
+      leadTimeWeeks: 4,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    {
+      slug: 'ivory-pearl-embroidered-sherwani',
+      name: 'Ivory Pearl-Work Collar Sherwani',
+      subtitle: 'Textured ivory jacquard sherwani with pearl & zardozi collar and cuffs',
+      fileName: 'ivory-pearl-embroidered-sherwani.jpg',
+      division: 'ceremonial_heritage',
+      category: 'regal_sherwani',
+      editorialTitle: 'Artisanal Collar & Cuff Sherwani',
+      construction: 'Structured Ceremonial Canvas',
+      handworkHours: 58,
+      leadTimeWeeks: 4,
+      tags: ['Sherwanis', 'Traditional Occasionwear', 'Made-to-Measure', 'Custom Fitting', 'Ethnics', 'Wedding Collections'],
+    },
+    // Indo-Western / Modi Coats & Jackets & Ethnics
+    {
+      slug: 'sky-blue-brocade-indo-western',
+      name: 'Sky Blue Brocade Indo-Western Jacket',
+      subtitle: 'Stand-collar sky blue floral brocade coat layered over silver-grey kurta',
+      fileName: 'sky-blue-brocade-indo-western.jpg',
+      division: 'ceremonial_heritage',
+      category: 'modi_coat',
+      editorialTitle: 'Festive Indo-Western Ensemble',
+      construction: 'Half Canvas',
+      handworkHours: 36,
+      leadTimeWeeks: 3,
+      tags: ['Modi Coats & Jackets', 'Indo-Western', 'Ethnics', 'Wedding Collections', 'Coats'],
+    },
+    {
+      slug: 'ivory-chikankari-indo-western',
+      name: 'Ivory Embroidered Open Indo-Western Jacket',
+      subtitle: 'Heavily embroidered white-on-ivory Indo-Western jacket over textured kurta',
+      fileName: 'ivory-chikankari-indo-western.jpg',
+      division: 'ceremonial_heritage',
+      category: 'modi_coat',
+      editorialTitle: 'Showroom Indo-Western Curation',
+      construction: 'Half Canvas',
+      handworkHours: 42,
+      leadTimeWeeks: 3,
+      tags: ['Modi Coats & Jackets', 'Indo-Western', 'Ethnics', 'Wedding Collections', 'Coats'],
+    },
+    {
+      slug: 'ivory-crested-bandhgala-suit',
+      name: 'Ivory Crested Bandhgala Indo-Western',
+      subtitle: 'Tailored ivory open-front Bandhgala with gold embroidered chest crest & collar',
+      fileName: 'ivory-crested-bandhgala-suit.jpg',
+      division: 'ceremonial_heritage',
+      category: 'modi_coat',
+      editorialTitle: 'Regal Embroidered Bandhgala',
+      construction: 'Half Canvas',
+      handworkHours: 40,
+      leadTimeWeeks: 3,
+      tags: ['Modi Coats & Jackets', 'Indo-Western', 'Ethnics', 'Wedding Collections', 'Coats'],
+    },
+    {
+      slug: 'navy-beaded-shoulder-bandhgala',
+      name: 'Navy Beaded-Shoulder Bandhgala Coat',
+      subtitle: 'Royal midnight navy Bandhgala jacket with metallic hand-beaded shoulder embroidery',
+      fileName: 'navy-beaded-shoulder-bandhgala.jpg',
+      division: 'ceremonial_heritage',
+      category: 'modi_coat',
+      editorialTitle: 'Reception Bandhgala Jacket',
+      construction: 'Half Canvas',
+      handworkHours: 44,
+      leadTimeWeeks: 3,
+      tags: ['Modi Coats & Jackets', 'Indo-Western', 'Ethnics', 'Wedding Collections', 'Coats'],
+    },
+  ];
+
+  return Object.fromEntries(
+    curatedDesigns.map((item, index) => [
+      item.slug,
+      {
+        id: `prod-curated-2026-${index + 1}`,
+        slug: item.slug,
+        sku: `SEL-TEX-CUR-${String(index + 1).padStart(3, '0')}`,
+        name: item.name,
+        editorialTitle: item.editorialTitle,
+        subtitle: item.subtitle,
+        division: item.division,
+        category: item.category,
+        price: { formattedDisplay: 'Price on Request / In-Store Visit', isCustomQuoteOnly: true },
+        shortDescription: `${item.subtitle}. Made-to-measure at Selection Textiles Bengaluru with personalized cloth and fit selection.`,
+        editorialStory: 'Available for bespoke tailoring, wedding trousseaus, and formal occasions at our B.V.K. Iyengar Road showroom.',
+        craftsmanshipNotes: [
+          {
+            title: item.construction,
+            description: 'Individually drafted and finished for refined drape, posture balance, and all-day comfort.',
+          },
+        ],
+        construction: item.construction,
+        handworkHours: item.handworkHours,
+        leadTimeWeeks: item.leadTimeWeeks,
+        availableFabricsCount: 32,
+        heroImage: {
+          id: `img-${item.slug}`,
+          url: `/images/products/${item.fileName}`,
+          alt: item.name,
+          isPrimary: true,
+          aspectRatio: 'portrait',
+        },
+        galleryImages: [],
+        tags: item.tags,
+        isFeatured: true,
+        isSignatureHeritage: true,
+        inDigitalShowroom: false,
+      } satisfies Product,
+    ])
+  );
+}
+
 /** Master collection covers and additional garments across the catalogue. */
 function createMasterCollectionProducts(): Record<string, Product> {
   return {
@@ -236,7 +467,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
       availableFabricsCount: 42,
       heroImage: { id: 'img-waistcoats-master', url: '/images/collections/waistcoats.png', alt: 'Waistcoats Master Collection', isPrimary: true, aspectRatio: 'portrait' },
       galleryImages: [],
-      tags: ['Waistcoats', 'Wedding Collections', 'Ethnics', 'Occasionwear'],
+      tags: ['Suits & Blazers', 'Fine Suits', 'Waistcoats', 'Bespoke'],
       isFeatured: true,
       isSignatureHeritage: false,
       inDigitalShowroom: false,
@@ -849,7 +1080,7 @@ export const STATIC_PRODUCTS: Record<string, Product> = {
       aspectRatio: 'portrait',
     },
     galleryImages: [],
-    tags: ['Waistcoats', 'Formal', 'Occasionwear', 'Made-to-Measure', 'Ethnics', 'Wedding Collections'],
+    tags: ['Suits & Blazers', 'Fine Suits', 'Waistcoats', 'Formal', 'Made-to-Measure', 'Bespoke'],
     isFeatured: true,
     isSignatureHeritage: false,
     inDigitalShowroom: false,
@@ -1023,6 +1254,7 @@ export const STATIC_PRODUCTS: Record<string, Product> = {
     inDigitalShowroom: false,
   },
   ...createSherwaniLookbookProducts(),
+  ...createCuratedLookbookProducts(),
   ...createMasterCollectionProducts(),
   ...createCorporateUniformSectorProducts(),
 };

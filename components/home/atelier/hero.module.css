@@ -1,0 +1,347 @@
+.hero {
+  --header: 96px;
+  --progress: 0;
+  --x: 0;
+  --y: 0;
+  --eye-x: 0;
+  --eye-y: 0;
+  --lean: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  min-height: max(650px, 100svh);
+  padding-top: var(--header);
+  color: #173f35;
+  background: linear-gradient(106deg, #f9f7f1, #f3efe5 52%, #f9f8f3);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  margin-left: clamp(30px, 5vw, 108px);
+  width: 25vw;
+  transform: translateY(calc(-45px * var(--progress)));
+}
+.label {
+  font-size: clamp(11px, 0.86vw, 14px);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #716039;
+  margin-bottom: 24px;
+}
+.copy h1 {
+  font-size: clamp(38px, 4.3vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.044em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.description {
+  font-size: clamp(15px, 1.1vw, 19px);
+  color: #475e55;
+  margin-top: 22px;
+  max-width: 31ch;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 32px;
+  min-height: 50px;
+  padding: 0 23px;
+  font-size: 15px;
+  color: #fff;
+  background: #173f35;
+  transition: background 0.24s;
+}
+.shop:hover {
+  background: #28594d;
+}
+.shop svg {
+  transition: transform 0.24s;
+}
+.shop:hover svg {
+  transform: translateX(3px);
+}
+.stage {
+  position: absolute;
+  inset: var(--header) 0 0;
+  pointer-events: none;
+  opacity: calc(1 - var(--progress));
+  transform: scale(calc(1 - 0.07 * var(--progress)));
+  transform-origin: center bottom;
+}
+.portrait,
+.stage canvas {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: min(91%, 67vw);
+  aspect-ratio: 850/980;
+}
+.portrait {
+  rotate: calc(var(--lean) * 0.65deg);
+  transform-origin: 50% 100%;
+  animation: breathe 5.6s ease-in-out infinite paused;
+}
+.hero[data-moving='true'] .portrait,
+.hero[data-moving='true'] .lid path {
+  animation-play-state: running;
+}
+.stage canvas {
+  opacity: 0;
+  width: auto;
+}
+.stage canvas[data-ready] {
+  opacity: 1;
+}
+.stage:has(canvas[data-ready]) .portrait {
+  display: none;
+}
+.neck,
+.clothes,
+.outfit,
+.head {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
+.clothes {
+  isolation: isolate;
+  height: 100%;
+}
+.outfit {
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  transition: opacity 0.56s cubic-bezier(0.37, 0, 0.28, 1);
+}
+.outfit[data-active='true'] {
+  opacity: 1;
+}
+@starting-style {
+  .outfit[data-active='true']:not(:only-child) {
+    opacity: 0;
+  }
+}
+.head {
+  transform-origin: 53% 81%;
+  transform: perspective(650px)
+    translate(calc(var(--x) * 0.75%), calc(var(--y) * 1.1%))
+    rotateY(calc(var(--x) * 11deg)) rotateX(calc(var(--y) * -8deg))
+    rotateZ(calc(var(--x) * 3.2deg));
+}
+.iris {
+  transform: translate(calc(var(--eye-x) * 7px), calc(var(--eye-y) * 4.5px));
+}
+.lid path {
+  transform: translateY(-24px);
+  animation: blink 6.7s linear infinite paused;
+}
+@keyframes blink {
+  0%,
+  36%,
+  39%,
+  93%,
+  96%,
+  100% {
+    transform: translateY(-24px);
+  }
+  37.4%,
+  94.4% {
+    transform: translateY(16px);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  46% {
+    transform: scale(1.003, 1.007);
+  }
+}
+.change {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+}
+.change:focus-visible {
+  outline-offset: -5px;
+}
+.hint {
+  position: absolute;
+  top: 46%;
+  right: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 21vw;
+  color: #435c52;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+  pointer-events: none;
+}
+.hint svg {
+  flex-shrink: 0;
+  stroke-width: 1.6;
+}
+.click,
+.touch,
+.tap,
+.swipe {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .move {
+    display: none;
+  }
+  .click {
+    display: inline;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .mouse,
+  .move,
+  .click {
+    display: none;
+  }
+  .touch,
+  .swipe {
+    display: inline;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .hint {
+    top: 12%;
+    right: 4vw;
+    max-width: 24vw;
+    font-size: 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  .mouse,
+  .move,
+  .click,
+  .swipe {
+    display: none;
+  }
+  .touch,
+  .tap {
+    display: inline;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .copy {
+    margin-left: 3.5vw;
+    width: 26vw;
+  }
+  .copy h1 {
+    font-size: 4.65vw;
+  }
+  .description {
+    font-size: 14px;
+  }
+  .shop {
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .label {
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --header: 80px;
+    display: flex;
+    flex-direction: column;
+    height: max(620px, 100svh);
+    min-height: 0;
+  }
+  .copy {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(18px, 3svh, 32px) 5vw 8px;
+    gap: 10px;
+  }
+  .copy h1 {
+    font-size: clamp(23px, 5.65vw, 44px);
+    line-height: 1.12;
+  }
+  .copy > div {
+    flex: 1;
+  }
+  .label {
+    font-size: clamp(9px, 2vw, 12px);
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+  .description {
+    display: none;
+  }
+  .shop {
+    flex-shrink: 0;
+    font-size: clamp(12px, 2.7vw, 15px);
+    gap: 8px;
+    padding: 0 12px;
+    min-height: 44px;
+    margin: 0;
+  }
+  .stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+  }
+  .portrait,
+  .stage canvas {
+    height: min(97%, 153vw);
+  }
+}
+@media (min-width: 640px) and (max-aspect-ratio: 1/1),
+  (min-width: 640px) and (max-width: 760px) {
+  .hero {
+    --header: 96px;
+  }
+}
+@media (max-width: 404px) {
+  .extra {
+    display: none;
+  }
+  .copy h1 {
+    font-size: clamp(21px, 5.8vw, 23px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation: none;
+    transition: none;
+  }
+
+  .shop:hover svg,
+  .head,
+  .iris {
+    transform: none;
+  }
+}
