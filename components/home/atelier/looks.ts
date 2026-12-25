@@ -42,7 +42,7 @@ const styles: Record<string, Styling> = {
   },
   'polo-t-shirts': {
     title: 'Polo T-Shirts',
-    description: 'Collared T-shirts for casual wear and staff uniforms.',
+    description: 'Collared T-shirts for casual wear and corporate uniforms.',
     sway: 1,
   },
   'sports-wear': {
@@ -51,7 +51,7 @@ const styles: Record<string, Styling> = {
     sway: 1.2,
   },
   'corporate-uniforms': {
-    title: 'Staff Uniforms',
+    title: 'Corporate Uniforms',
     description: 'Uniforms for offices, hotels, hospitals and schools.',
     sway: 0.5,
   },

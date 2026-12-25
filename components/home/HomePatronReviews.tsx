@@ -147,13 +147,13 @@ export function HomePatronReviews() {
 
         {/* Featured Testimonial Spotlight */}
         <div className="max-w-4xl mx-auto">
-          <div className="relative p-8 sm:p-12 lg:p-16 rounded-[2.5rem] bg-surface border border-border shadow-soft-lg transition-all duration-500">
-            {/* Top Row: Google Verified Badge & 5 Stars */}
-            <div className="flex items-center justify-between gap-4 mb-8">
+          <div className="relative p-5 sm:p-12 lg:p-16 rounded-3xl sm:rounded-[2.5rem] bg-surface border border-border shadow-soft-lg transition-all duration-500">
+            <div className="flex flex-col gap-4 mb-5 sm:flex-row sm:items-center sm:justify-between sm:mb-8">
               <div className="flex items-center gap-3">
                 {/* Avatar Initial */}
                 <div
-                  className={`w-12 h-12 rounded-full ${current.avatarColor} text-white font-sans font-semibold text-base flex items-center justify-center shadow-xs`}
+                  aria-hidden="true"
+                  className={`w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full ${current.avatarColor} text-white font-sans font-semibold text-base flex items-center justify-center shadow-xs`}
                 >
                   {current.name.charAt(0)}
                 </div>
@@ -162,25 +162,28 @@ export function HomePatronReviews() {
                     <span className="font-serif text-lg sm:text-xl text-foreground font-medium">
                       {current.name}
                     </span>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 fill-emerald-100 dark:fill-emerald-950" />
+                    <CheckCircle2 aria-hidden="true" className="w-4 h-4 shrink-0 text-emerald-600 fill-emerald-100 dark:fill-emerald-950" />
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted font-sans">
                     <span className="text-emerald-700 dark:text-emerald-400 font-medium">Verified Google Review</span>
-                    <span>•</span>
-                    <span>{current.timeAgo}</span>
+                    <span className="hidden sm:inline" aria-hidden="true">•</span>
+                    <span className="hidden sm:inline">{current.timeAgo}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 text-amber-500">
-                {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-current stroke-current" />
-                ))}
+              <div className="flex items-center justify-between gap-3">
+                <div role="img" aria-label={`${current.rating} out of 5 stars`} className="flex items-center gap-1 text-amber-500">
+                  {[...Array(current.rating)].map((_, i) => (
+                    <Star key={i} aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 fill-current stroke-current" />
+                  ))}
+                </div>
+                <span className="text-xs text-muted sm:hidden">{current.timeAgo}</span>
               </div>
             </div>
 
             {/* Testimonial Quote */}
-            <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-foreground/90 font-light leading-relaxed mb-8">
+            <blockquote className="font-serif text-base sm:text-xl md:text-2xl text-foreground/90 font-light leading-relaxed mb-6 sm:mb-8">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
 

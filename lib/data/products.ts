@@ -625,7 +625,7 @@ function createCorporateUniformSectorProducts(): Record<string, Product> {
     ['corp-formal-shirts-trousers', 'Corporate Formal Shirts & Trousers Fleet', 'Executive Shirting & Boardroom Trousers', '24.png'],
     ['corp-security-facility', 'Security & Facility Guard Uniforms', 'Heavy-Duty Security Epaulette Shirts & Trousers', '25.png'],
     ['corp-industrial-workwear', 'Industrial Workwear & Boiler Suits', 'Reflective High-Vis Boiler Suits & Overalls', '26.png'],
-    ['corp-hospitality-hotel', 'Hotel & Hospitality Staff Uniforms', 'Front-Desk Blazers & Concierge Vests', '27.png'],
+    ['corp-hospitality-hotel', 'Corporate Uniforms for Hotels & Hospitality', 'Front-Desk Blazers & Concierge Vests', '27.png'],
     ['corp-culinary-chef', 'Executive Master Chef Coats & Kitchen Uniforms', 'Double-Breasted Breathable Chef Jackets & Caps', '28.png'],
     ['corp-healthcare-medical', 'Medical Doctor Coats & Healthcare Scrubs', 'Antimicrobial Doctor Lab Coats & Nursing Scrubs', '29.png'],
     ['corp-school-education', 'School & Academy Institutional Uniforms', 'Formal School Shirts, Trousers, Blazers & Ties', '30.png'],

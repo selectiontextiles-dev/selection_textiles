@@ -13,7 +13,7 @@ The homepage in `app/page.tsx` mounts a single Three.js character above the show
 
 ## Collections and source material
 
-`components/home/atelier/looks.ts` maps ten existing collection records. Fabrics opens `/fabrics`, staff uniforms open `/corporate`, and the other eight styles open `/collections/<slug>`. There is no photo gallery or secondary fabric panel.
+`components/home/atelier/looks.ts` maps ten existing collection records. Fabrics opens `/fabrics`, Corporate Uniforms opens `/corporate`, and the other eight styles open `/collections/<slug>`. There is no photo gallery or secondary fabric panel.
 
 The [artwork prompts](atelier-artwork.md) document the original character textures. Runtime assets live in `public/atelier/man/`. The local, git-ignored `build/atelier-source/` folder contains the source atlases and offline geometry and poster scripts. Back up this folder separately for future re-authoring. No offline build tools are needed to serve the checked-in assets.
 

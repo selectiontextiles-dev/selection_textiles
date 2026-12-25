@@ -308,6 +308,6 @@ main form :is(input:not([type=checkbox],[type=radio]),select,textarea) {
   accent-color: #173f35;
 }
 footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   footer a { display: inline-flex; align-items: center; min-height: 40px; }
 }
