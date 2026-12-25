@@ -1,11 +1,6 @@
 .hero {
   --header: 96px;
   --progress: 0;
-  --x: 0;
-  --y: 0;
-  --eye-x: 0;
-  --eye-y: 0;
-  --lean: 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -85,90 +80,22 @@
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  height: min(91%, 67vw);
-  aspect-ratio: 850/980;
+  height: min(95%, 72vw);
+  width: auto;
+  aspect-ratio: 670/860;
 }
 .portrait {
-  rotate: calc(var(--lean) * 0.65deg);
-  transform-origin: 50% 100%;
-  animation: breathe 5.6s ease-in-out infinite paused;
-}
-.hero[data-moving='true'] .portrait,
-.hero[data-moving='true'] .lid path {
-  animation-play-state: running;
+  transition: opacity 0.24s ease;
 }
 .stage canvas {
   opacity: 0;
-  width: auto;
+  transition: opacity 0.24s ease;
 }
 .stage canvas[data-ready] {
   opacity: 1;
 }
 .stage:has(canvas[data-ready]) .portrait {
-  display: none;
-}
-.neck,
-.clothes,
-.outfit,
-.head {
-  position: absolute;
-  width: 100%;
-  top: 0;
-  left: 0;
-}
-.clothes {
-  isolation: isolate;
-  height: 100%;
-}
-.outfit {
-  mix-blend-mode: plus-lighter;
   opacity: 0;
-  transition: opacity 0.56s cubic-bezier(0.37, 0, 0.28, 1);
-}
-.outfit[data-active='true'] {
-  opacity: 1;
-}
-@starting-style {
-  .outfit[data-active='true']:not(:only-child) {
-    opacity: 0;
-  }
-}
-.head {
-  transform-origin: 53% 81%;
-  transform: perspective(650px)
-    translate(calc(var(--x) * 0.75%), calc(var(--y) * 1.1%))
-    rotateY(calc(var(--x) * 11deg)) rotateX(calc(var(--y) * -8deg))
-    rotateZ(calc(var(--x) * 3.2deg));
-}
-.iris {
-  transform: translate(calc(var(--eye-x) * 7px), calc(var(--eye-y) * 4.5px));
-}
-.lid path {
-  transform: translateY(-24px);
-  animation: blink 6.7s linear infinite paused;
-}
-@keyframes blink {
-  0%,
-  36%,
-  39%,
-  93%,
-  96%,
-  100% {
-    transform: translateY(-24px);
-  }
-  37.4%,
-  94.4% {
-    transform: translateY(16px);
-  }
-}
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  46% {
-    transform: scale(1.003, 1.007);
-  }
 }
 .change {
   position: absolute;
@@ -228,7 +155,7 @@
 }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
   .hint {
-    top: 12%;
+    top: max(10%, calc(100% - 123vw));
     right: 4vw;
     max-width: 24vw;
     font-size: 12px;
@@ -272,7 +199,7 @@
     --header: 80px;
     display: flex;
     flex-direction: column;
-    height: max(620px, 100svh);
+    height: max(620px, min(100svh, calc(218px + 141vw)));
     min-height: 0;
   }
   .copy {
@@ -316,7 +243,7 @@
   }
   .portrait,
   .stage canvas {
-    height: min(97%, 153vw);
+    height: min(99%, 141vw);
   }
 }
 @media (min-width: 640px) and (max-aspect-ratio: 1/1),
@@ -339,9 +266,34 @@
     transition: none;
   }
 
-  .shop:hover svg,
-  .head,
-  .iris {
+  .shop:hover svg {
     transform: none;
+  }
+}
+
+@media (min-width: 761px) and (aspect-ratio > 1/1) {
+  .copy h1 {
+    min-height: 2.16em;
+    display: flex;
+    align-items: center;
+  }
+  .description {
+    min-height: 3.2em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-moving='true'] .copy h1 span,
+  .hero[data-moving='true'] .description {
+    animation: enter 0.4s ease-out;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

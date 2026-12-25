@@ -1,94 +1,71 @@
 import { COLLECTIONS_DATA } from '@/lib/data/collections';
 import type { Look } from './Hero';
 
-// Display names can be shorter than the catalogue names. Keep the original
-// route keys and registration offsets for the layered artwork.
-type Style = {
-  name: string;
-  offset: number;
-  sway: number;
-  description: string;
-};
-const styles: Record<string, Style> = {
+type Styling = Pick<Look, 'title' | 'description' | 'sway'>;
+const styles: Record<string, Styling> = {
   'suits-blazers': {
-    name: 'Suits & Blazers',
-    offset: 13,
-    sway: 0.6,
+    title: 'Suits & Blazers',
     description:
       'Stitched to your measurements for work, weddings and receptions.',
+    sway: 0.6,
   },
   sherwanis: {
-    name: 'Sherwanis',
-    offset: -1,
-    sway: 0.4,
+    title: 'Sherwanis',
     description: 'Embroidered sherwanis for the groom and his family.',
+    sway: 0.4,
   },
   'shirts-trousers': {
-    name: 'Shirts & Trousers',
-    offset: 7,
-    sway: 0.8,
+    title: 'Shirts & Trousers',
     description: 'Smart, comfortable shirts and trousers for the office.',
+    sway: 0.8,
   },
   'modi-coats-jackets': {
-    name: 'Modi Jackets',
-    offset: 16,
-    sway: 0.5,
+    title: 'Modi Jackets',
     description: 'Pair a Modi jacket with your favourite kurta or shirt.',
+    sway: 0.5,
   },
   waistcoats: {
-    name: 'Waistcoats',
-    offset: -1,
-    sway: 0.4,
+    title: 'Waistcoats',
     description: 'Wear one over a shirt or as part of a three-piece suit.',
+    sway: 0.4,
   },
   ethnics: {
-    name: 'Kurtas & Ethnic Wear',
-    offset: 7,
-    sway: 0.9,
+    title: 'Kurtas & Ethnic Wear',
     description:
       'Kurta sets and traditional wear for festivals and family functions.',
+    sway: 0.9,
   },
   fabrics: {
-    name: 'Fabrics',
-    offset: 16,
-    sway: 0.5,
+    title: 'Fabrics',
     description: 'Choose suit and shirt fabrics by the metre.',
+    sway: 0.5,
   },
   'polo-t-shirts': {
-    name: 'Polo T-Shirts',
-    offset: -1,
-    sway: 1,
+    title: 'Polo T-Shirts',
     description: 'Collared T-shirts for casual wear and staff uniforms.',
+    sway: 1,
   },
   'sports-wear': {
-    name: 'Sportswear',
-    offset: 7,
-    sway: 1.2,
+    title: 'Sportswear',
     description: 'Tracksuits and sportswear for practice and matches.',
+    sway: 1.2,
   },
   'corporate-uniforms': {
-    name: 'Staff Uniforms',
-    offset: 16,
-    sway: 0.5,
+    title: 'Staff Uniforms',
     description: 'Uniforms for offices, hotels, hospitals and schools.',
+    sway: 0.5,
   },
 };
 
-export const looks: Look[] = COLLECTIONS_DATA.map(({ slug, title }) => {
-  const style = styles[slug];
-  return {
-    slug,
-    title: style?.name ?? title,
-    description: style?.description ?? '',
-    offset: style?.offset ?? 0,
-    sway: style?.sway ?? 0.6,
-    href:
-      slug === 'fabrics'
-        ? '/fabrics'
-        : slug === 'corporate-uniforms'
-          ? '/corporate'
-          : '/collections/' + slug,
-    model:
-      process.env.ATELIER_MODELS === '1' ? '/atelier/' + slug + '.glb' : null,
-  };
-});
+export const looks: Look[] = COLLECTIONS_DATA.map(({ slug }) => ({
+  ...styles[slug],
+  slug,
+  photo: '/atelier/man/' + slug + '.webp',
+  href:
+    slug === 'fabrics'
+      ? '/fabrics'
+      : slug === 'corporate-uniforms'
+        ? '/corporate'
+        : '/collections/' + slug,
+  model: '/atelier/man/' + slug + '.glb',
+}));

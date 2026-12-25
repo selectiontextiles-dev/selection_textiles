@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Hand, MousePointer2 } from 'lucide-react';
-import { Portrait } from './Portrait';
-import { useGaze } from './useGaze';
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './hero.module.css';
 import type { Studio } from './studio';
@@ -12,20 +11,18 @@ export type Look = {
   title: string;
   slug: string;
   href: string;
-  offset: number;
+  photo: string;
   description: string;
   sway: number;
-  model: string | null;
+  model: string;
 };
-
-const clamp = (v: number) => Math.min(1, Math.max(-1, v));
 
 export function AtelierHero({ looks }: { looks: Look[] }) {
   const [look, select] = useState(looks[0]);
   const [visible, show] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [motion, animate] = useState(false);
   const root = useRef<HTMLElement>(null);
-  const gaze = useGaze(root, visible && motion);
   const anchor = useRef<{ x: number; y: number }>();
   const swipe = useRef<{ x: number; y: number }>();
   const swiped = useRef(false);
@@ -34,6 +31,7 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   const [studio, setStudio] = useState<Studio>();
   const pending = useRef<number>();
   const requested = useRef(0);
+  const displayed = useRef(0);
   const revision = useRef(0);
   const lastChange = useRef(0);
   const position = looks.findIndex((item) => item.slug === look.slug);
@@ -44,19 +42,21 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   }
 
   function choose(index: number, automatic = false) {
-    hovering.current = automatic;
+    hovering.current = false;
     cancelHover();
     requested.current = index;
     const id = ++revision.current;
     const next = looks[index];
     if (next.slug === look.slug) return;
-    const image = new Image();
-    image.src = '/atelier/' + next.slug + '.webp';
+    hovering.current = automatic;
+    const image = new window.Image();
+    image.src = next.photo;
     image
       .decode()
       .then(() => {
         if (id === revision.current) {
           hovering.current = false;
+          displayed.current = index;
           lastChange.current = performance.now();
           select(next);
         }
@@ -64,7 +64,7 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
       .catch(() => {
         if (id === revision.current) {
           hovering.current = false;
-          requested.current = position;
+          requested.current = displayed.current;
         }
       });
   }
@@ -82,7 +82,7 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     cancelHover();
     if (hovering.current) {
       ++revision.current;
-      requested.current = position;
+      requested.current = displayed.current;
       hovering.current = false;
     }
   }
@@ -90,20 +90,25 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   useEffect(() => {
     const el = root.current!;
     const query = matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => animate(!query.matches);
+    const update = () => {
+      if (query.matches) pausePreview();
+      animate(!query.matches);
+    };
     update();
     query.addEventListener('change', update);
     const observer = new IntersectionObserver(([entry]) => {
       show(entry.isIntersecting);
+      if (entry.isIntersecting) setEntered(true);
       if (!entry.isIntersecting) {
-        anchor.current = undefined;
-        cancelHover();
+        pausePreview();
       }
     });
     observer.observe(el);
+    window.addEventListener('blur', pausePreview);
     return () => {
       ++revision.current;
       observer.disconnect();
+      window.removeEventListener('blur', pausePreview);
       query.removeEventListener('change', update);
       cancelHover();
     };
@@ -127,43 +132,30 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     return () => window.removeEventListener('scroll', scroll);
   }, [visible, motion]);
 
-  function neutral() {
-    pausePreview();
-    gaze.current(0, 0);
-  }
-
-  function track(event: React.PointerEvent<HTMLElement>) {
+  function track(event: React.PointerEvent<HTMLDivElement>) {
     if (!visible || !motion || event.pointerType === 'touch') return;
     const box = event.currentTarget.getBoundingClientRect();
-    gaze.current(
-      clamp((event.clientX - box.left - box.width / 2) / (box.width * 0.42)),
-      clamp((event.clientY - box.top - box.height * 0.4) / (box.height * 0.38)),
-    );
-
-    if (
-      (event.target as Element).closest('[data-copy]') ||
-      (box.width > box.height && event.clientX - box.left < box.width * 0.31)
-    ) {
+    // Looking towards the collection link must not change its destination.
+    if (box.width > box.height && event.clientX - box.left < box.width * 0.31) {
       pausePreview();
       return;
     }
-
     // Measure travel from the last intentional movement, not individual events.
-    // A small movement still drives the eyes without changing the garment.
+    // Small movements turn the head and eyes without skipping a look.
     const point = { x: event.clientX, y: event.clientY };
     const start = anchor.current;
     if (
       !start ||
       hovering.current ||
       pending.current !== undefined ||
-      performance.now() - lastChange.current < 420
+      performance.now() - lastChange.current < 680
     ) {
       anchor.current = point;
       return;
     }
     const dx = point.x - start.x,
       dy = point.y - start.y;
-    if (Math.hypot(dx, dy) < Math.min(115, Math.max(55, box.width * 0.075)))
+    if (Math.hypot(dx, dy) < Math.min(165, Math.max(80, box.width * 0.105)))
       return;
     anchor.current = point;
     // A return sweep should show another outfit, not undo the previous one.
@@ -176,7 +168,7 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     step(event.key === 'ArrowRight' ? 1 : -1);
   }
 
-  const enabled = !!look.model && motion && visible;
+  const enabled = motion && entered;
   useEffect(() => {
     const nav = navigator as Navigator & {
       connection?: { saveData: boolean };
@@ -209,6 +201,10 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   }, [enabled]);
 
   useEffect(() => {
+    studio?.setVisible(visible);
+  }, [studio, visible]);
+
+  useEffect(() => {
     if (enabled) void studio?.dress(look);
   }, [look, enabled, studio]);
 
@@ -218,23 +214,21 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
       aria-label="Menswear lookbook"
       className={styles.hero}
       data-moving={motion && visible}
-      onPointerMove={track}
       onKeyDown={navigate}
-      onPointerLeave={neutral}
-      onPointerCancel={neutral}
     >
       <div
         className={styles.copy}
-        data-copy=""
         onPointerEnter={pausePreview}
         onFocus={pausePreview}
       >
         <div>
-          <p className={styles.label}>Menswear · Bengaluru</p>
+          <p className={styles.label}>Bengaluru · Menswear</p>
           <h1 aria-live="polite" aria-atomic="true">
-            {look.title}
+            <span key={look.slug}>{look.title}</span>
           </h1>
-          <p className={styles.description}>{look.description}</p>
+          <p key={look.slug} className={styles.description}>
+            {look.description}
+          </p>
         </div>
         <Link
           className={styles.shop}
@@ -248,11 +242,22 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
           <ArrowRight size={18} aria-hidden />
         </Link>
       </div>
-      <div className={styles.stage}>
-        <div aria-hidden="true">
-          <Portrait look={look} motion={motion} />
-          <canvas ref={canvas} />
-        </div>
+      <div
+        className={styles.stage}
+        onPointerMove={track}
+        onPointerLeave={pausePreview}
+        onPointerCancel={pausePreview}
+      >
+        <Image
+          className={styles.portrait}
+          src={look.photo}
+          alt=""
+          width={804}
+          height={1032}
+          unoptimized
+          priority={position === 0}
+        />
+        <canvas ref={canvas} aria-hidden="true" />
         <button
           className={styles.change}
           type="button"

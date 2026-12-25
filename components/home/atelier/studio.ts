@@ -5,23 +5,21 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { Look } from './Hero';
 
 function release(group: T.Object3D) {
+  const materials = new Set<T.Material>();
   group.traverse((node) => {
     if (!(node instanceof T.Mesh)) return;
     node.geometry.dispose();
-    if (node instanceof T.SkinnedMesh) node.skeleton.dispose();
-    for (const material of [node.material].flat()) {
-      for (const value of Object.values(material)) {
-        if (value instanceof T.Texture) {
-          value.image?.close?.();
-          value.dispose();
-        }
-      }
-      material.dispose();
-    }
+    for (const material of [node.material].flat()) materials.add(material);
+  });
+  materials.forEach((material) => {
+    if (material instanceof T.MeshBasicMaterial) material.map?.dispose();
+    material.dispose();
   });
   group.removeFromParent();
 }
 
+// The chest, neck, head and eye pivots are authored in the base GLB.
+// Garments share the same chest pivot and never replace the face.
 export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -30,66 +28,54 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   });
   const basis = new KTX2Loader()
     .setTranscoderPath('/atelier/basis/')
+    .setWorkerLimit(2)
     .detectSupport(renderer);
   const loader = new GLTFLoader()
     .setKTX2Loader(basis)
     .setMeshoptDecoder(MeshoptDecoder);
   const scene = new T.Scene();
-  const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-  camera.position.z = 4;
+  const camera = new T.OrthographicCamera(-335, 335, 0, -860, 1, 2400);
+  camera.position.z = 1200;
   const mobile = matchMedia('(pointer: coarse)').matches;
   const interval = 1000 / (mobile ? 30 : 60);
-  let ratio = Math.min(devicePixelRatio, mobile ? 1.15 : 1.6);
+  const maxRatio = Math.min(devicePixelRatio, mobile ? 1.45 : 1.8);
+  let ratio = maxRatio,
+    slow = 0,
+    last = 0,
+    frame = 0,
+    version = 0,
+    disposed = false;
+  const height = { value: 1 };
+  const progress = { value: 1.02 };
   function resize() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
-    camera.top = Math.max(1, (0.75 * h) / w);
-    camera.bottom = -camera.top;
-    camera.right = (camera.top * w) / h;
-    camera.left = -camera.right;
-    camera.position.y = camera.top - 1;
-    camera.updateProjectionMatrix();
+    height.value = canvas.height;
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
-  let dead = false,
-    version = 0,
-    frame = 0,
-    last = 0,
-    blink = 0,
-    slow = 0;
+
   let x = 0,
     y = 0,
     smile = 0,
-    sway = 0;
-  let outfit: T.Group | undefined;
-  let chestY = 0;
-  const base = loader.loadAsync('/atelier/base.glb').then(({ scene: body }) => {
-    if (dead) {
-      release(body);
-      return;
-    }
-    chestY = body.getObjectByName('Chest')?.position.y ?? 0;
-    scene.add(body);
-    return body;
-  });
+    blinkAt = performance.now() + 3100;
   function point(e: PointerEvent) {
-    const rect = root.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     x = T.MathUtils.clamp(
-      (2 * (e.clientX - rect.left)) / rect.width - 1,
+      (e.clientX - rect.left - rect.width * 0.5) / (root.clientWidth * 0.4),
       -1,
       1,
     );
     y = T.MathUtils.clamp(
-      (2 * (e.clientY - rect.top)) / rect.height - 1,
+      (e.clientY - rect.top - rect.height * 0.2) / (rect.height * 0.63),
       -1,
       1,
     );
-    smile = 1;
+    smile = Math.max(0, 1 - Math.hypot(x, y) * 0.82);
   }
   function reset() {
     x = y = smile = 0;
@@ -97,96 +83,165 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   root.addEventListener('pointermove', point);
   root.addEventListener('pointerleave', reset);
   root.addEventListener('pointercancel', reset);
-  function hide() {
-    delete canvas.dataset.ready;
-    cancelAnimationFrame(frame);
-  }
-  canvas.addEventListener('webglcontextlost', hide);
+  window.addEventListener('blur', reset);
 
-  async function dress(look: Look) {
-    const id = ++version;
-    hide();
-    if (outfit) {
-      release(outfit);
-      outfit = undefined;
-    }
-    try {
-      const body = await base;
-      if (dead || !body || id !== version || !look.model) return;
-      const { scene: garment } = await loader.loadAsync(look.model);
-      if (id !== version) {
-        release(garment);
+  const base = loader
+    .loadAsync('/atelier/man/base.glb')
+    .then(({ scene: body }) => {
+      if (disposed) {
+        release(body);
         return;
       }
-      outfit = garment;
-      scene.add(garment);
-      const bones = new Map<string, T.Bone>();
-      body.traverse((n) => {
-        if (n instanceof T.Bone) bones.set(n.name, n);
-      });
-      garment.traverse((n) => {
-        if (n instanceof T.SkinnedMesh) {
-          n.skeleton.bones = n.skeleton.bones.map(
-            (b) => bones.get(b.name) ?? b,
-          );
-        }
-      });
-      const face = body.getObjectByName('Face') as T.Mesh;
-      const joints = ['Chest', 'Neck', 'Head', 'Eye_L', 'Eye_R', 'Lapel'].map(
-        (name) => bones.get(name),
-      );
-      const morph = (name: string, target: number, k: number) => {
-        const i = face?.morphTargetDictionary?.[name],
-          a = face?.morphTargetInfluences;
-        if (i !== undefined && a) a[i] += (target - a[i]) * k;
+      scene.add(body);
+      const joint = (name: string) => body.getObjectByName(name)!;
+      return {
+        chest: joint('Chest'),
+        neck: joint('Neck'),
+        head: joint('Head'),
+        eyes: [joint('Eye_L'), joint('Eye_R')],
+        face: joint('Face') as T.Mesh,
       };
+    })
+    .catch(() => undefined);
+
+  type Outfit = { group: T.Group; cloth: T.Mesh; side: { value: number } };
+  let current: Outfit | undefined, old: Outfit | undefined;
+  let start = 0,
+    sway = 0;
+  let visible = true;
+  let draw: FrameRequestCallback | undefined;
+
+  // One moving seam divides the two outfits, avoiding a second figure or doubled hands.
+  function prepare(group: T.Group): Outfit {
+    const cloth = group.getObjectByName('Garment') as T.Mesh;
+    const material = cloth.material as T.MeshBasicMaterial;
+    const side = { value: 1 };
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, { height, progress, side });
+      shader.fragmentShader =
+        'uniform float height, progress, side;\n' +
+        shader.fragmentShader.replace(
+          '#include <alphatest_fragment>',
+          `
+        #include <alphatest_fragment>
+        float distanceToSeam=progress-(1.0-gl_FragCoord.y/height);
+        if(distanceToSeam*side<0.0) discard;
+        float glint=1.0-smoothstep(0.0,0.003,abs(distanceToSeam));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,.67,.24),glint*.85);
+        `,
+        );
+    };
+    group.position.y = 815;
+    return { group, cloth, side };
+  }
+
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    draw = undefined;
+    delete canvas.dataset.ready;
+  }
+  canvas.addEventListener('webglcontextlost', hide);
+  async function dress(look: Look) {
+    const id = ++version;
+    try {
+      const [{ scene: garment }, rig] = await Promise.all([
+        loader.loadAsync(look.model),
+        base,
+      ]);
+      if (disposed || id !== version || !rig) {
+        release(garment);
+        if (!disposed && id === version && !rig) hide();
+        return;
+      }
+      if (old) release(old.group);
+      old = current;
+      if (old) old.side.value = -1;
+      progress.value = old ? 0 : 1.02;
+      current = prepare(garment);
+      rig.chest.add(garment);
+      start = performance.now();
       sway = look.sway;
-      blink = performance.now() + 2200;
-      const tick = (t: number) => {
+      const { chest, neck, head, eyes, face } = rig;
+      const weights = face.morphTargetInfluences!;
+      const { Blink, Smile } = face.morphTargetDictionary!;
+      const tick = (now: number) => {
+        if (disposed || !visible || !current) return;
         frame = requestAnimationFrame(tick);
-        const dt = t - last;
+        const dt = now - last;
         if (dt < interval - 1) return;
-        last = t - Math.max(0, Math.min(interval - 1, dt - interval));
-        slow = dt > interval * 1.5 ? slow + 1 : Math.max(0, slow - 1);
-        if (slow > 25 && ratio > 0.8) {
-          ratio = Math.max(0.8, ratio - 0.2);
+        last = now - Math.min(Math.max(dt - interval, 0), interval - 1);
+        slow = dt > interval * 1.6 ? slow + 1 : Math.max(0, slow - 1);
+        if (slow >= 24 && ratio > 0.85) {
+          ratio = Math.max(0.85, ratio - 0.18);
           slow = 0;
           resize();
         }
-        const k = 1 - Math.exp(-dt / 125);
-        joints.forEach((bone, i) => {
-          if (!bone) return;
-          const limit = [0.045, 0.06, 0.16, 0.17, 0.17, 0.035 * sway][i];
-          bone.rotation.y += (x * limit - bone.rotation.y) * k;
-          bone.rotation.x += (y * limit * 0.55 - bone.rotation.x) * k;
-        });
-        if (joints[0])
-          joints[0].position.y = chestY + Math.sin(t * 0.00165) * 0.005;
-        if (t > blink + 165) blink = t + 2100 + Math.random() * 3600;
-        morph('Blink', Math.max(0, 1 - Math.abs(t - blink - 75) / 75), 1);
-        morph('Smile', smile * 0.45, k);
-        renderer.render(scene, camera);
-        if (renderer.info.render.triangles > 45000) {
-          hide();
-          return;
+        const ease = (ms: number) => 1 - Math.exp(-Math.min(dt, 64) / ms);
+        function turn(
+          node: T.Object3D,
+          yaw: number,
+          pitch: number,
+          ms: number,
+        ) {
+          node.rotation.y += (x * yaw - node.rotation.y) * ease(ms);
+          node.rotation.x += (y * pitch - node.rotation.x) * ease(ms);
         }
-        if (!canvas.hasAttribute('data-ready')) canvas.dataset.ready = '';
+        for (const eye of eyes) turn(eye, 0.19, 0.105, 55);
+        turn(head, 0.143, 0.075, 168);
+        turn(neck, 0.032, 0.015, 205);
+        turn(chest, 0.037, 0.004, 265);
+        head.rotation.z += (-x * 0.035 - head.rotation.z) * ease(218);
+        const breath = Math.sin(now * 0.00148);
+        chest.scale.y = 1 + 0.003 * breath;
+        chest.position.y = -815 + breath * 0.7;
+        if (now > blinkAt + 175) blinkAt = now + 2600 + Math.random() * 3600;
+        weights[Blink] = Math.max(0, 1 - Math.abs(now - blinkAt - 80) / 80);
+        weights[Smile] += (smile * 0.92 - weights[Smile]) * ease(235);
+        if (current.cloth.morphTargetInfluences)
+          current.cloth.morphTargetInfluences[0] =
+            (0.36 + 0.32 * breath + 0.3 * x) * sway;
+        if (old) {
+          const t = Math.min(1, Math.max(0, now - start) / 570);
+          progress.value = 0.26 + 0.76 * t * t * (3 - 2 * t);
+          if (t === 1) {
+            release(old.group);
+            old = undefined;
+            progress.value = 1.02;
+          }
+        }
+        renderer.render(scene, camera);
+        if (canvas.dataset.ready !== look.slug)
+          canvas.dataset.ready = look.slug;
       };
-      frame = requestAnimationFrame(tick);
+      cancelAnimationFrame(frame);
+      draw = tick;
+      if (visible) frame = requestAnimationFrame(tick);
     } catch {
       if (id === version) hide();
     }
   }
   return {
     dress,
+    setVisible(next: boolean) {
+      if (visible === next) return;
+      visible = next;
+      if (visible && draw) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        cancelAnimationFrame(frame);
+        reset();
+      }
+    },
     dispose() {
-      dead = true;
-      version++;
+      disposed = true;
+      ++version;
       hide();
       observer.disconnect();
       root.removeEventListener('pointermove', point);
       root.removeEventListener('pointerleave', reset);
       root.removeEventListener('pointercancel', reset);
+      window.removeEventListener('blur', reset);
       canvas.removeEventListener('webglcontextlost', hide);
       release(scene);
       basis.dispose();
