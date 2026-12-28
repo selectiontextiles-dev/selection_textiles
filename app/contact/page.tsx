@@ -1,423 +1,18 @@
-'use client';
-
-import React, { useState, useEffect, Suspense } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { Section } from '@/components/layout/section';
+import React, { Suspense } from 'react';
+import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react';
+import { ContactForm } from '@/components/contact/ContactForm';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  MapPin,
-  Phone,
-  Mail,
-  CheckCircle2,
-  ArrowUpRight,
-  Navigation,
-  Layers,
-  Shirt,
-  Calendar,
-  Ruler,
-  RotateCcw,
-  MessageCircle,
-} from 'lucide-react';
-import { openWhatsApp, SELECTION_TEXTILES_DISPLAY_PHONE } from '@/lib/whatsapp';
+import { Section } from '@/components/layout/section';
+import { pageMetadata } from '@/lib/metadata';
+import { SITE } from '@/lib/site';
 
-function ContactFormInner() {
-  const searchParams = useSearchParams();
-
-  // Read search parameters passed from pages, collections, or 3D Garment Studio
-  const sourceParam = searchParams.get('source');
-  const occasionParam = searchParams.get('occasion') || '';
-  const garmentParam = searchParams.get('garment') || '';
-  const itemParam = searchParams.get('item') || '';
-  const collectionParam = searchParams.get('collection') || '';
-  const fabricParam = searchParams.get('fabric') || '';
-  const tailoringParam = searchParams.get('tailoring') || '';
-  const requirementParam = searchParams.get('requirement') || '';
-  const serviceParam = searchParams.get('service') || '';
-
-  const activeItem = itemParam || garmentParam || collectionParam;
-  const hasItemSelection = Boolean(
-    activeItem || occasionParam || fabricParam || tailoringParam || requirementParam || serviceParam
-  );
-
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    requirementType: 'tailoring_menswear',
-    notes: '',
-  });
-
-  // Pre-fill state when search parameters are present
-  useEffect(() => {
-    if (hasItemSelection) {
-      const combined = `${activeItem} ${garmentParam} ${collectionParam} ${fabricParam} ${tailoringParam} ${requirementParam} ${serviceParam}`.toLowerCase();
-      let derivedReqType = 'tailoring_menswear';
-
-      if (
-        requirementParam === 'sherwanis_occasionwear' ||
-        combined.includes('sherwani') ||
-        combined.includes('occasion') ||
-        combined.includes('wedding') ||
-        combined.includes('kurta') ||
-        combined.includes('bandhgala') ||
-        combined.includes('indo-western') ||
-        combined.includes('ceremonial')
-      ) {
-        derivedReqType = 'sherwanis_occasionwear';
-      } else if (
-        requirementParam === 'corporate_uniforms' ||
-        combined.includes('uniform') ||
-        combined.includes('corporate') ||
-        combined.includes('workplace') ||
-        combined.includes('fleet')
-      ) {
-        derivedReqType = 'corporate_uniforms';
-      } else if (
-        requirementParam === 'fabrics_wholesale_retail' ||
-        combined.includes('fabric') ||
-        combined.includes('cloth') ||
-        combined.includes('textile') ||
-        combined.includes('scabal') ||
-        combined.includes('loro piana') ||
-        combined.includes('wool') ||
-        combined.includes('silk') ||
-        combined.includes('linen') ||
-        combined.includes('wholesale') ||
-        combined.includes('retail')
-      ) {
-        derivedReqType = 'fabrics_wholesale_retail';
-      } else if (
-        requirementParam === 'showroom_visit' ||
-        combined.includes('showroom') ||
-        combined.includes('visit') ||
-        combined.includes('consultation')
-      ) {
-        derivedReqType = 'showroom_visit';
-      } else {
-        derivedReqType = 'tailoring_menswear';
-      }
-
-      const notesLines: string[] = [];
-      if (activeItem) {
-        notesLines.push(`Enquiry for: ${activeItem}`);
-      }
-      if (garmentParam && garmentParam !== activeItem) {
-        notesLines.push(`• Garment: ${garmentParam}`);
-      }
-      if (collectionParam && collectionParam !== activeItem) {
-        notesLines.push(`• Collection: ${collectionParam}`);
-      }
-      if (fabricParam) {
-        notesLines.push(`• Fabric / Cloth: ${fabricParam}`);
-      }
-      if (tailoringParam) {
-        notesLines.push(`• Tailoring & Craftsmanship: ${tailoringParam}`);
-      }
-      if (occasionParam) {
-        notesLines.push(`• Occasion / Event: ${occasionParam}`);
-      }
-      if (serviceParam) {
-        notesLines.push(`• Service Requested: ${serviceParam}`);
-      }
-      notesLines.push('\nPlease share fabric swatch availability, bespoke pricing, and consultation scheduling.');
-
-      setFormData((prev) => ({
-        ...prev,
-        requirementType: derivedReqType,
-        notes: notesLines.join('\n'),
-      }));
-    }
-  }, [
-    hasItemSelection,
-    activeItem,
-    garmentParam,
-    collectionParam,
-    occasionParam,
-    fabricParam,
-    tailoringParam,
-    requirementParam,
-    serviceParam,
-  ]);
-
-  const composeWhatsAppMessage = () => {
-    const reqLabels: Record<string, string> = {
-      tailoring_menswear: "Made-to-Measure Tailoring (Suits, Blazers, Shirts, Trousers)",
-      sherwanis_occasionwear: "Occasionwear & Wedding Regalia (Sherwanis, Bandhgalas, Kurtas)",
-      fabrics_wholesale_retail: "Fabrics & Cloth (Raymond, Linen Club, Mill Cottons, Italian)",
-      corporate_uniforms: "Corporate & Workplace Uniforms (Bulk Fleet)",
-      showroom_visit: "Showroom Consultation & Cloth Bench Visit",
-    };
-
-    const lines = [
-      `*Selection Textiles — Showroom Enquiry*`,
-      `• *Name:* ${formData.fullName.trim()}`,
-      `• *Phone:* ${formData.phone.trim()}`,
-      formData.email.trim() ? `• *Email:* ${formData.email.trim()}` : null,
-      `• *Requirement:* ${reqLabels[formData.requirementType] || formData.requirementType}`,
-      formData.notes.trim() ? `• *Details / Notes:*\n${formData.notes.trim()}` : null,
-      `\nHello Selection Textiles Team, I am submitting my requirement from the website. Please assist me with fabric availability, custom tailoring consultation, and pricing.`,
-    ].filter(Boolean);
-
-    return lines.join('\n');
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phone.trim()) return;
-
-    const message = composeWhatsAppMessage();
-    openWhatsApp(message);
-    setSubmitted(true);
-  };
-
-  const handleClearPreFill = () => {
-    setFormData((prev) => ({
-      ...prev,
-      requirementType: 'tailoring_menswear',
-      notes: '',
-    }));
-  };
-
-  return (
-    <div className="bg-surface border border-border rounded-2xl p-7 sm:p-9 shadow-soft">
-      {submitted ? (
-        <div className="py-12 text-center flex flex-col items-center animate-in fade-in duration-300">
-          <div className="w-14 h-14 rounded-full bg-forest/15 border border-forest/30 flex items-center justify-center text-forest mb-5">
-            <CheckCircle2 className="w-7 h-7" />
-          </div>
-          <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal mb-2">
-            Enquiry Dispatched to WhatsApp
-          </h3>
-          <p className="text-xs sm:text-sm text-muted font-sans max-w-md mb-4 leading-relaxed">
-            Thank you, {formData.fullName}. Your enquiry details have been routed directly to Selection Textiles on WhatsApp ({SELECTION_TEXTILES_DISPLAY_PHONE}).
-          </p>
-
-          {hasItemSelection && (
-            <div className="p-4 rounded-xl border border-accent/30 bg-surface-muted max-w-md text-left text-xs font-sans mb-6">
-              <span className="text-[10px] uppercase tracking-wider text-accent font-medium block mb-2">
-                Captured Requirement Details
-              </span>
-              {activeItem && <p className="text-foreground"><strong>Item / Collection:</strong> {activeItem}</p>}
-              {occasionParam && <p className="text-foreground"><strong>Occasion:</strong> {occasionParam}</p>}
-              {fabricParam && <p className="text-foreground"><strong>Fabric:</strong> {fabricParam}</p>}
-              {tailoringParam && <p className="text-foreground"><strong>Tailoring:</strong> {tailoringParam}</p>}
-            </div>
-          )}
-
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md mt-2">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => openWhatsApp(composeWhatsAppMessage())}
-              className="w-full gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white"
-            >
-              <MessageCircle className="w-4 h-4 fill-white text-transparent" />
-              <span>Open WhatsApp Chat Again</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setSubmitted(false)}
-              className="w-full"
-            >
-              Submit Another Enquiry
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <span className="text-xs uppercase tracking-wider text-accent font-sans font-medium block mb-1">
-                Direct Showroom Enquiry
-              </span>
-              <h3 className="font-serif text-2xl text-foreground font-normal">
-                Send an Enquiry
-              </h3>
-            </div>
-            {hasItemSelection && (
-              <Badge variant="accent" size="sm" className="shadow-sm">
-                <span>Enquiry Pre-Filled</span>
-              </Badge>
-            )}
-          </div>
-
-          {/* Dedicated Pre-Fill Highlight Card from selection */}
-          {hasItemSelection && (
-            <div className="p-4 rounded-xl border border-accent/40 bg-surface-muted/90 flex flex-col gap-2.5 animate-in fade-in duration-300">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-sans uppercase tracking-wider text-accent font-medium flex items-center">
-                  Selected Item & Requirement Details
-                </span>
-                <button
-                  type="button"
-                  onClick={handleClearPreFill}
-                  className="text-[10px] text-muted hover:text-foreground font-sans inline-flex items-center gap-1 transition-colors"
-                >
-                  <RotateCcw className="w-2.5 h-2.5" />
-                  <span>Clear Selection</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-sans">
-                {activeItem && (
-                  <div className="p-2 rounded-lg bg-surface border border-border">
-                    <span className="text-[9px] uppercase tracking-wider text-muted block flex items-center gap-1">
-                      <Shirt className="w-3 h-3 text-accent" />
-                      Item / Collection
-                    </span>
-                    <span className="font-medium text-foreground text-[11px] mt-0.5 block truncate" title={activeItem}>
-                      {activeItem}
-                    </span>
-                  </div>
-                )}
-                {occasionParam && (
-                  <div className="p-2 rounded-lg bg-surface border border-border">
-                    <span className="text-[9px] uppercase tracking-wider text-muted block flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-accent" />
-                      Occasion
-                    </span>
-                    <span className="font-medium text-foreground text-[11px] mt-0.5 block truncate" title={occasionParam}>
-                      {occasionParam}
-                    </span>
-                  </div>
-                )}
-                {fabricParam && (
-                  <div className="p-2 rounded-lg bg-surface border border-border">
-                    <span className="text-[9px] uppercase tracking-wider text-muted block flex items-center gap-1">
-                      <Layers className="w-3 h-3 text-accent" />
-                      Fabric
-                    </span>
-                    <span className="font-medium text-foreground text-[11px] mt-0.5 block truncate" title={fabricParam}>
-                      {fabricParam}
-                    </span>
-                  </div>
-                )}
-                {tailoringParam && (
-                  <div className="p-2 rounded-lg bg-surface border border-border">
-                    <span className="text-[9px] uppercase tracking-wider text-muted block flex items-center gap-1">
-                      <Ruler className="w-3 h-3 text-accent" />
-                      Tailoring
-                    </span>
-                    <span className="font-medium text-foreground text-[11px] mt-0.5 block truncate" title={tailoringParam}>
-                      {tailoringParam}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] text-muted pt-1">
-                <span>The details below have been pre-filled for your enquiry.</span>
-                <Link href="/collections" className="text-accent hover:underline inline-flex items-center gap-0.5">
-                  <span>Explore Collections</span>
-                  <ArrowUpRight className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-full-name" className="text-xs text-foreground font-sans font-medium">
-                Full Name *
-              </label>
-              <input
-                id="contact-full-name"
-                type="text"
-                required
-                value={formData.fullName}
-                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                placeholder="e.g. Ramesh Kumar"
-                className="h-11 px-4 text-xs bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent/50"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-phone" className="text-xs text-foreground font-sans font-medium">
-                Phone Number *
-              </label>
-              <input
-                id="contact-phone"
-                type="tel"
-                required
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="+91-86604 51300"
-                className="h-11 px-4 text-xs bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent/50"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-email" className="text-xs text-foreground font-sans font-medium">
-                Email Address *
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="yourname@domain.com"
-                className="h-11 px-4 text-xs bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent/50"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-req-type" className="text-xs text-foreground font-sans font-medium">
-                Primary Area of Requirement
-              </label>
-              <select
-                id="contact-req-type"
-                value={formData.requirementType}
-                onChange={(e) => setFormData({ ...formData, requirementType: e.target.value })}
-                className="h-11 px-3 text-xs bg-surface-muted border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
-              >
-                <option value="tailoring_menswear">Made-to-Measure Tailoring & Menswear</option>
-                <option value="sherwanis_occasionwear">Sherwanis & Traditional Occasionwear</option>
-                <option value="fabrics_wholesale_retail">Fabric Curation (Wholesale / Retail)</option>
-                <option value="corporate_uniforms">Corporate Uniforms / Workplace Fleet</option>
-                <option value="showroom_visit">Showroom Visit / Consultation</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="contact-notes" className="text-xs text-foreground font-sans font-medium flex items-center justify-between">
-              <span>Requirement Details</span>
-              {hasItemSelection && (
-                <span className="text-[10px] text-accent font-normal">Pre-filled with your selections</span>
-              )}
-            </label>
-            <textarea
-              id="contact-notes"
-              rows={4}
-              value={formData.notes}
-              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Provide details about your tailoring requirement, fabric preference, or corporate uniform inquiry..."
-              className="p-4 text-xs bg-surface-muted border border-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent/50 resize-none font-sans"
-            />
-          </div>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            className="w-full text-xs uppercase tracking-widest-editorial py-4 mt-2 gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white shadow-soft"
-          >
-            <MessageCircle className="w-4 h-4 fill-white text-transparent" />
-            <span>{hasItemSelection ? 'Submit Bespoke Enquiry via WhatsApp' : 'Submit Enquiry via WhatsApp'}</span>
-          </Button>
-        </form>
-      )}
-    </div>
-  );
-}
+export const metadata = pageMetadata({
+  title: 'Contact, Directions & Showroom Hours',
+  description:
+    'Visit Selection Textiles at 16-17 D. Rangaiah Complex, B.V.K. Iyengar Road, Bengaluru 560053. Call +91 86604 51300 or send a WhatsApp enquiry. Open all week.',
+  path: '/contact',
+  image: '/images/pages/contact-hero.webp',
+});
 
 export default function ContactPage() {
   return (
@@ -436,15 +31,15 @@ export default function ContactPage() {
           {/* Left Info Column */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
-              <h3 className="font-serif text-3xl text-foreground font-normal">
+              <h2 className="font-serif text-3xl text-foreground font-normal">
                 Selection Textiles
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-muted font-sans mt-3 leading-relaxed">
                 Textile retailer, wholesaler, and uniform supplier located in the heart of Bengaluru&apos;s historic commercial district.
               </p>
             </div>
 
-            <div className="flex flex-col gap-5 pt-5 border-t border-border text-xs font-sans">
+            <div className="flex flex-col gap-5 pt-5 border-t border-border text-sm font-sans">
               {/* Address */}
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
@@ -456,10 +51,10 @@ export default function ContactPage() {
                     Bengaluru – 560053, Karnataka, India
                   </p>
                   <a
-                    href="https://maps.google.com/?q=B.V.K.+Iyengar+Road+Bengaluru+560053"
+                    href={SITE.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-accent hover:underline text-[11px] font-medium mt-2"
+                    className="inline-flex items-center gap-1.5 min-h-9 text-accent hover:underline text-sm font-medium mt-1"
                   >
                     <Navigation className="w-3 h-3" />
                     <span>Get Directions</span>
@@ -472,21 +67,19 @@ export default function ContactPage() {
                 <Phone className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-foreground">Telephone Contact</p>
-                  <p className="text-muted mt-0.5">Mobile: +91-86604 51300</p>
-                  <p className="text-muted">Landline: 080-41264992</p>
-                  <div className="flex flex-wrap items-center gap-3 mt-2">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4">
                     <a
-                      href="tel:+918660451300"
-                      className="inline-flex items-center gap-1 text-accent text-[11px] font-medium hover:underline"
+                      href={SITE.mobile.href}
+                      className="inline-flex min-h-9 items-center gap-1 text-accent text-sm font-medium hover:underline"
                     >
-                      <span>Call +91-86604 51300</span>
+                      <span>{SITE.mobile.display}</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                     <a
-                      href="tel:+9108041264992"
-                      className="inline-flex items-center gap-1 text-accent text-[11px] font-medium hover:underline"
+                      href={SITE.landline.href}
+                      className="inline-flex min-h-9 items-center gap-1 text-accent text-sm font-medium hover:underline"
                     >
-                      <span>Call 080-41264992</span>
+                      <span>{SITE.landline.display}</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
@@ -498,16 +91,31 @@ export default function ContactPage() {
                 <Mail className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-foreground">Email Addresses</p>
-                  <p className="text-muted mt-0.5">selection.textiles@gmail.com</p>
+                  <p className="text-muted mt-0.5">{SITE.email}</p>
                   <p className="text-muted">info@selectiontextiles.com</p>
                   <a
-                    href="mailto:selection.textiles@gmail.com"
-                    className="inline-flex items-center gap-1 text-accent text-[11px] font-medium hover:underline mt-2"
+                    href={`mailto:${SITE.email}`}
+                    className="inline-flex min-h-9 items-center gap-1 text-accent text-sm font-medium hover:underline mt-2"
                   >
                     <span>Send Email</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 text-sm">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <div>
+                <p className="font-medium text-foreground">Showroom Hours</p>
+                <dl className="mt-1 grid grid-cols-[auto_auto] gap-x-5 gap-y-0.5 text-muted">
+                  {SITE.hours.map(({ days, time }) => (
+                    <React.Fragment key={days}>
+                      <dt>{days}</dt>
+                      <dd>{time}</dd>
+                    </React.Fragment>
+                  ))}
+                </dl>
               </div>
             </div>
 
@@ -518,13 +126,13 @@ export default function ContactPage() {
               </span>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <a
-                  href="tel:+918660451300"
+                  href={SITE.mobile.href}
                   className="p-2.5 rounded-lg border border-border bg-surface text-center font-medium hover:border-accent transition-colors"
                 >
                   Call Now
                 </a>
                 <a
-                  href="mailto:selection.textiles@gmail.com"
+                  href={`mailto:${SITE.email}`}
                   className="p-2.5 rounded-lg border border-border bg-surface text-center font-medium hover:border-accent transition-colors"
                 >
                   Email Us
@@ -543,7 +151,7 @@ export default function ContactPage() {
                 </div>
               }
             >
-              <ContactFormInner />
+              <ContactForm />
             </Suspense>
           </div>
         </div>
@@ -555,7 +163,7 @@ export default function ContactPage() {
         variant="surface"
         hasTopDivider
         containerSize="wide"
-        title="Find Selection Textiles on Google Maps."
+        title="Find Us on Google Maps"
         description="Visit our landmark showroom on B.V.K. Iyengar Road in Bengaluru. Experience the suiting, shirting, and bespoke cuts in person."
       >
         <div className="flex flex-col gap-6">
@@ -572,7 +180,7 @@ export default function ContactPage() {
 
             <div className="flex items-center gap-2">
               <a
-                href="https://maps.google.com/?q=Selection+Textiles+B.V.K.+Iyengar+Road+Bengaluru"
+                href={SITE.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-xs font-sans font-medium hover:bg-accent/90 transition-colors shadow-soft"
@@ -582,7 +190,7 @@ export default function ContactPage() {
                 <ArrowUpRight className="w-3 h-3 ml-0.5" />
               </a>
               <a
-                href="tel:+918660451300"
+                href={SITE.mobile.href}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border bg-surface text-xs font-sans font-medium text-foreground hover:bg-surface-muted transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-accent" />

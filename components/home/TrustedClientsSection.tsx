@@ -86,14 +86,15 @@ export function TrustedClientsSection() {
                     src={brand.logo}
                     alt={brand.name}
                     fill
-                    unoptimized
+                    quality={85}
+                    sizes="(max-width: 639px) 40vw, 240px"
                     className="object-contain"
                   />
                 </div>
                 <span className="text-[11px] font-sans font-semibold text-neutral-800 tracking-tight">
                   {brand.name}
                 </span>
-                <span className="text-[10px] font-sans text-neutral-500 uppercase tracking-wider mt-0.5">
+                <span className="text-[11px] font-sans text-neutral-500 uppercase tracking-wider mt-0.5">
                   {brand.sub}
                 </span>
               </div>
@@ -127,14 +128,15 @@ export function TrustedClientsSection() {
                     src={client.logo}
                     alt={client.name}
                     fill
-                    unoptimized
+                    quality={85}
+                    sizes="(max-width: 639px) 40vw, 240px"
                     className="object-contain"
                   />
                 </div>
                 <span className="font-sans text-xs font-semibold text-neutral-800 leading-snug">
                   {client.name}
                 </span>
-                <span className="text-[10px] font-sans text-neutral-500 mt-0.5">
+                <span className="text-[11px] font-sans text-neutral-500 mt-0.5">
                   {client.sector}
                 </span>
               </div>

@@ -42,7 +42,7 @@ export function ProductCard({
           src={imageUrl}
           alt={name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
           className="object-cover object-top transition-transform duration-700 ease-smooth group-hover:scale-105"
         />
       </div>
@@ -51,13 +51,13 @@ export function ProductCard({
       <div className="p-5 flex flex-col justify-between flex-1">
         <div>
           {division && (
-            <span className="text-[10px] tracking-widest uppercase font-sans text-muted block mb-1">
-              {division.replace('_', ' ')}
+            <span className="text-[11px] tracking-widest uppercase font-sans text-muted block mb-1">
+              {division.replace(/_/g, ' ')}
             </span>
           )}
-          <h4 className="font-serif text-lg text-foreground font-normal group-hover:text-accent transition-colors duration-200 line-clamp-1">
+          <h3 className="font-serif text-lg text-foreground font-normal group-hover:text-accent transition-colors duration-200 line-clamp-1">
             {name}
-          </h4>
+          </h3>
           {fabricSummary && (
             <p className="text-xs text-muted font-sans mt-1 line-clamp-1">
               {fabricSummary}

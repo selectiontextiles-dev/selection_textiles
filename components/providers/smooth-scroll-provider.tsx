@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import React, { useRef } from 'react';
 import { ReactLenis, useLenis, type LenisRef } from 'lenis/react';
 
 interface SmoothScrollProviderProps {
@@ -9,24 +8,9 @@ interface SmoothScrollProviderProps {
 }
 
 /**
- * Ensures scroll state is properly reset on page navigation in Next.js App Router.
- */
-function PathnameScrollSync() {
-  const pathname = usePathname();
-  const lenis = useLenis();
-
-  useEffect(() => {
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    }
-  }, [pathname, lenis]);
-
-  return null;
-}
-
-/**
  * Lenis Smooth Scroll Provider
- * Keep native wheel input while preserving Lenis consumers and route resets.
+ * Keep native wheel input while preserving Lenis consumers. Next.js resets the
+ * scroll position on navigation and restores it on Back, including #anchors.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<LenisRef>(null);
@@ -45,7 +29,6 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         autoResize: true,
       }}
     >
-      <PathnameScrollSync />
       {children}
     </ReactLenis>
   );

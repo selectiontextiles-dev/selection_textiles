@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants, ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Briefcase,
@@ -21,12 +21,15 @@ import {
 } from 'lucide-react';
 import { VISUAL_ASSETS } from '@/lib/data/assets';
 import { CorporateEnquiryForm } from '@/components/corporate/CorporateEnquiryForm';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata = {
-  title: 'Corporate Uniform Collection & Workplace Outfitting | Selection Textiles',
+export const metadata = pageMetadata({
+  title: 'Corporate Uniform Supplier in Bengaluru',
   description:
-    'Documented corporate uniform supplier in Bengaluru. Outfitting enterprises across 7 core categories: Collared T-Shirts, Round Neck T-Shirts (Without Collar), Shirts & Trousers, Chef Coats, Suits & Blazers, Hoodies & Jackets, and Hospitality Uniforms.',
-};
+    'Polo T-shirts, formal shirts, chef coats, blazers, hoodies and hospitality uniforms with your logo. Bulk corporate uniforms from Selection Textiles, Bengaluru.',
+  path: '/corporate',
+  image: '/images/pages/corporate-hero.webp',
+});
 
 const UNIFORM_CATEGORIES = [
   {
@@ -113,17 +116,15 @@ export default function CorporatePage() {
     <div className="flex flex-col">
       {/* Hero */}
       <PageHero
-        title="Corporate Studio"
+        title="Corporate Uniforms"
         subtitle="Comprehensive workplace uniform programs across 7 core categories, engineered for durability and comfort."
         image="/images/pages/corporate-hero.webp"
         imageAlt="Corporate Uniform Studio at Selection Textiles"
       >
-        <Link href="/contact">
-          <Button variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
+        <ButtonLink href="#quote" variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
             <span>Request a Corporate Quote</span>
             <ArrowUpRight className="w-4 h-4" />
-          </Button>
-        </Link>
+          </ButtonLink>
         <a href="#uniform-catalog" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
           View All 7 Categories
         </a>
@@ -153,7 +154,7 @@ export default function CorporatePage() {
         </div>
       </div>
 
-      {/* 11 Documented Uniform Categories Grid */}
+      {/* Uniform categories */}
       <Section id="uniform-catalog" variant="default">
         <div className="mb-8 pb-3 border-b border-border">
           <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
@@ -168,15 +169,15 @@ export default function CorporatePage() {
             return (
               <div
                 key={cat.code}
-                className="group rounded-2xl border border-border bg-surface overflow-hidden shadow-soft flex flex-col justify-between hover:border-accent/50 hover:shadow-soft-xl transition-all duration-300"
+                className="group rounded-2xl border border-border bg-surface overflow-hidden shadow-soft flex flex-col hover:border-accent/50 hover:shadow-soft-xl transition-all duration-300 md:last:odd:col-span-2 md:last:odd:flex-row lg:last:odd:col-span-3"
               >
                 {/* 4:5 Portrait Contextual Image Frame */}
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-muted border-b border-border/50">
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-muted border-b border-border/50 md:group-last:group-odd:aspect-auto md:group-last:group-odd:min-h-[380px] md:group-last:group-odd:w-1/2 md:group-last:group-odd:border-b-0">
                   <Image
                     src={cat.imageUrl}
                     alt={cat.imageAlt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -185,7 +186,7 @@ export default function CorporatePage() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-sans font-semibold tracking-wider uppercase text-forest dark:text-brass">
-                        Sector {cat.code}
+                        Category {cat.code}
                       </span>
                       <div className="w-7 h-7 rounded-lg bg-forest/10 dark:bg-brass/10 flex items-center justify-center text-forest dark:text-brass">
                         <Icon className="w-4 h-4" />
@@ -206,7 +207,7 @@ export default function CorporatePage() {
                       {cat.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] px-2 py-0.5 rounded bg-surface-muted border border-border text-muted font-sans"
+                          className="text-[11px] px-2 py-0.5 rounded bg-surface-muted border border-border text-muted font-sans"
                         >
                           {tag}
                         </span>
@@ -217,7 +218,7 @@ export default function CorporatePage() {
                   <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
                     <Link
                       href={`/contact?requirement=corporate_uniforms&item=${encodeURIComponent(cat.title)}`}
-                      className="text-xs text-accent hover:text-accent/80 font-medium font-sans inline-flex items-center gap-1"
+                      className="min-h-9 text-sm text-accent hover:text-accent/80 font-medium font-sans inline-flex items-center gap-1"
                     >
                       <span>Request Quotation</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

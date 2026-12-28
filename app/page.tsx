@@ -1,22 +1,29 @@
 import { AtelierHero } from '@/components/home/atelier/Hero';
 import { looks } from '@/components/home/atelier/looks';
+import type { Metadata } from 'next';
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
-import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button';
 import { HeritageFoundersSection } from '@/components/home/HeritageFoundersSection';
 import { FabricBrandsSection } from '@/components/home/FabricBrandsSection';
 import { HomeCoreOfferings } from '@/components/home/HomeCoreOfferings';
 import { TailoringLookbook } from '@/components/home/TailoringLookbook';
 import { HomePatronReviews } from '@/components/home/HomePatronReviews';
 import { TrustedClientsSection } from '@/components/home/TrustedClientsSection';
+import { pageMetadata } from '@/lib/metadata';
+import { SITE } from '@/lib/site';
 import { ArrowUpRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
-export const metadata = {
-  title: 'Selection Textiles | Bengaluru Est. 1979 • Men\'s Clothing, Tailoring & Corporate Uniforms',
-  description:
-    'Established in 1979 on B.V.K. Iyengar Road, Bengaluru. Selection Textiles specializes in fine fabrics, bespoke menswear tailoring, wedding occasionwear, and institutional corporate uniforms across 11 sectors.',
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: 'Menswear, Tailoring & Corporate Uniforms in Bengaluru',
+    description:
+      'Fabrics, made-to-measure suits, wedding sherwanis and corporate uniforms from Selection Textiles on B.V.K. Iyengar Road, Bengaluru. Established 1979.',
+    path: '/',
+  }),
+  // The home page leads with the business name instead of ending with it.
+  title: { absolute: "Selection Textiles | Menswear, Tailoring & Corporate Uniforms, Bengaluru" },
 };
 
 export default function HomePage() {
@@ -103,14 +110,14 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 pt-1">
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-forest shrink-0" />
-                  <a href="tel:+918660451300" className="hover:underline">
-                    +91-86604 51300
+                  <a href={SITE.mobile.href} className="hover:underline">
+                    {SITE.mobile.display}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-forest shrink-0" />
-                  <a href="tel:+9108041264992" className="hover:underline">
-                    080-41264992
+                  <a href={SITE.landline.href} className="hover:underline">
+                    {SITE.landline.display}
                   </a>
                 </div>
               </div>
@@ -132,30 +139,16 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-4">
-              <Link href="/contact">
-                <Button
-                  variant="primary"
-                  size="md"
-                  className="gap-2 bg-forest hover:bg-forest/90 text-ivory shadow-soft"
-                >
+              <ButtonLink href="/contact" variant="primary" size="md" className="gap-2 bg-forest hover:bg-forest/90 text-ivory shadow-soft">
                   <span>Book Consultation</span>
                   <ArrowUpRight className="w-4 h-4" />
-                </Button>
-              </Link>
-              <a
-                href="https://maps.google.com/?q=Selection+Textiles+BVK+Iyengar+Road+Bengaluru"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="outline" size="md">
+                </ButtonLink>
+              <ButtonLink href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="md">
                   Get Directions
-                </Button>
-              </a>
-              <a href="tel:+918660451300">
-                <Button variant="ghost" size="md">
+                </ButtonLink>
+              <ButtonLink href={SITE.mobile.href} variant="ghost" size="md">
                   Call Showroom
-                </Button>
-              </a>
+                </ButtonLink>
             </div>
           </div>
 
@@ -165,7 +158,7 @@ export default function HomePage() {
                 src="/images/pages/showroom-hero.webp"
                 alt="Fabric shelves and a tailoring table in a menswear showroom"
                 fill
-                quality={92}
+                quality={78}
                 sizes="(max-width: 1023px) 100vw, (max-width: 1536px) 52vw, 800px"
                 className="object-cover"
               />

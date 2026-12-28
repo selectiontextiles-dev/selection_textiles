@@ -30,7 +30,7 @@ export function Header() {
         className={cn(
           'fixed top-0 left-0 right-0 z-40 transition-all duration-300 ease-in-out backdrop-blur-xl border-b border-border/70 flex items-center',
           isScrolled
-            ? 'h-16 sm:h-18 bg-surface/95 shadow-soft-sm'
+            ? 'h-16 bg-surface/95 shadow-soft-sm'
             : 'h-20 sm:h-24 bg-surface/95 shadow-2xs'
         )}
       >
@@ -43,7 +43,7 @@ export function Header() {
           >
             <Image
               src="/images/Logo/Logo.png"
-              quality={96}
+              quality={85}
               sizes="(max-width: 640px) 148px, 180px"
               alt="Selection Textiles - Bengaluru Est. 1979"
               width={2067}
@@ -115,7 +115,7 @@ export function Header() {
             {/* Mobile Menu Trigger (Visible on screens below 1200px) */}
             <button
               type="button"
-              aria-label="Open mobile menu" aria-expanded={mobileMenuOpen}
+              aria-label="Open menu" aria-haspopup="dialog" aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(true)}
               className="min-[1200px]:hidden w-11 h-11 rounded-none flex items-center justify-center transition-all cursor-pointer active:scale-95 ml-0.5 border border-border hover:border-foreground/30 bg-surface hover:bg-surface-muted text-foreground shadow-2xs"
             >

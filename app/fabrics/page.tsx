@@ -4,15 +4,18 @@ import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants, ButtonLink } from '@/components/ui/button';
 import { ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { VISUAL_ASSETS } from '@/lib/data/assets';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata = {
-  title: 'Fabrics & Textile Curation | Raymond, Siyarams, Linen Club, Mafatlal | Selection Textiles',
+export const metadata = pageMetadata({
+  title: 'Suiting & Shirting Fabrics: Raymond, Linen Club & More',
   description:
-    'Documented textile brands at Selection Textiles Bengaluru: Raymond, Siyarams, Linen Club, Mafatlal, Uathayam dhoties, and exclusive Italian contemporary collections in shirting, trouser, blazer, and suit fabrics.',
-};
+    'Raymond, Siyarams, Linen Club, Mafatlal, Uathayam and Italian suiting and shirting fabrics by the metre. Retail and wholesale in Chickpet, Bengaluru.',
+  path: '/fabrics',
+  image: '/images/pages/fabrics-hero.webp',
+});
 
 const DOCUMENTED_BRANDS = [
   {
@@ -58,7 +61,7 @@ const DOCUMENTED_BRANDS = [
     description:
       'South India’s established name in traditional dhoties. Classic gold and silver zari border dhoties and fine cotton vestis for weddings and religious celebrations.',
     offerings: 'Traditional Dhoties, Zari Border Veshtis, Pure Cottons',
-    assetKey: 'fab-uthayam',
+    assetKey: 'fab-uathayam',
   },
 ];
 
@@ -93,11 +96,9 @@ export default function FabricsPage() {
         image="/images/pages/fabrics-hero.webp"
         imageAlt="Fine Fabrics at Selection Textiles"
       >
-        <Link href="/contact">
-          <Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
+        <ButtonLink href="#brands" variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
             Explore Fabrics
-          </Button>
-        </Link>
+          </ButtonLink>
         <Link href="/tailoring" className={buttonVariants({ variant: 'heroOutline', size: 'sm' })}>
           Tailoring Consultation
         </Link>
@@ -127,7 +128,7 @@ export default function FabricsPage() {
       </div>
 
       {/* Documented Brands Grid */}
-      <Section variant="default">
+      <Section id="brands" variant="default">
         <div className="mb-8 pb-3 border-b border-border">
           <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
             Indian Heritage Fabric Brands
@@ -150,7 +151,7 @@ export default function FabricsPage() {
                       src={asset.url}
                       alt={asset.alt}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -167,7 +168,7 @@ export default function FabricsPage() {
                     </p>
 
                     <div className="pt-3 border-t border-border/60 text-xs font-sans">
-                      <span className="text-muted block text-[10px] uppercase tracking-wider">
+                      <span className="text-muted block text-[11px] uppercase tracking-wider">
                         Offerings
                       </span>
                       <span className="text-foreground font-medium mt-0.5 block">
@@ -178,10 +179,10 @@ export default function FabricsPage() {
 
                   <div className="mt-6 pt-3 border-t border-border/60 flex items-center justify-between">
                     <Link
-                      href="/contact"
-                      className="text-xs text-accent hover:text-accent/80 font-medium inline-flex items-center gap-1 font-sans"
+                      href={`/contact?requirement=fabrics_wholesale_retail&fabric=${encodeURIComponent(item.name)}`}
+                      className="min-h-9 text-sm text-accent hover:text-accent/80 font-medium inline-flex items-center gap-1 font-sans"
                     >
-                      <span>Explore Fabrics</span>
+                      <span>Enquire about {item.name}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -221,7 +222,7 @@ export default function FabricsPage() {
                         src={asset.url}
                         alt={asset.alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
+                        sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 50vw"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     </div>
@@ -266,19 +267,17 @@ export default function FabricsPage() {
         {/* Wholesale & Retail Inquiry Callout */}
         <div className="mt-14 p-8 sm:p-10 rounded-3xl border border-border bg-surface shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <h4 className="font-serif text-2xl text-foreground font-normal">
+            <h2 className="font-serif text-2xl text-foreground font-normal">
               Retail & Wholesale Cloth Enquiries
-            </h4>
+            </h2>
             <p className="text-xs text-muted font-sans mt-1 max-w-xl">
               Visit our Bengaluru showroom on B.V.K. Iyengar Road to view running cloth bolts, feel weave weights, or discuss bulk commercial supply.
             </p>
           </div>
-          <Link href="/contact" className="shrink-0 w-full sm:w-auto">
-            <Button variant="primary" size="md" className="w-full sm:w-auto gap-2">
-              <span>Explore Fabrics</span>
+          <ButtonLink href="/contact?requirement=fabrics_wholesale_retail" variant="primary" size="md" className="w-full sm:w-auto gap-2 shrink-0">
+              <span>Enquire About Fabrics</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          </Link>
+            </ButtonLink>
         </div>
       </Section>
     </div>

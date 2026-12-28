@@ -1,21 +1,27 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
-import { openWhatsApp, SELECTION_TEXTILES_DISPLAY_PHONE } from '@/lib/whatsapp';
+import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { isValidPhone, PHONE_ERROR } from '@/lib/phone';
+import { SITE } from '@/lib/site';
+import { openWhatsApp } from '@/lib/whatsapp';
+
+const EMPTY_FORM = {
+  organisationName: '',
+  contactPerson: '',
+  email: '',
+  phone: '',
+  industry: 'Corporate Offices & Sales Teams',
+  estimatedQuantity: '25 – 100 sets (Department Fleet)',
+  requirements: '',
+};
 
 export function CorporateEnquiryForm() {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    organisationName: '',
-    contactPerson: '',
-    email: '',
-    phone: '',
-    industry: 'Corporate Offices & Sales Teams',
-    estimatedQuantity: '25 – 100 sets (Department Fleet)',
-    requirements: '',
-  });
+  const [phoneError, setPhoneError] = useState('');
+  const phoneInput = useRef<HTMLInputElement>(null);
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const composeWhatsAppMessage = () => {
     const lines = [
@@ -35,7 +41,12 @@ export function CorporateEnquiryForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.organisationName.trim() || !formData.contactPerson.trim() || !formData.phone.trim()) return;
+    if (!formData.organisationName.trim() || !formData.contactPerson.trim()) return;
+    if (!isValidPhone(formData.phone)) {
+      setPhoneError(PHONE_ERROR);
+      phoneInput.current?.focus();
+      return;
+    }
 
     const message = composeWhatsAppMessage();
     openWhatsApp(message);
@@ -43,26 +54,26 @@ export function CorporateEnquiryForm() {
   };
 
   return (
-    <div className="p-8 sm:p-10 rounded-3xl bg-surface dark:bg-[#16221D] border border-border/80 dark:border-white/10 shadow-soft-lg">
+    <div id="quote" className="scroll-mt-28 p-6 sm:p-10 rounded-3xl bg-surface dark:bg-[#16221D] border border-border/80 dark:border-white/10 shadow-soft-lg">
       <div className="mb-6 pb-4 border-b border-border/60">
         <h3 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
           Request Corporate Uniform Quotation
         </h3>
         <p className="text-xs sm:text-sm text-muted font-sans mt-1">
-          Share your fleet requirements below. Your quotation request will be directly sent to our Bengaluru corporate desk on WhatsApp.
+          Share your fleet requirements below. We&apos;ll open WhatsApp with your request ready to send to our Bengaluru corporate desk.
         </p>
       </div>
 
       {submitted ? (
-        <div className="p-8 rounded-2xl bg-forest/5 dark:bg-sage/10 border border-forest/20 dark:border-sage/20 text-center flex flex-col items-center animate-in fade-in duration-300">
+        <div role="status" className="p-8 rounded-2xl bg-forest/5 dark:bg-sage/10 border border-forest/20 dark:border-sage/20 text-center flex flex-col items-center animate-in fade-in duration-300">
           <div className="w-14 h-14 rounded-full bg-forest text-white dark:bg-sage dark:text-forest-dark flex items-center justify-center mb-3">
             <CheckCircle2 className="w-7 h-7" />
           </div>
           <h4 className="font-serif text-2xl text-foreground font-medium">
-            Quotation Request Dispatched to WhatsApp
+            One last step: press Send in WhatsApp
           </h4>
           <p className="text-xs sm:text-sm text-muted font-sans mt-2 max-w-md leading-relaxed">
-            Thank you, {formData.contactPerson}. Your corporate uniform requirement for <strong className="text-foreground">{formData.organisationName}</strong> has been sent to our corporate desk on WhatsApp ({SELECTION_TEXTILES_DISPLAY_PHONE}).
+            Thank you, {formData.contactPerson}. We&apos;ve written the uniform request for <strong className="text-foreground">{formData.organisationName}</strong> to our corporate desk ({SITE.mobile.display}). It reaches us once you press Send. If WhatsApp didn&apos;t open, use the button below.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md mt-6">
             <Button
@@ -72,19 +83,22 @@ export function CorporateEnquiryForm() {
               className="w-full gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white"
             >
               <MessageCircle className="w-4 h-4 fill-white text-transparent" />
-              <span>Open WhatsApp Chat Again</span>
+              <span>Open WhatsApp</span>
             </Button>
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setSubmitted(false)}
+              onClick={() => {
+                setFormData(EMPTY_FORM);
+                setSubmitted(false);
+              }}
               className="w-full"
             >
               Submit Another Request
             </Button>
           </div>
           <div className="mt-5 pt-4 border-t border-border/60 text-xs font-sans text-muted">
-            <span>Direct helpline: +91-86604 51300 / 080-41264992</span>
+            <span>Direct helpline: {SITE.mobile.display} / {SITE.landline.display}</span>
           </div>
         </div>
       ) : (
@@ -97,6 +111,7 @@ export function CorporateEnquiryForm() {
               <input
                 id="corp-org-name"
                 type="text"
+                autoComplete="organization"
                 required
                 value={formData.organisationName}
                 onChange={(e) => setFormData({ ...formData, organisationName: e.target.value })}
@@ -112,6 +127,7 @@ export function CorporateEnquiryForm() {
               <input
                 id="corp-contact-person"
                 type="text"
+                autoComplete="name"
                 required
                 value={formData.contactPerson}
                 onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
@@ -128,13 +144,26 @@ export function CorporateEnquiryForm() {
               </label>
               <input
                 id="corp-phone"
+                ref={phoneInput}
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 required
+                aria-invalid={Boolean(phoneError)}
+                aria-describedby={phoneError ? 'corp-phone-error' : undefined}
                 value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="+91-98765 43210"
+                onChange={(e) => {
+                  setPhoneError('');
+                  setFormData({ ...formData, phone: e.target.value });
+                }}
+                placeholder="e.g. 98765 43210"
                 className="h-11 px-4 text-xs bg-surface-muted border border-border rounded-xl text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-forest/40 font-sans"
               />
+              {phoneError && (
+                <p id="corp-phone-error" role="alert" className="text-xs font-medium text-red-700">
+                  {phoneError}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -144,6 +173,7 @@ export function CorporateEnquiryForm() {
               <input
                 id="corp-email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="procurement@company.com (Optional)"
@@ -217,7 +247,7 @@ export function CorporateEnquiryForm() {
           </Button>
 
           <p className="text-[11px] text-muted text-center font-sans">
-            Need urgent assistance? Call our corporate desk at <a href="tel:+918660451300" className="text-forest dark:text-sage font-medium hover:underline">+91-86604 51300</a> or <a href="tel:+9108041264992" className="text-forest dark:text-sage font-medium hover:underline">080-41264992</a>.
+            Need urgent assistance? Call our corporate desk at <a href={SITE.mobile.href} className="text-forest dark:text-sage font-medium hover:underline">{SITE.mobile.display}</a> or <a href={SITE.landline.href} className="text-forest dark:text-sage font-medium hover:underline">{SITE.landline.display}</a>.
           </p>
         </form>
       )}

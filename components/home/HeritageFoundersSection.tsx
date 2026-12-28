@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/layout/container';
-import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button';
 import { ArrowUpRight } from 'lucide-react';
 
 export function HeritageFoundersSection() {
@@ -38,9 +38,8 @@ export function HeritageFoundersSection() {
                   src="/images/founders/founder_krishnan_hq.jpg"
                   alt="Mr. Nakode S. Krishnan - Founder of Selection Textiles"
                   fill
-                  quality={94}
+                  quality={82}
                   sizes="(max-width: 639px) 175px, 210px"
-                  loading="eager"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -92,9 +91,8 @@ export function HeritageFoundersSection() {
                   src="/images/founders/successor_subramani_hq.jpg"
                   alt="Mr. Nakode K. Subramani - Managing Partner of Selection Textiles"
                   fill
-                  quality={94}
+                  quality={82}
                   sizes="(max-width: 639px) 175px, 210px"
-                  loading="eager"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -105,21 +103,13 @@ export function HeritageFoundersSection() {
           {/* BOTTOM: ACTION CTAS                                                    */}
           {/* ======================================================================= */}
           <div className="pt-4 flex flex-wrap items-center justify-center sm:justify-end gap-3 border-t border-border/80">
-            <Link href="/about">
-              <Button
-                variant="primary"
-                size="md"
-                className="gap-2 bg-forest hover:bg-forest/90 text-ivory shadow-soft"
-              >
+            <ButtonLink href="/about" variant="primary" size="md" className="gap-2 bg-forest hover:bg-forest/90 text-ivory shadow-soft">
                 <span>Discover Our Story</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button variant="outline" size="md">
+              </ButtonLink>
+            <ButtonLink href="/contact" variant="outline" size="md">
                 Visit Showroom
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
         </div>
       </Container>

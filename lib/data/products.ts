@@ -496,11 +496,11 @@ function createMasterCollectionProducts(): Record<string, Product> {
       isSignatureHeritage: true,
       inDigitalShowroom: false,
     },
-    'ramraj-traditional-silk-dhoti': {
-      id: 'prod-ramraj-dhoti',
-      slug: 'ramraj-traditional-silk-dhoti',
+    'traditional-silk-dhoti': {
+      id: 'prod-silk-dhoti',
+      slug: 'traditional-silk-dhoti',
       sku: 'SEL-TEX-ETH-002',
-      name: 'Ramraj Traditional Silk Dhoti & Angavastram',
+      name: 'Traditional Silk Dhoti & Angavastram',
       editorialTitle: 'Authentic South Indian Ceremonial Silk Ensemble',
       subtitle: 'Pure Bangalore silk ceremonial dhoti set with hand-woven kasavu gold zari border.',
       division: 'ceremonial_heritage',
@@ -513,18 +513,18 @@ function createMasterCollectionProducts(): Record<string, Product> {
       handworkHours: 18,
       leadTimeWeeks: 2,
       availableFabricsCount: 15,
-      heroImage: { id: 'img-ramraj-dhoti', url: '/images/pages/ethnics-hero.webp', alt: 'South Indian Silk Dhoti & Shirt Set', isPrimary: true, aspectRatio: 'portrait' },
+      heroImage: { id: 'img-silk-dhoti', url: '/images/pages/ethnics-hero.webp', alt: 'South Indian Silk Dhoti & Shirt Set', isPrimary: true, aspectRatio: 'portrait' },
       galleryImages: [],
       tags: ['Ethnics', "Men's Kurta Pyjama", 'Wedding Collections', 'Traditional Occasionwear', 'Dhotis'],
       isFeatured: true,
       isSignatureHeritage: true,
       inDigitalShowroom: false,
     },
-    'uthayam-festive-handloom': {
-      id: 'prod-uthayam-cotton',
-      slug: 'uthayam-festive-handloom',
+    'uathayam-festive-handloom': {
+      id: 'prod-uathayam-cotton',
+      slug: 'uathayam-festive-handloom',
       sku: 'SEL-TEX-ETH-003',
-      name: 'Uthayam Pure Cotton Festive Handloom Set',
+      name: 'Uathayam Pure Cotton Festive Handloom Set',
       editorialTitle: 'Handloom Cotton Ceremonial Veshti Ensemble',
       subtitle: 'Traditional South Indian combed cotton veshti and kurta ensemble with fine zari border.',
       division: 'ceremonial_heritage',
@@ -537,7 +537,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
       handworkHours: 16,
       leadTimeWeeks: 1,
       availableFabricsCount: 20,
-      heroImage: { id: 'img-uthayam-cotton', url: '/collections-images/40.png', alt: 'Uthayam Handloom Cotton Veshti Set', isPrimary: true, aspectRatio: 'portrait' },
+      heroImage: { id: 'img-uathayam-cotton', url: '/collections-images/40.png', alt: 'Uathayam Handloom Cotton Veshti Set', isPrimary: true, aspectRatio: 'portrait' },
       galleryImages: [],
       tags: ['Ethnics', "Men's Kurta Pyjama", 'Wedding Collections', 'Traditional Occasionwear', 'Handloom Cottons'],
       isFeatured: true,
@@ -596,7 +596,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
       id: 'prod-col-corp-master',
       slug: 'corporate-uniforms-master',
       sku: 'SEL-TEX-COL-010',
-      name: 'Institutional 11-Sector Corporate Uniform Master',
+      name: 'Corporate Uniform Collection',
       editorialTitle: 'Multi-Sector Workforce Apparel Programs',
       subtitle: 'Comprehensive uniform programs covering executive, hotel, hospital, industrial, and security fleets.',
       division: 'corporate_uniform_studio',
@@ -619,7 +619,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
   };
 }
 
-/** 11 Industry Sector Corporate Uniforms. */
+/** Corporate uniforms by workplace. */
 function createCorporateUniformSectorProducts(): Record<string, Product> {
   const sectors = [
     ['corp-formal-shirts-trousers', 'Corporate Formal Shirts & Trousers Fleet', 'Executive Shirting & Boardroom Trousers', '24.png'],
@@ -1259,77 +1259,9 @@ export const STATIC_PRODUCTS: Record<string, Product> = {
   ...createCorporateUniformSectorProducts(),
 };
 
-/**
- * Retrieves a product by slug, or dynamically creates a tailored product
- * based on the slug pattern.
- */
-export function getProductBySlug(slug: string): Product {
-  if (STATIC_PRODUCTS[slug]) {
-    return STATIC_PRODUCTS[slug];
-  }
-
-  // Derive sensible product data for any unrecognized slug
-  const formattedName = slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-
-  const isSuitOr3D =
-    slug.includes('suit') ||
-    slug.includes('savile') ||
-    slug.includes('model-one') ||
-    slug === '3d-garment';
-
-  return {
-    id: `prod-${slug}`,
-    slug,
-    sku: `SEL-TEX-${slug.toUpperCase().slice(0, 8)}`,
-    name: formattedName,
-    editorialTitle: `${formattedName} — Selection Textiles`,
-    subtitle: 'Made-to-measure tailoring from Selection Textiles Bengaluru, established 1979.',
-    division: slug.includes('sherwani') || slug.includes('modi') || slug.includes('kurta')
-      ? 'ceremonial_heritage'
-      : slug.includes('corp') || slug.includes('uniform')
-      ? 'corporate_uniform_studio'
-      : 'bespoke_western',
-    category: 'two_piece_suit',
-    price: {
-      formattedDisplay: 'Price on Request / In-Store Visit',
-      isCustomQuoteOnly: true,
-    },
-    shortDescription:
-      'Crafted with made-to-measure precision at Selection Textiles Bengaluru. Tailored individually to your personal measurements and cloth choice.',
-    editorialStory:
-      'Serving retail, wholesale, tailoring, and corporate uniform clients since 1979 from our showroom in Bengaluru.',
-    craftsmanshipNotes: [
-      {
-        title: 'Made-to-Measure Cut',
-        description: 'Drafted to client measurements for optimal balance and drape.',
-      },
-    ],
-    construction: 'Full Floating Canvas',
-    handworkHours: 32,
-    leadTimeWeeks: 3,
-    availableFabricsCount: 30,
-    heroImage: {
-      id: `img-${slug}-hero`,
-      url: slug.includes('sherwani')
-        ? '/images/collections/sherwanis.png'
-        : slug.includes('polo')
-        ? '/images/collections/polo-t-shirts.png'
-        : slug.includes('shirt')
-        ? '/images/collections/shirts-trousers.png'
-        : '/images/collections/suits-blazers.png',
-      alt: formattedName,
-      isPrimary: true,
-      aspectRatio: 'portrait',
-    },
-    galleryImages: [],
-    tags: ['Selection Textiles', 'Bespoke', 'Bengaluru'],
-    isFeatured: true,
-    isSignatureHeritage: true,
-    inDigitalShowroom: slug === 'bespoke-suits-model-one',
-    modelUrl: slug === 'bespoke-suits-model-one' ? getGarmentModelUrl('bespoke-suits-model-one') : undefined,
-    model3DPath: slug === 'bespoke-suits-model-one' ? getGarmentModelUrl('bespoke-suits-model-one') : undefined,
-  };
+/** Returns undefined for unknown slugs so the page can respond with a real 404. */
+export function getProductBySlug(slug: string): Product | undefined {
+  return Object.prototype.hasOwnProperty.call(STATIC_PRODUCTS, slug)
+    ? STATIC_PRODUCTS[slug]
+    : undefined;
 }

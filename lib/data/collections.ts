@@ -4,7 +4,7 @@ export interface CollectionCategory {
   slug: string;
   aliases?: string[];
   title: string;
-  group: 'Bespoke Tailoring' | 'Wedding Collections' | 'Indo-Western' | 'Fabrics & Casualwear' | 'Corporate';
+  group: 'Bespoke Tailoring' | 'Wedding Collections' | 'Fabrics & Casualwear' | 'Corporate';
   subtitle: string;
   season: string;
   itemsCount: number;
@@ -76,7 +76,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     slug: 'modi-coats-jackets',
     aliases: ['indo-western', 'indo-westerns', 'modi-coats', 'coats', 'jackets', 'coats-jackets'],
     title: 'Modi Coats & Jackets',
-    group: 'Indo-Western',
+    group: 'Wedding Collections',
     subtitle: 'Modi coats, Bandhgala jackets, and heritage layers with a contemporary silhouette',
     season: 'Indo-Western Edit',
     itemsCount: 14,
@@ -185,7 +185,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
   },
 
   // =========================================================================
-  // GROUP 3 — CORPORATE (1 Collection with 11 Documented Sectors)
+  // GROUP 3 — CORPORATE (1 Collection)
   // =========================================================================
 
   // 10. Corporate Uniforms
@@ -194,15 +194,15 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     aliases: ['corporate', 'workplace-uniforms'],
     title: 'Corporate Uniforms',
     group: 'Corporate',
-    subtitle: 'Comprehensive workplace uniform programs across 11 industry sectors',
+    subtitle: 'Workplace uniforms across 7 categories, from polo T-shirts and formal shirts to chef coats and hospitality wear',
     season: 'Corporate & Institutional Supply',
-    itemsCount: 11,
+    itemsCount: 7,
     category: 'Corporate & Institutional',
     imageUrl: VISUAL_ASSETS['col-corporate-uniforms'].url,
     localImagePath: VISUAL_ASSETS['col-corporate-uniforms'].localPath,
     description:
       'Multi-sector workforce apparel including executive, hospitality, security, culinary, medical and technical uniforms.',
-    highlights: ['11 Documented Categories', 'Embroidered Company Logos', 'Bulk Wholesale Supply', 'Custom Quotations'],
+    highlights: ['7 Uniform Categories', 'Embroidered Company Logos', 'Bulk Wholesale Supply', 'Custom Quotations'],
   },
 ];
 

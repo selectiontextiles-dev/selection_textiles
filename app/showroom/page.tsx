@@ -2,15 +2,19 @@ import React from 'react';
 import Link from 'next/link';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants, ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Box, Eye, ArrowUpRight, MapPin, Phone, Layers, Scissors } from 'lucide-react';
+import { pageMetadata } from '@/lib/metadata';
+import { SITE } from '@/lib/site';
 
-export const metadata = {
-  title: 'Showroom & Atelier | Selection Textiles Bengaluru',
+export const metadata = pageMetadata({
+  title: 'Visit Our B.V.K. Iyengar Road Showroom',
   description:
-    'Experience the historic showroom of Selection Textiles Bengaluru. Established in 1979 on B.V.K. Iyengar Road. Made-to-measure tailoring, fine cloth archives, and bespoke consultation.',
-};
+    'See running fabrics, try styles and book a made-to-measure fitting at the Selection Textiles showroom in Chickpet, Bengaluru. Open every day.',
+  path: '/showroom',
+  image: '/images/pages/showroom-hero.webp',
+});
 
 export default function ShowroomPage() {
   return (
@@ -22,11 +26,9 @@ export default function ShowroomPage() {
         image="/images/pages/showroom-hero.webp"
         imageAlt="Selection Textiles Showroom Bengaluru"
       >
-        <Link href="/collections">
-          <Button variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
+        <ButtonLink href="/collections" variant="primary" size="sm" className="bg-white text-forest hover:bg-white/90">
             Explore Collections
-          </Button>
-        </Link>
+          </ButtonLink>
         <Link href="/contact" className={buttonVariants({ variant: 'heroOutline', size: 'sm' })}>
           Visit Showroom
         </Link>
@@ -48,12 +50,10 @@ export default function ShowroomPage() {
               Experience personalized tailoring consultations with our master cutters. Inspect cloth rolls in natural light, assess shoulder structure, and commission custom suits, kurtas, or corporate uniforms.
             </p>
 
-            <Link href="/contact" className="mb-6">
-              <Button variant="primary" size="md" className="gap-2 shadow-soft">
+            <ButtonLink href="/contact" variant="primary" size="md" className="gap-2 shadow-soft mb-6">
                 <span>Book In-Store Fitting</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </Button>
-            </Link>
+              </ButtonLink>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground text-xs font-sans shadow-soft">
@@ -87,21 +87,17 @@ export default function ShowroomPage() {
             </div>
             <div className="flex items-center gap-2 mt-2 text-xs font-sans text-muted">
               <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-              <span>+91-86604 51300 / 080-41264992</span>
+              <span><a href={SITE.mobile.href} className="hover:underline">{SITE.mobile.display}</a> / <a href={SITE.landline.href} className="hover:underline">{SITE.landline.display}</a></span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 w-full sm:w-auto">
-            <Link href="/contact" className="w-full sm:w-auto">
-              <Button variant="primary" size="md" className="w-full sm:w-auto">
+            <ButtonLink href="/contact" variant="primary" size="md" className="w-full sm:w-auto">
                 Contact & Directions
-              </Button>
-            </Link>
-            <Link href="/tailoring" className="w-full sm:w-auto">
-              <Button variant="outline" size="md" className="w-full sm:w-auto">
+              </ButtonLink>
+            <ButtonLink href="/tailoring" variant="outline" size="md" className="w-full sm:w-auto">
                 Book a Consultation
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
         </div>
       </Section>

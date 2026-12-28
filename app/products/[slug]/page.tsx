@@ -1,155 +1,170 @@
-import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Check, ChevronRight } from 'lucide-react';
 import { Section } from '@/components/layout/section';
-import { Button } from '@/components/ui/button';
-import { BackButton } from '@/components/ui/back-button';
-import { Shield, Clock, Ruler } from 'lucide-react';
-import { getProductBySlug } from '@/lib/data/products';
+import { ButtonLink } from '@/components/ui/button';
+import { ProductCard } from '@/components/ui/product-card';
+import { getHomeCollection, getRelatedProducts } from '@/lib/data/collection-products';
+import { getProductBySlug, STATIC_PRODUCTS } from '@/lib/data/products';
+import { pageMetadata } from '@/lib/metadata';
+import type { Product } from '@/types/product';
 
 interface Props {
-  params: {
-    slug: string;
-  };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  params: { slug: string };
+}
+
+const SERVICE_POINTS = [
+  'Pattern drafted individually to your measurements',
+  'Made-to-measure tailoring with your choice of cloth',
+  'Crafted at Selection Textiles, Bengaluru',
+];
+
+/** Any address without a matching garment is a genuine 404. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(STATIC_PRODUCTS).map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ params }: Props) {
   const product = getProductBySlug(params.slug);
+  if (!product) return {};
 
-  return {
-    title: `${product.name} | Bespoke Garment | Selection Textiles`,
-    description: `${product.shortDescription} Handcrafted bespoke silhouette with full floating canvas and tailored cut by Selection Textiles Bengaluru.`,
-  };
+  return pageMetadata({
+    title: product.name,
+    description: `${product.shortDescription} Visit Selection Textiles in Bengaluru.`,
+    path: `/products/${product.slug}`,
+    image: product.heroImage.url,
+    imageAlt: product.heroImage.alt,
+  });
 }
 
-export default function ProductSlugPage({ params, searchParams }: Props) {
-  const { slug } = params;
-  const product = getProductBySlug(slug);
-  const name = product.name;
+function getRequirement({ division }: Product) {
+  if (division === 'corporate_uniform_studio') return 'corporate_uniforms';
+  if (division === 'ceremonial_heritage') return 'sherwanis_occasionwear';
+  return 'tailoring_menswear';
+}
+
+export default function ProductSlugPage({ params }: Props) {
+  const product = getProductBySlug(params.slug);
+  if (!product) notFound();
+
+  const collection = getHomeCollection(product);
+  const related = getRelatedProducts(product);
+  const isUniform = product.division === 'corporate_uniform_studio';
+  const enquiry = new URLSearchParams({
+    item: product.name,
+    requirement: getRequirement(product),
+    fabric: product.subtitle,
+    tailoring: product.construction,
+  });
+
+  const facts = [
+    ['Construction', product.construction],
+    ['Handwork', `${product.handworkHours}+ hours`],
+    ['Fitting', 'Custom fit'],
+  ];
 
   return (
     <div className="flex flex-col">
-      {/* Garment Studio Showcase */}
-      <Section variant="surface" className="pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-12">
-        <div className="mb-4 sm:mb-6">
-          <BackButton href="/collections" ariaLabel="Back to Collections" />
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* Left: High-Resolution Garment Photography */}
-          <div className="lg:col-span-7 flex flex-col gap-3">
-            <div className="relative aspect-[3/4] lg:aspect-auto lg:h-[calc(100vh-235px)] lg:max-h-[640px] lg:min-h-[460px] w-full rounded-2xl overflow-hidden border border-border bg-black/5 shadow-soft">
-              <Image
-                src={product.heroImage.url}
-                alt={product.heroImage.alt || product.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover object-center"
-              />
-            </div>
+      <Section variant="surface" className="pb-12 sm:pb-16 lg:pb-20">
+        <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link href="/collections" className="inline-flex min-h-9 items-center hover:text-forest hover:underline">
+                Collections
+              </Link>
+            </li>
+            {collection.href !== '/collections' && (
+              <li className="flex items-center gap-1.5">
+                <ChevronRight aria-hidden className="h-3.5 w-3.5" />
+                <Link href={collection.href} className="inline-flex min-h-9 items-center hover:text-forest hover:underline">
+                  {collection.label}
+                </Link>
+              </li>
+            )}
+            <li aria-current="page" className="flex items-center gap-1.5 text-foreground">
+              <ChevronRight aria-hidden className="h-3.5 w-3.5" />
+              {product.name}
+            </li>
+          </ol>
+        </nav>
 
-            <div className="grid grid-cols-3 gap-2.5 text-center text-xs font-sans">
-              <div className="p-2.5 rounded-xl border border-border bg-surface shadow-soft">
-                <span className="text-muted block text-[10px] uppercase tracking-wider">Construction</span>
-                <span className="text-foreground font-serif text-sm mt-0.5 block">{product.construction}</span>
-              </div>
-              <div className="p-2.5 rounded-xl border border-border bg-surface shadow-soft">
-                <span className="text-muted block text-[10px] uppercase tracking-wider">Handwork</span>
-                <span className="text-foreground font-serif text-sm mt-0.5 block">{product.handworkHours}+ Hours</span>
-              </div>
-              <div className="p-2.5 rounded-xl border border-border bg-surface shadow-soft">
-                <span className="text-muted block text-[10px] uppercase tracking-wider">Fitting</span>
-                <span className="text-foreground font-serif text-sm mt-0.5 block">Custom Fit</span>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-border bg-surface-muted shadow-soft sm:mx-auto sm:max-w-xl lg:col-span-6 lg:max-w-none">
+            <Image
+              src={product.heroImage.url}
+              alt={product.heroImage.alt || product.name}
+              fill
+              priority
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 576px, 50vw"
+              className="object-cover object-top"
+            />
           </div>
 
-          {/* Right: Bespoke Customization & Specification Details */}
-          <div className="lg:col-span-5 flex flex-col gap-4 lg:h-[calc(100vh-235px)] lg:max-h-[640px] lg:justify-between">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-6">
             <div>
-              <span className="text-[11px] uppercase tracking-widest text-accent font-sans font-medium block mb-1.5">
-                Bespoke Commission
-              </span>
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-3xl text-foreground font-light">
-                {name}
+              <h1 className="font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
+                {product.name}
               </h1>
-              <p className="text-[11px] text-muted mt-1 font-mono">
-                REFERENCE: SEL-TEX-{slug.toUpperCase().slice(0, 8)}
-              </p>
+              <p className="mt-3 text-base leading-relaxed text-foreground/85">{product.subtitle}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{product.shortDescription}</p>
             </div>
 
-            <div className="p-4 rounded-xl border border-border bg-surface-muted shadow-soft">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] uppercase tracking-wider text-accent font-sans font-medium">
-                  Selection Textiles Showroom
-                </span>
-                <span className="text-[10px] uppercase tracking-wider text-muted font-sans">
-                  B.V.K. Iyengar Road, Bengaluru
-                </span>
-              </div>
-              <p className="font-serif text-lg sm:text-xl text-foreground font-light">
-                Enquiry & Showroom Consultation
-              </p>
-              <p className="text-xs text-muted mt-1.5 leading-relaxed font-sans line-clamp-3">
-                {product.shortDescription} Every garment is individually drafted and crafted to your personal measurements and cloth choice. Please contact us or visit our Bengaluru showroom for fabric selection and custom fitting.
-              </p>
-            </div>
+            <dl className="grid grid-cols-3 divide-x divide-border border-y border-border py-4">
+              {facts.map(([label, value]) => (
+                <div key={label} className="px-3 first:pl-0 last:pr-0">
+                  <dt className="text-xs text-muted">{label}</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* Sartorial Details List */}
-            <div className="flex flex-col gap-2.5 text-xs font-sans border-y border-border py-3.5">
-              <div className="flex items-center gap-2.5">
-                <Shield className="w-4 h-4 text-accent shrink-0" />
-                <span className="text-foreground">Individually drafted pattern cut to client measurements</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Ruler className="w-4 h-4 text-accent shrink-0" />
-                <span className="text-foreground">Made-to-measure tailoring and refined presentation</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-accent shrink-0" />
-                <span className="text-foreground">Crafted with precision at Selection Textiles Bengaluru</span>
-              </div>
-            </div>
+            <ul className="space-y-3">
+              {SERVICE_POINTS.map((point) => (
+                <li key={point} className="flex gap-3 text-sm text-foreground">
+                  <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                  {point}
+                </li>
+              ))}
+            </ul>
 
-            {/* Actions */}
-            <div className="flex flex-col gap-2.5">
-              {(() => {
-                const queryParts: string[] = [];
-                queryParts.push(`source=${encodeURIComponent((searchParams?.source as string) || 'product')}`);
-                queryParts.push(`item=${encodeURIComponent(product.name)}`);
-                queryParts.push(`garment=${encodeURIComponent(product.name)}`);
-                queryParts.push(`requirement=${encodeURIComponent(String(product.category).includes('sherwani') ? 'sherwanis_occasionwear' : 'tailoring_menswear')}`);
-                if (searchParams?.occasion) {
-                  queryParts.push(`occasion=${encodeURIComponent(searchParams.occasion as string)}`);
-                }
-                const fabricVal = (searchParams?.fabric as string) || product.subtitle;
-                if (fabricVal) {
-                  queryParts.push(`fabric=${encodeURIComponent(fabricVal)}`);
-                }
-                const tailoringVal = (searchParams?.tailoring as string) || product.construction;
-                if (tailoringVal) {
-                  queryParts.push(`tailoring=${encodeURIComponent(tailoringVal)}`);
-                }
-                const contactUrl = `/contact?${queryParts.join('&')}`;
-
-                return (
-                  <Link href={contactUrl}>
-                    <Button variant="primary" size="md" className="w-full text-xs uppercase tracking-widest-editorial shadow-soft">
-                      Enquire About This Garment
-                    </Button>
-                  </Link>
-                );
-              })()}
-              <Link href="/contact">
-                <Button variant="outline" size="sm" className="w-full text-xs uppercase tracking-widest-editorial">
-                  Visit Bengaluru Showroom
-                </Button>
-              </Link>
+            <div>
+              <p className="mb-3 text-sm text-foreground">{product.price.formattedDisplay}</p>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <ButtonLink href={`/contact?${enquiry}`}>
+                  {isUniform ? 'Request a quote' : 'Enquire about this style'}
+                </ButtonLink>
+                <ButtonLink href="/contact" variant="outline">
+                  Visit the showroom
+                </ButtonLink>
+              </div>
+              <p className="mt-4 text-xs text-muted">Reference: {product.sku}</p>
             </div>
           </div>
         </div>
       </Section>
+
+      {related.length > 0 && (
+        <Section variant="default" className="py-12 sm:py-16 lg:py-20">
+          <h2 className="mb-6 font-serif text-2xl text-foreground sm:text-3xl">You may also like</h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <ProductCard
+                key={item.id}
+                slug={item.slug}
+                name={item.name}
+                category={item.category}
+                division={item.division}
+                fabricSummary={item.subtitle}
+                priceDisplay={item.price.formattedDisplay}
+                imageUrl={item.heroImage.url}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
     </div>
   );
 }

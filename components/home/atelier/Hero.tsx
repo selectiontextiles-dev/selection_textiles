@@ -171,12 +171,13 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   const enabled = motion && entered;
   useEffect(() => {
     const nav = navigator as Navigator & {
-      connection?: { saveData: boolean };
+      connection?: { saveData: boolean; effectiveType?: string };
       deviceMemory?: number;
     };
     if (
       !enabled ||
       nav.connection?.saveData ||
+      /2g/.test(nav.connection?.effectiveType ?? '') ||
       (nav.deviceMemory ?? 8) <= 2 ||
       nav.hardwareConcurrency <= 2
     )
@@ -185,16 +186,23 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     if (!surface.getContext('webgl2', { alpha: true, antialias: true })) return;
     let dead = false,
       instance: Studio | undefined;
-    import('./studio')
-      .then(({ createStudio }) => {
-        if (!dead) {
-          instance = createStudio(surface, root.current!);
-          setStudio(instance);
-        }
-      })
-      .catch(() => {});
+    const start = () => {
+      if (dead) return;
+      import('./studio')
+        .then(({ createStudio }) => {
+          if (!dead) {
+            instance = createStudio(surface, root.current!);
+            setStudio(instance);
+          }
+        })
+        .catch(() => {});
+    };
+    // The photo is already on screen; load the 3D model only after the page is ready.
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
     return () => {
       dead = true;
+      window.removeEventListener('load', start);
       instance?.dispose();
       setStudio(undefined);
     };

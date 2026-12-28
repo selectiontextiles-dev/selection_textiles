@@ -55,7 +55,7 @@ function Portrait({ selected }: { selected: number }) {
             alt={garments[index].name}
             fill
             sizes="(max-width: 480px) 95vw, (max-width: 767px) 420px, (max-width: 1199px) 44vw, 520px"
-            quality={92}
+            quality={78}
             onLoad={() => { setLoaded(index); setFailed(null); }}
             onError={() => setFailed(index)}
             className={cn(styles.photo, index !== loaded && 'opacity-0', zoomed && 'scale-[2.1]')}
@@ -110,7 +110,7 @@ export function TailoringLookbook() {
           <dt className="text-muted">Finish</dt><dd>{garment.finish}</dd>
         </dl>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium lg:gap-x-8 lg:text-sm">
-          <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 bg-forest px-4 text-white transition-colors hover:bg-forest-dark lg:px-6 lg:py-4">
+          <Link href={`/contact?item=${encodeURIComponent(garment.name)}&fabric=${encodeURIComponent(garment.fabric)}`} className="inline-flex min-h-12 items-center gap-3 bg-forest px-4 text-white transition-colors hover:bg-forest-dark lg:px-6 lg:py-4">
             Book a fitting <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
           <Link href="/collections" className="inline-flex min-h-12 items-center underline decoration-brass underline-offset-[6px] hover:decoration-forest">

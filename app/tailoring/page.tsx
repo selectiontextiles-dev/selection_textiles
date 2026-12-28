@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants, ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   MessageSquare,
@@ -17,12 +17,16 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react';
+import { pageMetadata } from '@/lib/metadata';
+import { SITE } from '@/lib/site';
 
-export const metadata = {
-  title: 'Made-to-Measure Tailoring Process | Selection Textiles Bengaluru',
+export const metadata = pageMetadata({
+  title: 'Made-to-Measure Tailoring in Bengaluru',
   description:
-    'Experience made-to-measure tailoring at Selection Textiles Bengaluru. Established 1979. From initial consultation and fabric selection to precision fitting and final garment.',
-};
+    'Custom suits, sherwanis, shirts and trousers cut to your measurements. See how tailoring works at Selection Textiles, from first consultation to final fitting.',
+  path: '/tailoring',
+  image: '/images/pages/tailoring-hero.webp',
+});
 
 const TAILORING_STEPS = [
   {
@@ -107,12 +111,10 @@ export default function TailoringPage() {
         image="/images/pages/tailoring-hero.webp"
         imageAlt="Custom Tailoring at Selection Textiles Bengaluru"
       >
-        <Link href="/contact">
-          <Button variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
+        <ButtonLink href="/contact" variant="primary" size="md" className="gap-2 shadow-soft bg-white text-forest hover:bg-white/90">
             <span>Book a Consultation</span>
             <ArrowUpRight className="w-4 h-4" />
-          </Button>
-        </Link>
+          </ButtonLink>
         <Link href="/collections" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
           View Silhouettes
         </Link>
@@ -149,7 +151,7 @@ export default function TailoringPage() {
                     </div>
                   </div>
 
-                  <span className="text-[10px] tracking-widest uppercase text-muted font-sans font-medium block mb-1">
+                  <span className="text-[11px] tracking-widest uppercase text-muted font-sans font-medium block mb-1">
                     Step {step.num} • {step.step}
                   </span>
                   <h3 className="font-serif text-2xl text-foreground font-normal mb-1">
@@ -177,9 +179,9 @@ export default function TailoringPage() {
         {/* Showroom CTA Banner */}
         <div className="mt-14 p-8 sm:p-12 rounded-3xl border border-border bg-surface-muted shadow-soft flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
-            <h4 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-normal">
               Book a Consultation or Visit the Showroom
-            </h4>
+            </h2>
             <p className="text-xs sm:text-sm text-muted font-sans mt-2 max-w-xl leading-relaxed">
               Visit our Bengaluru showroom to discover running cloth swatches and discuss made-to-measure tailoring with our team.
             </p>
@@ -190,23 +192,19 @@ export default function TailoringPage() {
               </span>
               <span className="flex items-center gap-1.5 text-foreground">
                 <Phone className="w-3.5 h-3.5 text-accent" />
-                +91-86604 51300 / 080-41264992
+                <span><a href={SITE.mobile.href} className="hover:underline">{SITE.mobile.display}</a> / <a href={SITE.landline.href} className="hover:underline">{SITE.landline.display}</a></span>
               </span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0 w-full sm:w-auto">
-            <Link href="/contact" className="w-full sm:w-auto">
-              <Button variant="primary" size="md" className="w-full sm:w-auto gap-2">
+            <ButtonLink href="/contact" variant="primary" size="md" className="w-full sm:w-auto gap-2">
                 <span>Book a Consultation</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <Link href="/contact" className="w-full sm:w-auto">
-              <Button variant="outline" size="md" className="w-full sm:w-auto">
+              </ButtonLink>
+            <ButtonLink href="/contact" variant="outline" size="md" className="w-full sm:w-auto">
                 Visit the Showroom
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
         </div>
       </Section>

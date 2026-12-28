@@ -10,6 +10,7 @@ import {
   MapPin,
   Clock,
 } from 'lucide-react';
+import { SITE } from '@/lib/site';
 
 const collections = [
   ['/collections/suits-blazers', 'Suits & Blazers'],
@@ -86,7 +87,7 @@ export function Footer() {
               <Link href="/" aria-label="Selection Textiles home">
                 <Image
                   src="/images/Logo/Logo.png"
-                  quality={96}
+                  quality={85}
                   sizes="(max-width: 767px) 108px, 130px"
                   alt="Selection Textiles"
                   width={2067}
@@ -187,12 +188,12 @@ export function Footer() {
                   aria-hidden="true"
                   className="size-4 shrink-0 text-forest"
                 />
-                <a href="tel:+918660451300">+91 86604 51300</a>
+                <a href={SITE.mobile.href}>{SITE.mobile.display}</a>
                 <span
                   aria-hidden="true"
                   className="h-3 border-l border-forest/30"
                 />
-                <a href="tel:+9108041264992">080 4126 4992</a>
+                <a href={SITE.landline.href}>{SITE.landline.display}</a>
               </div>
               <a
                 href="mailto:selection.textiles@gmail.com"
@@ -226,7 +227,7 @@ export function Footer() {
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
-                href="/corporate"
+                href="/corporate#quote"
                 className="flex min-h-11 items-center justify-center gap-2 border border-forest/40 px-2 text-forest hover:bg-surface"
               >
                 Uniform quote{' '}

@@ -199,7 +199,7 @@ export const VISUAL_ASSETS: Record<string, VisualAsset> = {
     localPath: '/images/collections/corporate-uniforms.png',
     url: '/images/collections/corporate-uniforms.png',
     aspectRatio: '4:5',
-    alt: 'Selection Textiles Corporate Uniform Programs — 11 Industry Sectors',
+    alt: 'Selection Textiles Corporate Uniform Programs',
     editorialEnvironment: 'Prestige corporate headquarters lobby with travertine stone walls, warm brass architectural details, and natural atrium light',
     prompt:
       'Executive corporate outfitting editorial photograph. Two corporate professionals—an executive in a tailored navy poly-wool corporate blazer and an associate in a precision-embroidered formal corporate shirt—standing in a modern corporate atrium with travertine stone (#EDE4D5) and warm brass finishes. Crisp collar architecture, custom logo embroidery on chest pocket, durable crease-resistant weave. Professional corporate leadership demeanor, 4:5 portrait aspect ratio.',
@@ -669,36 +669,20 @@ export const VISUAL_ASSETS: Record<string, VisualAsset> = {
       'Archival textile still life of Mafatlal fine cotton shirting fabrics. Stack of neatly folded high-density poplin and oxford cloth in classic corporate pinstripes, windowpanes, and solid white. Woven selvedge ribbon and wooden sample swatches fan out across a warm oak cutting table. Crisp weave sharpness, authentic cotton luster, warm ivory studio lighting (#F7F4EC), no models, 4:5 portrait aspect ratio.',
   },
 
-  'fab-ramraj': {
-    id: 'fab-ramraj',
-    slug: 'ramraj',
-    title: 'Ramraj — Traditional Cottons & Dhoties',
-    group: 'Fabrics & Casualwear',
-    category: 'fabric',
-    visualFamily: 'textile-archive',
-    localPath: '/images/fabrics/ramraj.png',
-    url: '/images/fabrics/ramraj.png?v=20261014',
-    aspectRatio: '4:5',
-    alt: 'Ramraj Traditional White Cottons — Handloom Dhoties & Gold Zari Borders',
-    editorialEnvironment: 'Traditional South Indian handloom presentation table with brass vessels and jasmine petals',
-    prompt:
-      'Textile still life of Ramraj pristine white cotton dhoti cloths. Crisp folds of pure combed cotton fabric featuring shimmering woven gold zari borders along the edge. Subtle brass bell and raw cotton bolls rest beside the fabric bolt. High-key warm natural lighting emphasizing the purity of white cotton and intricate metallic zari warp threads, no models, 4:5 portrait aspect ratio.',
-  },
-
-  'fab-uthayam': {
-    id: 'fab-uthayam',
-    slug: 'uthayam',
-    title: 'Uthayam — Traditional Dhoties & Veshtis',
+  'fab-uathayam': {
+    id: 'fab-uathayam',
+    slug: 'uathayam',
+    title: 'Uathayam — Traditional Dhoties & Veshtis',
     group: 'Fabrics & Casualwear',
     category: 'fabric',
     visualFamily: 'textile-archive',
     localPath: '/images/fabrics/uthayam.png',
     url: '/images/fabrics/uthayam.png?v=20261014',
     aspectRatio: '4:5',
-    alt: 'Uthayam Traditional Dhoties — Ceremonial Zari Border Veshti Cloths',
+    alt: 'Uathayam Traditional Dhoties — Ceremonial Zari Border Veshti Cloths',
     editorialEnvironment: 'Traditional textile counter with ceremonial sandalwood blocks and folded fine vesti bolts',
     prompt:
-      'Macro textile photograph of Uthayam traditional South Indian dhoties. Detailed close-up on folded pure cotton veshti cloth featuring an intricate double-border gold and silver temple zari motif. Rich tactile cotton ribbing, luminous golden threads reflecting warm light, resting on a polished dark rosewood plank. Cultural elegance, authentic Indian textile legacy, no models, 4:5 portrait aspect ratio.',
+      'Macro textile photograph of Uathayam traditional South Indian dhoties. Detailed close-up on folded pure cotton veshti cloth featuring an intricate double-border gold and silver temple zari motif. Rich tactile cotton ribbing, luminous golden threads reflecting warm light, resting on a polished dark rosewood plank. Cultural elegance, authentic Indian textile legacy, no models, 4:5 portrait aspect ratio.',
   },
 
   'fab-italian-shirting-trouser': {

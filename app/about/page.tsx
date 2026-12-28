@@ -2,16 +2,21 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Building2, CheckCircle2, Clock, MapPin, Phone, Scissors } from 'lucide-react';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants, ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
 import { PageHero } from '@/components/layout/page-hero';
+import { pageMetadata } from '@/lib/metadata';
+import { SITE } from '@/lib/site';
 
-export const metadata = {
-  title: 'About Selection Textiles | Bengaluru Est. 1979',
-  description: 'Selection Textiles is a family-led Bengaluru textile house for authentic cloth, bespoke menswear, and corporate uniforms.',
-};
+export const metadata = pageMetadata({
+  title: 'About Us: A Family Textile House Since 1979',
+  description:
+    'Founded by Nakode S. Krishnan in 1979, Selection Textiles is a family-run Bengaluru house for fabrics, made-to-measure menswear and corporate uniforms.',
+  path: '/about',
+  image: '/images/pages/about-hero.webp',
+});
 
 const milestones = [
   ['1979', 'A trusted textile house', 'Nakode S. Krishnan founded Selection Textiles on B.V.K. Iyengar Road, with a clear promise of genuine fabrics, fair dealing, and personal service.', 'Direct Mill Provenance'],
@@ -26,7 +31,7 @@ function FounderCard({ src, alt, name, role, copy }: { src: string; alt: string;
         <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
       </div>
       <div className="border-t border-border p-6 sm:p-7">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.17em] text-accent">{role}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.17em] text-accent">{role}</span>
         <h2 className="mt-2 font-serif text-3xl text-foreground">{name}</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted">{copy}</p>
       </div>
@@ -43,11 +48,9 @@ export default function AboutPage() {
         image="/images/pages/about-hero.webp"
         imageAlt="Selection Textiles Heritage Bengaluru"
       >
-        <Link href="/collections">
-          <Button variant="primary" size="md" className="bg-white text-forest hover:bg-white/90">
+        <ButtonLink href="/collections" variant="primary" size="md" className="bg-white text-forest hover:bg-white/90">
             Explore collections <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Button>
-        </Link>
+          </ButtonLink>
         <Link href="/contact" className={buttonVariants({ variant: 'heroOutline', size: 'md' })}>
           Visit the showroom
         </Link>
@@ -126,7 +129,7 @@ export default function AboutPage() {
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-forest text-ivory font-serif text-xl sm:text-2xl shadow-2xs">
                       {year}
                     </span>
-                    <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.18em] text-muted">
+                    <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.18em] text-muted">
                       Chapter 0{index + 1}
                     </span>
                   </div>
@@ -162,7 +165,7 @@ export default function AboutPage() {
       </Section>
 
       <Section variant="sand" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-surface p-8 shadow-soft-lg sm:p-12"><h2 className="font-serif text-4xl">Meet us on B.V.K. Iyengar Road.</h2><div className="mt-7 grid gap-4 text-sm text-muted sm:grid-cols-3"><p className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-accent" />#16–17, D. Rangaiah Complex, Bengaluru – 560053</p><p className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" />+91 86604 51300<br />080 4126 4992</p><p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" />Mon–Sat: 10:30 AM–9:00 PM<br />Sun: 10:30 AM–8:00 PM</p></div><Link href="/contact" className="mt-8 inline-block"><Button variant="primary" size="md">Book a consultation <ArrowUpRight className="ml-2 h-4 w-4" /></Button></Link></div>
+        <div className="mx-auto max-w-4xl rounded-3xl border border-border bg-surface p-8 shadow-soft-lg sm:p-12"><h2 className="font-serif text-4xl">Meet us on B.V.K. Iyengar Road.</h2><div className="mt-7 grid gap-4 text-sm text-muted sm:grid-cols-3"><p className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-accent" />#16–17, D. Rangaiah Complex, Bengaluru – 560053</p><p className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-accent" /><span><a href={SITE.mobile.href} className="hover:underline">{SITE.mobile.display}</a><br /><a href={SITE.landline.href} className="hover:underline">{SITE.landline.display}</a></span></p><p className="flex gap-3"><Clock className="h-4 w-4 shrink-0 text-accent" /><span>Mon–Sat: 10:30 AM–9:00 PM<br />Sun: 10:30 AM–8:00 PM</span></p></div><ButtonLink href="/contact" variant="primary" size="md" className="mt-8">Book a consultation <ArrowUpRight className="ml-2 h-4 w-4" /></ButtonLink></div>
       </Section>
     </div>
   );

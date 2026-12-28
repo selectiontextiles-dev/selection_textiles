@@ -226,7 +226,7 @@ export function HomePatronReviews() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to review ${idx + 1}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`relative h-2 rounded-full transition-all cursor-pointer before:absolute before:-inset-x-1 before:-inset-y-4 ${
                   activeIndex === idx ? 'w-8 bg-forest' : 'w-2 bg-border hover:bg-muted'
                 }`}
               />
@@ -258,9 +258,9 @@ export function HomePatronReviews() {
               <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold text-foreground font-sans">{review.name}</p>
-                  <p className="text-[10px] text-forest font-medium">{review.tag}</p>
+                  <p className="text-[11px] text-forest font-medium">{review.tag}</p>
                 </div>
-                <span className="text-[10px] uppercase font-semibold tracking-wider text-muted font-sans">
+                <span className="text-[11px] uppercase font-semibold tracking-wider text-muted font-sans">
                   Google
                 </span>
               </div>

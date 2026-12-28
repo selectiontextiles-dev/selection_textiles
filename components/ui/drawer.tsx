@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { IconButton } from './icon-button';
@@ -9,6 +9,8 @@ export interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  /** Names the dialog for screen readers when there is no visible title. */
+  label?: string;
   side?: 'left' | 'right' | 'bottom';
   children: React.ReactNode;
 }
@@ -17,26 +19,53 @@ export function Drawer({
   isOpen,
   onClose,
   title,
+  label = 'Menu',
   side = 'right',
   children,
 }: DrawerProps) {
+  const panel = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+
   useEffect(() => {
+    close.current = onClose;
+  }, [onClose]);
+
+  // While open: lock the page behind, keep keyboard focus inside, and give focus back on close.
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+    panel.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        close.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !panel.current) return;
+      const items = panel.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea'
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === panel.current)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = overflow;
       window.removeEventListener('keydown', handleKeyDown);
+      opener?.focus({ preventScroll: true });
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -47,7 +76,7 @@ export function Drawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true" aria-label={title ?? label}>
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"
@@ -56,9 +85,11 @@ export function Drawer({
 
       {/* Drawer content */}
       <div
+        ref={panel}
+        tabIndex={-1}
         data-lenis-prevent
         className={cn(
-          'fixed bg-surface p-6 sm:p-8 flex flex-col justify-between shadow-soft-lg z-10 overflow-y-auto',
+          'fixed bg-surface p-6 sm:p-8 flex flex-col justify-between shadow-soft-lg z-10 overflow-y-auto overscroll-contain outline-none',
           sideStyles[side]
         )}
       >
@@ -70,8 +101,8 @@ export function Drawer({
           ) : <div />}
           <IconButton
             variant="ghost"
-            size="sm"
-            ariaLabel="Close drawer"
+            size="lg"
+            ariaLabel="Close menu"
             onClick={onClose}
           >
             <X className="w-5 h-5" />

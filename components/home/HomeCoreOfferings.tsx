@@ -48,14 +48,14 @@ const PILLARS: OfferingPillar[] = [
     description:
       'Royal wedding sherwanis, Jodhpuri bandhgalas, Modi coats, and festive kurta-bandi sets tailored for grooms and celebrations across Karnataka.',
     image: '/images/collections/sherwanis.png',
-    href: '/collections/ceremonial-ethnic',
+    href: '/collections/ethnics',
     actionText: 'Wedding Collections',
   },
   {
     id: 'corporate',
     category: 'Institutional Fleets',
     title: 'Corporate & Workplace Uniforms',
-    tagline: '11 Outfitted Industry Sectors',
+    tagline: '7 Uniform Categories',
     description:
       'Precision bulk corporate identity apparel for aviation, healthcare, hospitality, industrial manufacturing, and corporate offices with high-durability fabrics.',
     image: '/images/corporate/corporate-suits-blazers.png',
@@ -96,8 +96,8 @@ export function HomeCoreOfferings() {
                   src={pillar.image}
                   alt={pillar.title}
                   fill
-                  quality={92}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1536px) 25vw, 384px"
+                  quality={78}
+                  sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 50vw, (max-width: 1536px) 25vw, 384px"
                   className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 />
               </div>

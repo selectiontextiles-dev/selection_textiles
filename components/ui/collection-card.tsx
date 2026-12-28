@@ -63,7 +63,7 @@ export function CollectionCard({
             src={imageUrl}
             alt={title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
             className="object-cover object-top opacity-100 transition-transform duration-700 ease-smooth group-hover:scale-105"
           />
         ) : (
@@ -82,7 +82,7 @@ export function CollectionCard({
       >
         <div>
           {group && (
-            <span className="block text-[10px] uppercase tracking-widest text-forest dark:text-sage font-medium font-sans mb-1.5">
+            <span className="block text-[11px] uppercase tracking-widest text-forest dark:text-sage font-medium font-sans mb-1.5">
               {group}
             </span>
           )}

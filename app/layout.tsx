@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import '@/styles/globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
-import { SmoothScrollProvider } from '@/components/providers/smooth-scroll-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { WhatsAppButton } from '@/components/layout/whatsapp-button';
+import { SITE } from '@/lib/site';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -13,13 +14,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://selectiontextiles.com'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(SITE.url),
   title: {
     default: 'Selection Textiles | Best Clothing, Wedding Wear & Corporate Uniforms in Chickpet, Bengaluru',
-    template: '%s | Selection Textiles Chickpet, Bengaluru',
+    template: '%s | Selection Textiles',
   },
   description:
     'Established 1979 on B.V.K. Iyengar Road, Chickpet, Bengaluru. Rated 5.0★ for bespoke suits, wedding sherwanis, ethnic wear, mill fabrics, and corporate uniforms in Bangalore.',
@@ -54,15 +52,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: [
-      { url: '/images/Logo/favicon.png', sizes: 'any' },
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.png', type: 'image/png' },
-    ],
-    shortcut: '/images/Logo/favicon.png',
-    apple: '/images/Logo/favicon.png',
-  },
   authors: [{ name: 'Selection Textiles' }],
   openGraph: {
     title: 'Selection Textiles | Best Clothing, Wedding & Corporate Uniforms in Chickpet, Bengaluru',
@@ -72,9 +61,9 @@ export const metadata: Metadata = {
     siteName: 'Selection Textiles',
     images: [
       {
-        url: '/images/Logo/Logo.png',
-        width: 2067,
-        height: 761,
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
         alt: 'Selection Textiles — Chickpet, Bengaluru',
       },
     ],
@@ -86,7 +75,7 @@ export const metadata: Metadata = {
     title: 'Selection Textiles | Chickpet, Bengaluru Est. 1979',
     description:
       'Best clothing, wedding occasionwear, mill fabrics, bespoke tailoring, and corporate uniforms in Chickpet, Bangalore.',
-    images: ['/images/Logo/Logo.png'],
+    images: ['/og-image.jpg'],
   },
 };
 
@@ -100,7 +89,8 @@ const STRUCTURED_DATA = {
   description:
     'Heritage textile showroom, bespoke menswear tailoring, wedding occasionwear, and corporate uniform supplier in Chickpet, Bengaluru since 1979.',
   foundingDate: '1979',
-  telephone: '+91-8660451300',
+  telephone: ['+918660451300', '+918041264992'],
+  hasMap: SITE.mapsUrl,
   email: 'selection.textiles@gmail.com',
   priceRange: '₹₹',
   address: {
@@ -169,12 +159,11 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <SmoothScrollProvider>
-            <a className="skip-link" href="#main-content">Skip to content</a>
-            <Header />
-            <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-            <Footer />
-          </SmoothScrollProvider>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <Header />
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppButton />
         </ThemeProvider>
       </body>
     </html>

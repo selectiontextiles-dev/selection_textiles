@@ -60,9 +60,9 @@ const FABRIC_BRANDS: FabricBrandItem[] = [
     ariaLabel: 'Mafatlal Heritage Shirting and Cotton Fabrics',
   },
   {
-    id: 'uthayam',
+    id: 'uathayam',
     name: 'UATHAYAM',
-    slug: 'uthayam',
+    slug: 'uathayam',
     category: 'Ceremonial Temple Border Veshtis',
     established: '1998',
     fontClass: 'font-sans font-bold text-base sm:text-lg md:text-xl',
@@ -170,7 +170,7 @@ export function FabricBrandsSection() {
           </div>
 
           {/* Subtle Swipe Cue on Mobile */}
-          <div className="flex items-center justify-center gap-1.5 mt-3 text-[10px] text-charcoal/50 uppercase tracking-widest font-sans">
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-charcoal/50 uppercase tracking-widest font-sans">
             <span>Swipe for all mills</span>
             <span className="text-xs">→</span>
           </div>

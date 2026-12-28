@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
@@ -37,9 +38,7 @@ export const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+    VariantProps<typeof buttonVariants> {}
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, children, ...props }, ref) => {
@@ -56,3 +55,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = 'Button';
+
+export interface ButtonLinkProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    VariantProps<typeof buttonVariants> {
+  href: string;
+}
+
+/**
+ * A link that looks like a button. Use this instead of nesting a Button inside
+ * a link, which is invalid HTML and gives keyboard users two stops for one action.
+ */
+export function ButtonLink({ href, className, variant, size, ...props }: ButtonLinkProps) {
+  const classes = cn(buttonVariants({ variant, size }), className);
+  return href.startsWith('/') ? (
+    <Link href={href} className={classes} {...props} />
+  ) : (
+    <a href={href} className={classes} {...props} />
+  );
+}
