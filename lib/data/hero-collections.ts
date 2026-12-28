@@ -127,7 +127,7 @@ export const HERO_COLLECTIONS: HeroCollectionSlide[] = [
         imageNumber: 40,
         title: 'Uathayam Handloom Weaves',
         category: 'Fine Handloom Cloth',
-        image: '/collections-images/40.png',
+        image: '/images/hero/hero-south-indian-ethnics.png',
         badge: 'Handloom Authenticity',
         description: 'Renowned festive handloom cloth engineered with exceptional yarn counts for traditional South Indian weddings and ritual celebrations.',
         specs: [
@@ -386,7 +386,7 @@ export const HERO_COLLECTIONS: HeroCollectionSlide[] = [
         imageNumber: 40,
         title: 'Panche & Angavastram Ceremonial Set',
         category: 'South Indian Heritage',
-        image: '/collections-images/40.png',
+        image: '/images/hero/hero-south-indian-ethnics.png',
         badge: '100% Pure Cotton & Silk',
         description: 'Authentic South Indian panche (veshti) with a matching angavastram shoulder cloth, woven for traditional rituals and auspicious occasions.',
         specs: [

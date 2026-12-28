@@ -537,7 +537,7 @@ function createMasterCollectionProducts(): Record<string, Product> {
       handworkHours: 16,
       leadTimeWeeks: 1,
       availableFabricsCount: 20,
-      heroImage: { id: 'img-uathayam-cotton', url: '/collections-images/40.png', alt: 'Uathayam Handloom Cotton Veshti Set', isPrimary: true, aspectRatio: 'portrait' },
+      heroImage: { id: 'img-uathayam-cotton', url: '/images/hero/hero-south-indian-ethnics.png', alt: 'Cream cotton veshti and shirt with gold zari borders', isPrimary: true, aspectRatio: 'portrait' },
       galleryImages: [],
       tags: ['Ethnics', "Men's Kurta Pyjama", 'Wedding Collections', 'Traditional Occasionwear', 'Handloom Cottons'],
       isFeatured: true,

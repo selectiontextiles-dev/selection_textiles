@@ -676,10 +676,10 @@ export const VISUAL_ASSETS: Record<string, VisualAsset> = {
     group: 'Fabrics & Casualwear',
     category: 'fabric',
     visualFamily: 'textile-archive',
-    localPath: '/images/fabrics/uthayam.png',
-    url: '/images/fabrics/uthayam.png?v=20261014',
+    localPath: '/images/hero/hero-south-indian-ethnics.png',
+    url: '/images/hero/hero-south-indian-ethnics.png',
     aspectRatio: '4:5',
-    alt: 'Uathayam Traditional Dhoties — Ceremonial Zari Border Veshti Cloths',
+    alt: 'Traditional cream dhoti and angavastram with gold zari borders',
     editorialEnvironment: 'Traditional textile counter with ceremonial sandalwood blocks and folded fine vesti bolts',
     prompt:
       'Macro textile photograph of Uathayam traditional South Indian dhoties. Detailed close-up on folded pure cotton veshti cloth featuring an intricate double-border gold and silver temple zari motif. Rich tactile cotton ribbing, luminous golden threads reflecting warm light, resting on a polished dark rosewood plank. Cultural elegance, authentic Indian textile legacy, no models, 4:5 portrait aspect ratio.',
