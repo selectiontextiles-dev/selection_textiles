@@ -990,7 +990,7 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         });
         if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       };
-    }, []);
+    }, [initialIndex]);
 
     const isLight = isLightColor(backgroundColor) || backgroundColor === 'transparent';
     const textColor = isLight ? '#173F35' : '#FAFDFB';

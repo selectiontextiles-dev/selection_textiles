@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Hand, MousePointer2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -36,16 +36,19 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   const lastChange = useRef(0);
   const position = looks.findIndex((item) => item.slug === look.slug);
 
-  function cancelHover() {
+  const cancelHover = useCallback(() => {
     window.clearTimeout(pending.current);
     pending.current = undefined;
-  }
+  }, []);
+
+  // Invalidate any image decode still in flight.
+  const advanceRevision = useCallback(() => ++revision.current, []);
 
   function choose(index: number, automatic = false) {
     hovering.current = false;
     cancelHover();
     requested.current = index;
-    const id = ++revision.current;
+    const id = advanceRevision();
     const next = looks[index];
     if (next.slug === look.slug) return;
     hovering.current = automatic;
@@ -77,15 +80,15 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   }
 
   // Freeze the displayed look while the customer is using the collection link.
-  function pausePreview() {
+  const pausePreview = useCallback(() => {
     anchor.current = undefined;
     cancelHover();
     if (hovering.current) {
-      ++revision.current;
+      advanceRevision();
       requested.current = displayed.current;
       hovering.current = false;
     }
-  }
+  }, [advanceRevision, cancelHover]);
 
   useEffect(() => {
     const el = root.current!;
@@ -106,13 +109,13 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     observer.observe(el);
     window.addEventListener('blur', pausePreview);
     return () => {
-      ++revision.current;
+      advanceRevision();
       observer.disconnect();
       window.removeEventListener('blur', pausePreview);
       query.removeEventListener('change', update);
       cancelHover();
     };
-  }, []);
+  }, [advanceRevision, cancelHover, pausePreview]);
 
   useEffect(() => {
     const el = root.current!;
