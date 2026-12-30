@@ -36,8 +36,13 @@ export function generateMetadata({ params }: Props) {
   const collection = findCollection(params.slug);
   if (!collection) return {};
 
+  const searchTitles: Record<string, string> = {
+    sherwanis: 'Wedding Sherwanis',
+    ethnics: "Men's Ethnic Wear & Kurta Pyjamas",
+  };
+
   return pageMetadata({
-    title: `${collection.title} in Bengaluru`,
+    title: `${searchTitles[collection.slug] ?? collection.title} in Bengaluru`,
     description: `${collection.description} Visit Selection Textiles in Chickpet, Bengaluru. Est. 1979.`,
     path: `/collections/${collection.slug}`,
     image: HERO_IMAGES[collection.slug] ?? collection.imageUrl,

@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Contact, Directions & Showroom Hours',
+  title: 'Contact & Store Hours in Chickpet, Bengaluru',
   description:
     'Visit Selection Textiles at 16-17 D. Rangaiah Complex, B.V.K. Iyengar Road, Bengaluru 560053. Call +91 86604 51300 or send a WhatsApp enquiry. Open all week.',
   path: '/contact',

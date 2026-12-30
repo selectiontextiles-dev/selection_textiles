@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'About Us: A Family Textile House Since 1979',
+  title: 'Our Family Textile Store Since 1979',
   description:
     'Founded by Nakode S. Krishnan in 1979, Selection Textiles is a family-run Bengaluru house for fabrics, made-to-measure menswear and corporate uniforms.',
   path: '/about',

@@ -33,7 +33,9 @@ export function generateMetadata({ params }: Props) {
 
   return pageMetadata({
     title: product.name,
-    description: `${product.shortDescription} Visit Selection Textiles in Bengaluru.`,
+    description: product.shortDescription.includes('Bengaluru')
+      ? product.shortDescription
+      : `${product.shortDescription} Visit Selection Textiles in Bengaluru.`,
     path: `/products/${product.slug}`,
     image: product.heroImage.url,
     imageAlt: product.heroImage.alt,

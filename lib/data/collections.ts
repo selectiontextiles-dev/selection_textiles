@@ -50,7 +50,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     imageUrl: VISUAL_ASSETS['col-sherwanis'].url,
     localImagePath: VISUAL_ASSETS['col-sherwanis'].localPath,
     description:
-      'Traditional occasionwear, regal royal sherwanis, achkans, wedding and festive ceremonial attire.',
+      'Explore wedding sherwanis and achkans for grooms, with made-to-measure options for your ceremony.',
     highlights: ['Traditional Occasionwear', 'Made-to-Measure Tailoring', 'Custom Fitting', 'Bengaluru Showroom Consultation'],
   },
 
@@ -118,7 +118,7 @@ export const COLLECTIONS_DATA: CollectionCategory[] = [
     imageUrl: VISUAL_ASSETS['col-mens-kurta-pyjama'].url,
     localImagePath: VISUAL_ASSETS['col-mens-kurta-pyjama'].localPath,
     description:
-      'Impeccably tailored traditional Indian ethnic wear and grand wedding collections. From handcrafted silk kurta pyjamas and pure zari dhotis to majestic bridal groom sherwanis, royal achkans, and stand-collar evening coats.',
+      'Browse silk kurta pyjamas, zari dhotis, wedding sherwanis and achkans for weddings and festivals.',
     highlights: [
       'Royal Groom Sherwanis & Achkans',
       'Handcrafted Silk Kurta Pyjama Sets',

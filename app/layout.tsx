@@ -16,31 +16,9 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Selection Textiles | Best Clothing, Wedding Wear & Corporate Uniforms in Chickpet, Bengaluru',
-    template: '%s | Selection Textiles',
+    default: SITE.name,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    'Established 1979 on B.V.K. Iyengar Road, Chickpet, Bengaluru. Rated 5.0★ for bespoke suits, wedding sherwanis, ethnic wear, mill fabrics, and corporate uniforms in Bangalore.',
-  keywords: [
-    'Selection Textiles',
-    'Selection Textiles Chickpet',
-    'Selection Textiles Bengaluru',
-    'best clothing in Chickpet',
-    'best menswear in Chickpet',
-    'best wedding wear in Chickpet',
-    'best wedding wear in Bangalore',
-    'best corporate uniforms in Bangalore',
-    'corporate uniform supplier Chickpet',
-    'best tailor in Chickpet Bengaluru',
-    'B.V.K. Iyengar Road Textiles',
-    'Bespoke Tailoring Bengaluru',
-    'Wholesale Textiles Bengaluru',
-    'Suiting and Shirting Bangalore',
-    'Wedding Sherwanis Chickpet',
-    'Ethnics and Kurta Pyjama Bangalore',
-    'Made-to-Measure Suits Bengaluru',
-    'Corporate Uniforms India',
-  ],
   robots: {
     index: true,
     follow: true,
@@ -52,46 +30,23 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  authors: [{ name: 'Selection Textiles' }],
-  openGraph: {
-    title: 'Selection Textiles | Best Clothing, Wedding & Corporate Uniforms in Chickpet, Bengaluru',
-    description:
-      'Est. 1979 in Chickpet, Bengaluru. Rated 5.0★ for bespoke tailoring, wedding collections, fine fabrics, and corporate uniforms.',
-    url: 'https://selectiontextiles.com',
-    siteName: 'Selection Textiles',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Selection Textiles — Chickpet, Bengaluru',
-      },
-    ],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Selection Textiles | Chickpet, Bengaluru Est. 1979',
-    description:
-      'Best clothing, wedding occasionwear, mill fabrics, bespoke tailoring, and corporate uniforms in Chickpet, Bangalore.',
-    images: ['/og-image.jpg'],
-  },
+  authors: [{ name: SITE.name }],
 };
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@type': 'ClothingStore',
-  name: 'Selection Textiles',
-  url: 'https://selectiontextiles.com',
-  logo: 'https://selectiontextiles.com/images/Logo/Logo.png',
-  image: 'https://selectiontextiles.com/images/Logo/Logo.png',
+  '@id': `${SITE.url}/#store`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/images/Logo/Logo.png`,
+  image: `${SITE.url}/images/pages/showroom-hero.webp`,
   description:
     'Heritage textile showroom, bespoke menswear tailoring, wedding occasionwear, and corporate uniform supplier in Chickpet, Bengaluru since 1979.',
   foundingDate: '1979',
   telephone: ['+918660451300', '+918041264992'],
   hasMap: SITE.mapsUrl,
-  email: 'selection.textiles@gmail.com',
+  email: SITE.email,
   priceRange: '₹₹',
   address: {
     '@type': 'PostalAddress',
@@ -116,17 +71,9 @@ const STRUCTURED_DATA = {
       closes: '20:00',
     },
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    bestRating: '5',
-    reviewCount: '20',
-  },
   sameAs: [
-    'https://www.instagram.com/selectiontextiles?utm_source=qr&knvt=NXMwNGdtd211aHIw',
-    'https://www.facebook.com/share/1E52DqL5Rw/',
-    'https://youtube.com/@selectiontextiles3278?si=WKREurPqYqaeESVC',
-    'https://www.linkedin.com/in/subramani-nakode-4a19aa143?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    'https://www.instagram.com/selectiontextiles/',
+    'https://www.youtube.com/@selectiontextiles3278',
   ],
 };
 

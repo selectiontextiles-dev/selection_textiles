@@ -6,7 +6,7 @@ import { ButtonLink, buttonVariants } from '@/components/ui/button';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Menswear Collections: Suits, Sherwanis & Ethnic Wear',
+  title: 'Suits, Sherwanis & Ethnic Wear in Bengaluru',
   description:
     'Browse suits, blazers, sherwanis, kurtas, Modi coats, shirts, fabrics and corporate uniforms at Selection Textiles on B.V.K. Iyengar Road, Bengaluru.',
   path: '/collections',

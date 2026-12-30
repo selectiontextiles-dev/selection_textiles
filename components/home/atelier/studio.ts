@@ -38,10 +38,7 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   camera.position.z = 1200;
   const mobile = matchMedia('(pointer: coarse)').matches;
   const interval = 1000 / (mobile ? 30 : 60);
-  const maxRatio = Math.min(devicePixelRatio, mobile ? 1.45 : 1.8);
-  let ratio = maxRatio,
-    slow = 0,
-    last = 0,
+  let last = 0,
     frame = 0,
     version = 0,
     disposed = false;
@@ -51,7 +48,10 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(ratio);
+    // Supersample low-DPI screens and limit the cost on large displays.
+    const target = T.MathUtils.clamp(window.devicePixelRatio, 1.5, 2.5);
+    const budget = mobile ? 1_600_000 : 2_400_000;
+    renderer.setPixelRatio(Math.max(1, Math.min(target, Math.sqrt(budget / (w * h)))));
     renderer.setSize(w, h, false);
     height.value = canvas.height;
   }
@@ -64,18 +64,16 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
     smile = 0,
     blinkAt = performance.now() + 3100;
   function point(e: PointerEvent) {
+    if (e.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
-    x = T.MathUtils.clamp(
-      (e.clientX - rect.left - rect.width * 0.5) / (root.clientWidth * 0.4),
-      -1,
-      1,
-    );
-    y = T.MathUtils.clamp(
-      (e.clientY - rect.top - rect.height * 0.2) / (rect.height * 0.63),
-      -1,
-      1,
-    );
-    smile = Math.max(0, 1 - Math.hypot(x, y) * 0.82);
+    if (!rect.width || !rect.height) return;
+    // The eye pivots sit 162 units below the top of the 860-unit frame.
+    // Scale by the projected model, so the gaze stays consistent on wide screens.
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height * (162 / 860));
+    x = Math.atan2(dx, rect.height * 0.39) / (Math.PI / 2);
+    y = Math.atan2(dy, rect.height * 0.32) / (Math.PI / 2);
+    smile = Math.max(0, 1 - Math.hypot(x, y) * 2);
   }
   function reset() {
     x = y = smile = 0;
@@ -86,7 +84,7 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   window.addEventListener('blur', reset);
 
   const base = loader
-    .loadAsync('/atelier/man/base.glb')
+    .loadAsync('/atelier/man/base.glb?v=2')
     .then(({ scene: body }) => {
       if (disposed) {
         release(body);
@@ -126,8 +124,6 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
         #include <alphatest_fragment>
         float distanceToSeam=progress-(1.0-gl_FragCoord.y/height);
         if(distanceToSeam*side<0.0) discard;
-        float glint=1.0-smoothstep(0.0,0.003,abs(distanceToSeam));
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.0,.67,.24),glint*.85);
         `,
         );
     };
@@ -171,12 +167,6 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
         const dt = now - last;
         if (dt < interval - 1) return;
         last = now - Math.min(Math.max(dt - interval, 0), interval - 1);
-        slow = dt > interval * 1.6 ? slow + 1 : Math.max(0, slow - 1);
-        if (slow >= 24 && ratio > 0.85) {
-          ratio = Math.max(0.85, ratio - 0.18);
-          slow = 0;
-          resize();
-        }
         const ease = (ms: number) => 1 - Math.exp(-Math.min(dt, 64) / ms);
         function turn(
           node: T.Object3D,
@@ -187,22 +177,22 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
           node.rotation.y += (x * yaw - node.rotation.y) * ease(ms);
           node.rotation.x += (y * pitch - node.rotation.x) * ease(ms);
         }
-        for (const eye of eyes) turn(eye, 0.19, 0.105, 55);
-        turn(head, 0.143, 0.075, 168);
-        turn(neck, 0.032, 0.015, 205);
-        turn(chest, 0.037, 0.004, 265);
-        head.rotation.z += (-x * 0.035 - head.rotation.z) * ease(218);
+        for (const eye of eyes) turn(eye, 0.25, 0.16, 32);
+        turn(head, 0.136, 0.085, 102);
+        turn(neck, 0.024, 0.014, 145);
+        turn(chest, 0.023, 0.004, 195);
+        head.rotation.z += (-x * 0.009 - head.rotation.z) * ease(218);
         const breath = Math.sin(now * 0.00148);
-        chest.scale.y = 1 + 0.003 * breath;
-        chest.position.y = -815 + breath * 0.7;
+        chest.scale.y = 1 + 0.0012 * breath;
+        chest.position.y = -815 + breath * 0.3;
         if (now > blinkAt + 175) blinkAt = now + 2600 + Math.random() * 3600;
         weights[Blink] = Math.max(0, 1 - Math.abs(now - blinkAt - 80) / 80);
-        weights[Smile] += (smile * 0.92 - weights[Smile]) * ease(235);
+        weights[Smile] += (smile * 0.32 - weights[Smile]) * ease(235);
         if (current.cloth.morphTargetInfluences)
           current.cloth.morphTargetInfluences[0] =
-            (0.36 + 0.32 * breath + 0.3 * x) * sway;
+            (0.16 + 0.09 * breath + 0.07 * x) * sway;
         if (old) {
-          const t = Math.min(1, Math.max(0, now - start) / 570);
+          const t = Math.min(1, Math.max(0, now - start) / 330);
           progress.value = 0.26 + 0.76 * t * t * (3 - 2 * t);
           if (t === 1) {
             release(old.group);

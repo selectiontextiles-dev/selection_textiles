@@ -29,7 +29,7 @@
   color: #716039;
   margin-bottom: 24px;
 }
-.copy h1 {
+.copy h2 {
   font-size: clamp(38px, 4.3vw, 88px);
   font-weight: 400;
   letter-spacing: -0.044em;
@@ -179,7 +179,7 @@
     margin-left: 3.5vw;
     width: 26vw;
   }
-  .copy h1 {
+  .copy h2 {
     font-size: 4.65vw;
   }
   .description {
@@ -211,7 +211,7 @@
     padding: clamp(18px, 3svh, 32px) 5vw 8px;
     gap: 10px;
   }
-  .copy h1 {
+  .copy h2 {
     font-size: clamp(23px, 5.65vw, 44px);
     line-height: 1.12;
   }
@@ -256,7 +256,7 @@
   .extra {
     display: none;
   }
-  .copy h1 {
+  .copy h2 {
     font-size: clamp(21px, 5.8vw, 23px);
   }
 }
@@ -272,7 +272,7 @@
 }
 
 @media (min-width: 761px) and (aspect-ratio > 1/1) {
-  .copy h1 {
+  .copy h2 {
     min-height: 2.16em;
     display: flex;
     align-items: center;
@@ -282,7 +282,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero[data-moving='true'] .copy h1 span,
+  .hero[data-moving='true'] .copy h2 span,
   .hero[data-moving='true'] .description {
     animation: enter 0.4s ease-out;
   }

@@ -1,6 +1,5 @@
 import { AtelierHero } from '@/components/home/atelier/Hero';
 import { looks } from '@/components/home/atelier/looks';
-import type { Metadata } from 'next';
 import React from 'react';
 import Image from 'next/image';
 import { Section } from '@/components/layout/section';
@@ -15,15 +14,19 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 import { ArrowUpRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: 'Menswear, Tailoring & Corporate Uniforms in Bengaluru',
-    description:
-      'Fabrics, made-to-measure suits, wedding sherwanis and corporate uniforms from Selection Textiles on B.V.K. Iyengar Road, Bengaluru. Established 1979.',
-    path: '/',
-  }),
-  // The home page leads with the business name instead of ending with it.
-  title: { absolute: "Selection Textiles | Menswear, Tailoring & Corporate Uniforms, Bengaluru" },
+export const metadata = pageMetadata({
+  title: 'Fabrics & Menswear in Chickpet, Bengaluru',
+  description:
+    'Visit Selection Textiles in Chickpet, Bengaluru for suiting and shirting fabrics, custom suits, wedding sherwanis and corporate uniforms. Family-run since 1979.',
+  path: '/',
+});
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  publisher: { '@id': `${SITE.url}/#store` },
 };
 
 export default function HomePage() {
@@ -32,6 +35,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* 1. INTERACTIVE LOOKBOOK AND SHOWROOM MILESTONES             */}
       {/* ========================================================================= */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <AtelierHero looks={looks} />
       <dl
         aria-label="Selection Textiles milestones"

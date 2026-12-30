@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Visit Our B.V.K. Iyengar Road Showroom',
+  title: 'Chickpet Showroom on B.V.K. Iyengar Road',
   description:
     'See running fabrics, try styles and book a made-to-measure fitting at the Selection Textiles showroom in Chickpet, Bengaluru. Open every day.',
   path: '/showroom',

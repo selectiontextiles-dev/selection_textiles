@@ -60,12 +60,12 @@ const styles: Record<string, Styling> = {
 export const looks: Look[] = COLLECTIONS_DATA.map(({ slug }) => ({
   ...styles[slug],
   slug,
-  photo: '/atelier/man/' + slug + '.webp',
+  photo: '/atelier/man/' + slug + '.webp?v=2',
   href:
     slug === 'fabrics'
       ? '/fabrics'
       : slug === 'corporate-uniforms'
         ? '/corporate'
         : '/collections/' + slug,
-  model: '/atelier/man/' + slug + '.glb',
+  model: '/atelier/man/' + slug + '.glb?v=2',
 }));

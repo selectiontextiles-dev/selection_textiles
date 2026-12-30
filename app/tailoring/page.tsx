@@ -21,7 +21,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Made-to-Measure Tailoring in Bengaluru',
+  title: 'Custom Suit Tailoring in Bengaluru',
   description:
     'Custom suits, sherwanis, shirts and trousers cut to your measurements. See how tailoring works at Selection Textiles, from first consultation to final fitting.',
   path: '/tailoring',

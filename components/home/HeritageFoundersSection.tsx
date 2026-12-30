@@ -20,8 +20,15 @@ export function HeritageFoundersSection() {
           {/* ======================================================================= */}
           <div className="flex flex-col gap-3 max-w-3xl">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
-              Four Decades of Fabric Authenticity, Tailoring &amp; Trust
+              Fabrics &amp; menswear in Chickpet, Bengaluru since 1979
             </h2>
+            <p className="leading-relaxed text-muted">
+              At our showroom on B.V.K. Iyengar Road, you can compare{' '}
+              <Link className="underline underline-offset-4" href="/fabrics">suiting and shirting fabrics</Link>{' '}
+              by the metre, try on wedding sherwanis or book a fitting for a{' '}
+              <Link className="underline underline-offset-4" href="/tailoring">made-to-measure suit</Link>.
+              We also supply <Link className="underline underline-offset-4" href="/corporate">corporate uniforms</Link> for teams across Karnataka.
+            </p>
           </div>
 
           {/* ======================================================================= */}

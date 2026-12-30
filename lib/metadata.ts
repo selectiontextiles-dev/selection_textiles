@@ -9,7 +9,7 @@ const DEFAULT_IMAGE = {
 };
 
 interface PageMetadata {
-  /** Page name only. The root layout appends the business name. */
+  /** Page name only. The homepage leads with the business name. */
   title: string;
   description: string;
   path: string;
@@ -26,10 +26,10 @@ export function pageMetadata({
   imageAlt,
 }: PageMetadata): Metadata {
   const images = image ? [{ url: image, alt: imageAlt ?? title }] : [DEFAULT_IMAGE];
-  const socialTitle = `${title} | ${SITE.name}`;
+  const socialTitle = path === '/' ? `${SITE.name} | ${title}` : `${title} | ${SITE.name}`;
 
   return {
-    title,
+    title: { absolute: socialTitle },
     description,
     alternates: { canonical: path },
     openGraph: {

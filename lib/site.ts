@@ -1,7 +1,7 @@
 /** Single source of truth for business details shown across the website. */
 export const SITE = {
   name: 'Selection Textiles',
-  url: 'https://selectiontextiles.com',
+  url: 'https://www.selectiontextiles.com',
   founded: 1979,
   email: 'selection.textiles@gmail.com',
   mobile: { display: '+91 86604 51300', href: 'tel:+918660451300' },

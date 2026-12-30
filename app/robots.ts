@@ -1,3 +1,4 @@
+import { SITE } from '@/lib/site';
 import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://selectiontextiles.com/sitemap.xml',
-    host: 'https://selectiontextiles.com',
+    sitemap: `${SITE.url}/sitemap.xml`,
   };
 }

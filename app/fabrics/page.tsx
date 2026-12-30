@@ -10,7 +10,7 @@ import { VISUAL_ASSETS } from '@/lib/data/assets';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Suiting & Shirting Fabrics: Raymond, Linen Club & More',
+  title: 'Suiting & Shirting Fabrics in Bengaluru',
   description:
     'Raymond, Siyarams, Linen Club, Mafatlal, Uathayam and Italian suiting and shirting fabrics by the metre. Retail and wholesale in Chickpet, Bengaluru.',
   path: '/fabrics',

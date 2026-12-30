@@ -158,8 +158,12 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     }
     const dx = point.x - start.x,
       dy = point.y - start.y;
-    if (Math.hypot(dx, dy) < Math.min(165, Math.max(80, box.width * 0.105)))
+    // Reserve vertical movement for gaze tracking and inspecting the fabric.
+    if (Math.abs(dy) > Math.abs(dx)) {
+      anchor.current = point;
       return;
+    }
+    if (Math.abs(dx) < Math.min(240, Math.max(130, box.width * 0.15))) return;
     anchor.current = point;
     // A return sweep should show another outfit, not undo the previous one.
     pending.current = window.setTimeout(() => step(1, true), 90);
@@ -233,10 +237,10 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
         onFocus={pausePreview}
       >
         <div>
-          <p className={styles.label}>Bengaluru · Menswear</p>
-          <h1 aria-live="polite" aria-atomic="true">
+          <h1 className={styles.label}>Selection Textiles</h1>
+          <h2 aria-live="polite" aria-atomic="true">
             <span key={look.slug}>{look.title}</span>
-          </h1>
+          </h2>
           <p key={look.slug} className={styles.description}>
             {look.description}
           </p>
@@ -263,8 +267,8 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
           className={styles.portrait}
           src={look.photo}
           alt=""
-          width={804}
-          height={1032}
+          width={1005}
+          height={1290}
           unoptimized
           priority={position === 0}
         />
@@ -307,7 +311,7 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
             <MousePointer2 className={styles.mouse} size={16} aria-hidden />
             <Hand className={styles.touch} size={16} aria-hidden />
             <span className={styles.move}>
-              Move your cursor to explore outfits
+              Move left or right to change outfits
             </span>
             <span className={styles.click}>Click to change outfits</span>
             <span className={styles.swipe}>Swipe to change outfits</span>
