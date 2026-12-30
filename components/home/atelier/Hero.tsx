@@ -23,6 +23,8 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   const [entered, setEntered] = useState(false);
   const [motion, animate] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const pointer = useRef<{ clientX: number; clientY: number }>();
+  const liveStudio = useRef<Studio>();
   const anchor = useRef<{ x: number; y: number }>();
   const swipe = useRef<{ x: number; y: number }>();
   const swiped = useRef(false);
@@ -40,6 +42,18 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     window.clearTimeout(pending.current);
     pending.current = undefined;
   }, []);
+
+  const resetGaze = useCallback(() => {
+    pointer.current = undefined;
+    liveStudio.current?.reset();
+  }, []);
+
+  function follow(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType === 'touch') return;
+    const { clientX, clientY } = event;
+    pointer.current = { clientX, clientY };
+    liveStudio.current?.point(pointer.current);
+  }
 
   // Invalidate any image decode still in flight.
   const advanceRevision = useCallback(() => ++revision.current, []);
@@ -103,19 +117,22 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
       show(entry.isIntersecting);
       if (entry.isIntersecting) setEntered(true);
       if (!entry.isIntersecting) {
+        resetGaze();
         pausePreview();
       }
     });
     observer.observe(el);
     window.addEventListener('blur', pausePreview);
+    window.addEventListener('blur', resetGaze);
     return () => {
       advanceRevision();
       observer.disconnect();
       window.removeEventListener('blur', pausePreview);
+      window.removeEventListener('blur', resetGaze);
       query.removeEventListener('change', update);
       cancelHover();
     };
-  }, [advanceRevision, cancelHover, pausePreview]);
+  }, [advanceRevision, cancelHover, pausePreview, resetGaze]);
 
   useEffect(() => {
     const el = root.current!;
@@ -138,6 +155,13 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
   function track(event: React.PointerEvent<HTMLDivElement>) {
     if (!visible || !motion || event.pointerType === 'touch') return;
     const box = event.currentTarget.getBoundingClientRect();
+    // Inspecting the face should turn the head without changing clothes.
+    const model = canvas.current?.getBoundingClientRect();
+    if (model && event.clientY < model.top + model.height * 0.36 &&
+        Math.abs(event.clientX - model.left - model.width / 2) < model.width * 0.32) {
+      pausePreview();
+      return;
+    }
     // Looking towards the collection link must not change its destination.
     if (box.width > box.height && event.clientX - box.left < box.width * 0.31) {
       pausePreview();
@@ -184,9 +208,10 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
     if (
       !enabled ||
       nav.connection?.saveData ||
-      /2g/.test(nav.connection?.effectiveType ?? '') ||
-      (nav.deviceMemory ?? 8) <= 2 ||
-      nav.hardwareConcurrency <= 2
+      (!matchMedia('(any-hover: hover)').matches &&
+        (/2g/.test(nav.connection?.effectiveType ?? '') ||
+          (nav.deviceMemory ?? 8) <= 2 ||
+          nav.hardwareConcurrency <= 2))
     )
       return;
     const surface = canvas.current!;
@@ -198,18 +223,19 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
       import('./studio')
         .then(({ createStudio }) => {
           if (!dead) {
-            instance = createStudio(surface, root.current!);
+            instance = createStudio(surface);
+            liveStudio.current = instance;
+            if (pointer.current) instance.point(pointer.current);
             setStudio(instance);
           }
         })
         .catch(() => {});
     };
-    // The photo is already on screen; load the 3D model only after the page is ready.
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
+    // Start on intersection so unrelated page images cannot delay tracking.
+    start();
     return () => {
       dead = true;
-      window.removeEventListener('load', start);
+      liveStudio.current = undefined;
       instance?.dispose();
       setStudio(undefined);
     };
@@ -229,6 +255,10 @@ export function AtelierHero({ looks }: { looks: Look[] }) {
       aria-label="Menswear lookbook"
       className={styles.hero}
       data-moving={motion && visible}
+      onPointerEnter={follow}
+      onPointerMove={follow}
+      onPointerLeave={resetGaze}
+      onPointerCancel={resetGaze}
       onKeyDown={navigate}
     >
       <div

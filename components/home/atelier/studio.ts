@@ -20,7 +20,7 @@ function release(group: T.Object3D) {
 
 // The chest, neck, head and eye pivots are authored in the base GLB.
 // Garments share the same chest pivot and never replace the face.
-export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
+export function createStudio(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -63,25 +63,22 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
     y = 0,
     smile = 0,
     blinkAt = performance.now() + 3100;
-  function point(e: PointerEvent) {
-    if (e.pointerType === 'touch') return;
+  function point(e: Pick<PointerEvent, 'clientX' | 'clientY'>) {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     // The eye pivots sit 162 units below the top of the 860-unit frame.
     // Scale by the projected model, so the gaze stays consistent on wide screens.
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height * (162 / 860));
-    x = Math.atan2(dx, rect.height * 0.39) / (Math.PI / 2);
-    y = Math.atan2(dy, rect.height * 0.32) / (Math.PI / 2);
-    smile = Math.max(0, 1 - Math.hypot(x, y) * 2);
+    // A cursor at the cheek should already produce a visible turn. Ease
+    // towards the rig's limits as the pointer moves beyond the silhouette.
+    x = dx / Math.hypot(dx, rect.height * 0.135);
+    y = dy / Math.hypot(dy, rect.height * 0.21);
+    smile = Math.max(0, 1 - Math.hypot(dx, dy) / (rect.height * 0.28));
   }
   function reset() {
     x = y = smile = 0;
   }
-  root.addEventListener('pointermove', point);
-  root.addEventListener('pointerleave', reset);
-  root.addEventListener('pointercancel', reset);
-  window.addEventListener('blur', reset);
 
   const base = loader
     .loadAsync('/atelier/man/base.glb?v=2')
@@ -177,9 +174,9 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
           node.rotation.y += (x * yaw - node.rotation.y) * ease(ms);
           node.rotation.x += (y * pitch - node.rotation.x) * ease(ms);
         }
-        for (const eye of eyes) turn(eye, 0.25, 0.16, 32);
-        turn(head, 0.136, 0.085, 102);
-        turn(neck, 0.024, 0.014, 145);
+        for (const eye of eyes) turn(eye, 0.155, 0.105, 34);
+        turn(head, 0.255, 0.122, 86);
+        turn(neck, 0.048, 0.018, 130);
         turn(chest, 0.023, 0.004, 195);
         head.rotation.z += (-x * 0.009 - head.rotation.z) * ease(218);
         const breath = Math.sin(now * 0.00148);
@@ -213,6 +210,8 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
   }
   return {
     dress,
+    point,
+    reset,
     setVisible(next: boolean) {
       if (visible === next) return;
       visible = next;
@@ -228,10 +227,6 @@ export function createStudio(canvas: HTMLCanvasElement, root: HTMLElement) {
       ++version;
       hide();
       observer.disconnect();
-      root.removeEventListener('pointermove', point);
-      root.removeEventListener('pointerleave', reset);
-      root.removeEventListener('pointercancel', reset);
-      window.removeEventListener('blur', reset);
       canvas.removeEventListener('webglcontextlost', hide);
       release(scene);
       basis.dispose();
