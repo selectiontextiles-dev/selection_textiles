@@ -81,7 +81,7 @@ export function createStudio(canvas: HTMLCanvasElement) {
   }
 
   const base = loader
-    .loadAsync('/atelier/man/base.glb?v=2')
+    .loadAsync('/atelier/man/base.glb?v=3')
     .then(({ scene: body }) => {
       if (disposed) {
         release(body);
@@ -157,7 +157,7 @@ export function createStudio(canvas: HTMLCanvasElement) {
       sway = look.sway;
       const { chest, neck, head, eyes, face } = rig;
       const weights = face.morphTargetInfluences!;
-      const { Blink, Smile } = face.morphTargetDictionary!;
+      const { Blink, Smile, Brow_R, Brow_L } = face.morphTargetDictionary!;
       const tick = (now: number) => {
         if (disposed || !visible || !current) return;
         frame = requestAnimationFrame(tick);
@@ -185,6 +185,12 @@ export function createStudio(canvas: HTMLCanvasElement) {
         if (now > blinkAt + 175) blinkAt = now + 2600 + Math.random() * 3600;
         weights[Blink] = Math.max(0, 1 - Math.abs(now - blinkAt - 80) / 80);
         weights[Smile] += (smile * 0.32 - weights[Smile]) * ease(235);
+        // The model's right brow is on the viewer's left. Lift the leading
+        // brow on side glances, and let both follow the vertical gaze.
+        const lift = 0.25 * smile - (y < 0 ? 0.94 : 0.23) * y;
+        const follow = ease(125);
+        weights[Brow_R] += (Math.min(1, lift + Math.max(0, -x) * 0.64) - weights[Brow_R]) * follow;
+        weights[Brow_L] += (Math.min(1, lift + Math.max(0, x) * 0.64) - weights[Brow_L]) * follow;
         if (current.cloth.morphTargetInfluences)
           current.cloth.morphTargetInfluences[0] =
             (0.16 + 0.09 * breath + 0.07 * x) * sway;
